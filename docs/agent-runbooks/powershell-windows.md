@@ -1,5 +1,7 @@
 # PowerShell 与 Windows runbook
 
+- **2026-11-29 五语内容维护**：PowerShell 会把法语弯撇号 `’` 当作单引号定界符；用单引号包装含 `d’or` 的文本会触发 `ParserError`，脚本未执行。改用不含变量的双引号字面量，保留原字符，重新通过基线和定位断言后再写入。
+
 - **2026-11-21 核弹兼并维护读取恢复**：第一次读取把 slug 猜成 `nuke-cut.mdx`，文件不存在；通过 `rg --files src/content/guides/en` 找到真实 `nuke-cut-territory-annexation.mdx` 后继续。根因是未先确认文件名，不是内容缺失或网络故障。未修改 AGENTS.md。
 
 - **2026-11-19 版本响应检索复发**：`rg` 路径误写 `src/i18n/shortcuts*`，触发 Windows os error 123；从真实 `src/pages` 目录使用 `--glob shortcuts.astro` 重新定位五语速查页后恢复。初次 memory 全量输出过大被截断，随后按最新热状态读取。未改 AGENTS.md。
