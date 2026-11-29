@@ -1,0 +1,166 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import CollectionIntro from '../../../components/CollectionIntro.astro';
+import SearchAnswerPaths from '../../../components/SearchAnswerPaths.astro';
+import FirstMatchQuickStart from '../../../components/FirstMatchQuickStart.astro';
+import GuideCatalog from '../../../components/GuideCatalog.astro';
+import { byLang } from '../../../i18n';
+
+const LANG = 'zh';
+const base = import.meta.env.BASE_URL;
+const all = (await getCollection('guides', ({ data }) => !data.draft))
+  .filter(byLang(LANG))
+  .sort((a, b) => (b.data.updatedDate ?? b.data.pubDate).valueOf() - (a.data.updatedDate ?? a.data.pubDate).valueOf());
+---
+
+<BaseLayout title="教程" description="OpenFront.io 新手到进阶教程，操作面板、快捷键与第一局复盘。">
+  <PageHeader eyebrow="GUIDES" title="教程" lead="从打开游戏到第一次成功扩张，一步一步走。" />
+  <FirstMatchQuickStart compact />
+  <SearchAnswerPaths kind="guide" />
+  <CollectionIntro kind="guide" />
+  <section class="container-wide pt-10" aria-labelledby="quick-answers-title" data-quick-answers>
+    <h2 id="quick-answers-title" class="text-2xl font-semibold tracking-tight text-iron-50">按当前问题找答案</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-400">直接进入你正在做的决策；紧急问题无需在全部教程中反复翻找。</p>
+    <div class="mt-6 grid gap-4 md:grid-cols-2" data-quick-answer-grid>
+  <section class="container-wide pt-8" aria-labelledby="transport-landings-route" data-transport-landings-route>
+    <h2 id="transport-landings-route" class="text-lg font-semibold text-iron-50">准备跨海登陆？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/transport-landings/`}>运输船登陆攻略</a>，选择可达海岸、限制每波兵力、安排战舰护航、建立滩头，并在行动拖垮本土前及时取消。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="mobile-controls-route" data-mobile-controls-route>
+    <h2 id="mobile-controls-route" class="text-lg font-semibold text-iron-50">正在找 OpenFront 手机版？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      先核对<a data-mobile-answer-link class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/mobile-app-download/`}>App、下载与 APK</a>；再按问题进入<a data-mobile-answer-link class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/mobile-controls/`}>触控操作</a>、<a data-mobile-answer-link class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/mobile-alternatives/`}>应用商店替代游戏</a>或<a data-mobile-answer-link class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/mobile-reddit-community/`}>Reddit 与官方社群</a>。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="tall-vs-wide-route" data-tall-vs-wide-route>
+    <h2 id="tall-vs-wide-route" class="text-lg font-semibold text-iron-50">安全经济什么时候应该开始拿更多土地？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/tall-vs-wide/`}>集中发展还是扩张攻略</a>，用流动性、通路、需求与截止点判断何时把紧凑核心转换成第二支点。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="team-spawn-formation-route" data-team-spawn-formation-route>
+    <h2 id="team-spawn-formation-route" class="text-lg font-semibold text-iron-50">队友出生时应该挤在一起吗？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/team-spawn-formation/`}>团队出生布局攻略</a>，识别队友圆环、为每人保留一条中立路线，并在连通边缘弧线与有意分开之间做出选择。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="win-conditions-route" data-win-conditions-route>
+    <h2 id="win-conditions-route" class="text-lg font-semibold text-iron-50">想知道一局到底怎么结束？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读 <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/win-conditions/`}>胜利条件与对局结束攻略</a>，分清五种结束条件，读懂实时 80% 阈值，并判断加时赛或末日时钟何时接管。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="overtime-route" data-overtime-route>
+    <h2 id="overtime-route" class="text-lg font-semibold text-iron-50">Overtime 即将结束对局？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读 <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/winning-overtime/`}>胜利门槛与 Overtime 攻略</a>，看懂下降中的领土门槛，计算下一次 30 秒越线点，并判断应该守住领先还是攻击第一名。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="water-nukes-route" data-water-nukes-route>
+    <h2 id="water-nukes-route" class="text-lg font-semibold text-iron-50">在找 Water Nukes（水核弹）？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      直接阅读 <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/water-nukes/`}>Water Nukes 专项攻略</a>，查看地形转换、进攻选择、防守和常见错误。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="warship-veterancy-route" data-warship-veterancy-route>
+    <h2 id="warship-veterancy-route" class="text-lg font-semibold text-iron-50">战舰出现黄色条纹了？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读 <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/warship-veterancy/`}>战舰经验与维修攻略</a>，把条纹、港口维修容量和返航阈值转化为更安全的海军决策。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="trade-vs-piracy-route" data-trade-vs-piracy-route>
+    <h2 id="trade-vs-piracy-route" class="text-lg font-semibold text-iron-50">这条航线该贸易还是海盗？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/trade-vs-piracy/`}>贸易与海盗攻略</a>，比较航线距离、捕获风险、外交开关，以及何时转回陆地收入。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="train-network-route" data-train-network-route>
+    <h2 id="train-network-route" class="text-lg font-semibold text-iron-50">Factory 列车真的在赚钱吗？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/train-network/`}>铁路网络攻略</a>，了解车站范围、路段上限、停站收益、枢纽布局，以及何时停止升级。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="nuclear-stalemate-breaker-route" data-nuclear-stalemate-breaker-route>
+    <h2 id="nuclear-stalemate-breaker-route" class="text-lg font-semibold text-iron-50">核武僵局怎么破？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/nuclear-stalemate-breaker/`}>核武僵局破局攻略</a>，判断该突袭 Silo、封锁 Port 或 Factory 收入，还是把 90 tick reload 转成一项陆战目标。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="mirv-launch-timing-cold-war-route" data-mirv-launch-timing-cold-war-route>
+    <h2 id="mirv-launch-timing-cold-war-route" class="text-lg font-semibold text-iron-50">冷战里什么时候发射第一发 MIRV？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/mirv-launch-timing-cold-war/`}>MIRV 发射时机攻略</a>，读懂全场共享的价格阶梯，找出目标"比继续等待更划算"的确切档位，从而在不浪费全场最便宜一击的前提下打破多人冷战僵局。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="team-economy-space-route" data-team-economy-space-route>
+    <h2 id="team-economy-space-route" class="text-lg font-semibold text-iron-50">队友是否堵住了彼此的经济路线？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/team-economy-space/`}>团队经济空间攻略</a>，为 City、Factory、Port 和铁路预留通道，指定付款人，验证第一次结算，并在路线失去保护时止损。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="island-defense-route" data-island-defense-route>
+    <h2 id="island-defense-route" class="text-lg font-semibold text-iron-50">你的岛屿海岸要被封锁了吗？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/island-defense/`}>岛屿防守攻略</a>，学会屏护运输船、放置港口与防御工事，并在水路断开时及时转回陆地。
+    </p>
+  </section>
+  <section class="container-wide pt-6" aria-labelledby="doomsday-route" data-doomsday-route>
+    <h2 id="doomsday-route" class="text-lg font-semibold text-iron-50">想了解末日时钟规则？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      直接阅读 <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/doomsday-clock/`}>末日时钟完整攻略</a>，查看模式作用、全部领土波次、警告、损耗、恢复与反制。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="threat-assessment-route" data-threat-assessment-route>
+    <h2 id="threat-assessment-route" class="text-lg font-semibold text-iron-50">下一个该压谁？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      用<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/threat-assessment/`}>威胁评估攻略</a>扫描全图，选择能改善局面形状的目标，并在弱邻居变成危险侧翼前停止扩张。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="no-alliances-route" data-no-alliances-route>
+    <h2 id="no-alliances-route" class="text-lg font-semibold text-iron-50">禁用联盟后怎样活下来并赢？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/no-alliances-mode/`}>禁用联盟攻略</a>，设定储备底线、减少敌对接触、保留有效贸易，并在无法依赖停战时选择有限进攻。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="defense-posts-route" data-defense-posts-route>
+    <h2 id="defense-posts-route" class="text-lg font-semibold text-iron-50">防御柱什么时候值得建？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/defense-posts/`}>防御柱攻略</a>，学习 30 格范围、50 ticks 施工预算，以及第二道防线何时优于同点堆叠。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="four-islands-team-route" data-four-islands-team-route>
+    <h2 id="four-islands-team-route" class="text-lg font-semibold text-iron-50">四岛地图如何协同？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/four-islands-team-coordination/`}>四岛团队协同攻略</a>，分配岛屿职责、安排跨海时间、保护共同核心，并在地图变化后交接路线。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="annexation-enclosure-route" data-annexation-enclosure-route>
+    <h2 id="annexation-enclosure-route" class="text-lg font-semibold text-iron-50">如何关闭口袋而不把战线拉崩？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/annexation-enclosure/`}>兼并与包围攻略</a>，学习小额试探、内陆集群判定、归属分配，以及转移后如何保留第二条路线。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="near-parity-combat-route" data-near-parity-combat-route>
+    <h2 id="near-parity-combat-route" class="text-lg font-semibold text-iron-50">双方兵力条看着一样，但对方推进总是赢？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/near-parity-combat/`}>近势均对抗攻略</a>，学会读对方整支军队而非某条前线，看清为什么更大邻居的推进更快更省，并在临场做出固守或反击的裁决。
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="conquest-gold-route" data-conquest-gold-route>
+    <h2 id="conquest-gold-route" class="text-lg font-semibold text-iron-50">为了征服 Gold 消灭这名玩家真的划算吗？</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      阅读<a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}zh/guides/conquest-gold/`}>征服 Gold 攻略</a>，在投入预备队前区分 Bot 与 Nation 的全额支付、活跃 Human 的半额支付，以及从未攻击 Human 的零支付。
+    </p>
+  </section>
+    </div>
+  </section>
+  <GuideCatalog guides={all} lang={LANG} />
+</BaseLayout>
+
+<style>
+  [data-quick-answer-grid] > section { max-width: none; margin: 0; padding: 1.25rem; border: 1px solid rgb(63 63 70 / 0.8); border-radius: 0.5rem; background: rgb(24 24 27 / 0.45); }
+</style>

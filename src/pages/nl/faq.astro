@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+type Faq = { q: string; a: string; href?: string; linkLabel?: string };
+
+const faqs: Faq[] = [
+  {
+    q: 'Wat is OpenFront.io?',
+    a: 'OpenFront.io is een online realtimestrategiespel gebaseerd op echte geografie en abstracte kaarten waarin spelers concurreren door territorium uit te breiden, allianties te sluiten en kernwapens te lanceren op verschillende kaarten. Het wordt onderhouden door evanpelle en de broncode is open source onder AGPL-3.0.',
+  },
+  {
+    q: 'Waar kan ik het spelen?',
+    a: 'Gebruik de officiële site openfront.io in een moderne browser. De huidige formele release bevat geen APK; op iOS kun je de site voor fullscreen aan het beginscherm toevoegen.',
+    href: '/nl/guides/mobile-app-download/',
+    linkLabel: 'Bekijk het onderbouwde antwoord over de mobiele app en download.',
+  },
+  {
+    q: 'Kan ik spelen zonder account?',
+    a: 'Ja. Een account dient vooral om je statistieken, skins en alliantiegeschiedenis te bewaren. Anonieme spelers kunnen gewoon openbare lobbies betreden.',
+  },
+  {
+    q: 'Waar draait de aanvals- en verdedigingsberekening eigenlijk?',
+    a: 'De kernsimulatie van het spel draait in de browser van iedere speler (Core is een deterministische TypeScript-simulatie in een Web Worker). De server verzamelt alleen Intents per tick en broadcast Turns — daarom verloopt het spel zo vloeiend, maar gebeurt er soms een desync-correctie.',
+  },
+  {
+    q: 'Waarom spawnen mijn handelsschepen niet?',
+    a: 'In v32 ligt het middelpunt van de handelsschip-onderdrukking bij 400 actieve schepen. Een grotere vloot verlaagt de spawnkans nog steeds, en veel handelsweigeringen vertragen je verder. Verbeter eerst routes en bestaande Ports.',
+  },
+  {
+    q: 'Kan ik een MIRV onderscheppen?',
+    a: 'Ja, na de splitsing. In v33.1 vliegt elke MIRV-kernkop als een normale nuke en kan SAM die met de gewone baan- en tijdcontrole kiezen. De drager is vóór de splitsing geen doel en de MIRV-lancering zet de Missile Silo op cooldown. Overlap SAMs, bewaar gereedstaande schoten en spreid belangrijke gebouwen.',
+  },
+  {
+    q: 'Waarom word ik meteen aangevallen na verraad?',
+    a: 'Verraad zet je in de traitor-status: verdediging ×0,5, snelheid ×0,8, gedurende 30 seconden. Daarnaast wordt automatisch een embargo tegen je vorige bondgenoot ingesteld. Als je niet binnen 30 seconden een beslissende slag kunt toebrengen, schaadt verraad jezelf doorgaans meer.',
+  },
+  {
+    q: 'Tot welk niveau kunnen steden worden geüpgraded?',
+    a: 'Sinds v24 ondersteunen City / Port / SAM / Silo alle 4 upgrade-niveaus. City geeft +250.000 troops-limiet per niveau, oftewel maximaal +1.000.000 over 4 niveaus.',
+  },
+  {
+    q: 'Kan ik de standaardinstellingen wijzigen?',
+    a: 'Ja. In v33.5 kan een privéhost teams, spawn en tijd, allianties, grondstoffen, speciale modi, verboden eenheden, anonieme namen, whitelist en Host Cheats instellen. Door admins vastgezette teams en sommige interne playlistvelden zijn geen gewone Host-bediening.',
+    href: '/nl/mechanics/modes/',
+    linkLabel: 'Kies privélobby-instellingen op basis van het doel.',
+  },
+  {
+    q: 'Zijn de gegevens op deze site betrouwbaar?',
+    a: 'Alle waarden worden via scripts/extract-game-data.mjs uit de OpenFrontIO-broncode (src/core/configuration/Config.ts, src/core/game/Game.ts, resources/maps) opgehaald. De "laatst bijgewerkt"-datum en het OpenFrontIO-versienummer worden onderaan de databasepagina getoond.',
+  },
+];
+---
+
+<BaseLayout title="Veelgestelde vragen" description="Veelgestelde vragen en antwoorden over OpenFront.io en deze site.">
+  <PageHeader eyebrow="FAQ" title="Veelgestelde vragen" lead="Veelvoorkomende vragen, gegroepeerd per onderwerp. Voor uitgebreide antwoorden over de spelmechaniek, raadpleeg de rubriek 'Mechanieken'." />
+  <section class="container-wide py-10">
+    <dl class="space-y-6 max-w-3xl">
+      {faqs.map((f) => (
+        <div class="rounded border border-iron-800 bg-iron-900/40 px-5 py-4">
+          <dt class="text-base font-semibold text-cannon-400">V · {f.q}</dt>
+          <dd class="mt-2 text-sm text-iron-300 leading-relaxed">
+            A · {f.a}{f.href && <> <a class="text-cannon-400 hover:text-cannon-300" href={f.href}>{f.linkLabel}</a></>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</BaseLayout>

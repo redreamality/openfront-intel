@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+type Faq = { q: string; a: string; href?: string; linkLabel?: string };
+
+const faqs: Faq[] = [
+  {
+    q: "Qu'est-ce qu'OpenFront.io ?",
+    a: "OpenFront.io est un jeu de stratégie en temps réel en ligne basé sur la géographie réelle et des cartes abstraites, où les joueurs s'affrontent en étendant leur territoire, en formant des alliances et en lançant des armes nucléaires sur différentes cartes. Il est maintenu par evanpelle et son code source est ouvert sous AGPL-3.0.",
+  },
+  {
+    q: 'Où puis-je jouer ?',
+    a: "Utilisez le site officiel openfront.io dans un navigateur moderne. La Release actuelle ne fournit aucun APK ; sur iOS, le site peut être ajouté à l’écran d’accueil pour le plein écran.",
+    href: '/fr/guides/mobile-app-download/',
+    linkLabel: 'Vérifiez la réponse sourcée sur l’application et le téléchargement.',
+  },
+  {
+    q: 'Puis-je jouer sans compte ?',
+    a: "Oui. Créer un compte sert principalement à conserver vos statistiques, skins et historique d'alliances. Les joueurs anonymes peuvent rejoindre normalement les salons publics.",
+  },
+  {
+    q: "Où tournent réellement les calculs d'attaque/défense ?",
+    a: "La simulation cœur du jeu s'exécute dans le navigateur de chaque joueur (Core est une simulation TypeScript déterministe tournant dans un Web Worker). Le serveur ne fait que collecter les Intents à chaque tick et diffuser les Turns — c'est pourquoi les parties sont très fluides mais subissent occasionnellement des corrections de desync.",
+  },
+  {
+    q: 'Pourquoi mes navires de commerce ne spawnent-ils pas ?',
+    a: "En v32, la suppression du spawn des navires de commerce est centrée sur 400 navires actifs. Plus la flotte grandit, plus le spawn ralentit ; le timer de pitié pénalise aussi les refus répétés. Améliorez d'abord les routes et les Port existants.",
+  },
+  {
+    q: 'Puis-je intercepter un MIRV ?',
+    a: "Oui, après séparation. En v33.1, chaque ogive MIRV vole comme une nuke normale et le SAM peut la cibler avec son contrôle habituel de trajectoire et de temps. Le véhicule n'est pas ciblé avant la séparation, et le tir met le Missile Silo en cooldown. Superposez les SAM et dispersez les actifs clés.",
+  },
+  {
+    q: "Pourquoi me fais-je attaquer immédiatement après avoir trahi un allié ?",
+    a: "La trahison vous fait passer en état traitor : défense ×0,5, vitesse ×0,8, pendant 30 secondes. Elle déclenche aussi un embargo automatique contre l'ex-allié. Si vous ne pouvez pas porter une frappe décisive en 30 secondes, la trahison vous coûte généralement plus qu'elle ne rapporte.",
+  },
+  {
+    q: "Jusqu'à quel niveau peut-on améliorer une City ?",
+    a: "Depuis v24, City / Port / SAM / Silo peuvent être améliorés sur 4 niveaux. Chaque niveau de City ajoute +250 000 au plafond de troupes, soit jusqu'à +1 000 000 cumulés sur 4 niveaux.",
+  },
+  {
+    q: 'Puis-je modifier les paramètres par défaut ?',
+    a: "Oui. En v33.5, l'hôte privé peut régler équipes, spawn et durée, alliances, ressources, modes spéciaux, unités interdites, anonymat, liste blanche et Host Cheats. Les équipes fixées par admin et certains drapeaux de rotation ne sont pas des commandes Host ordinaires.",
+    href: '/fr/mechanics/modes/',
+    linkLabel: "Choisir les réglages selon l'objectif de la partie.",
+  },
+  {
+    q: 'Les données du site sont-elles fiables ?',
+    a: "Toutes les valeurs sont extraites par scripts/extract-game-data.mjs depuis le code source d'OpenFrontIO (src/core/configuration/Config.ts, src/core/game/Game.ts, resources/maps). La « date de dernière mise à jour » et le numéro de version OpenFrontIO sont affichés en bas de la page base de données.",
+  },
+];
+---
+
+<BaseLayout title="Questions fréquentes" description="Questions et réponses fréquentes sur OpenFront.io et sur ce site.">
+  <PageHeader eyebrow="FAQ" title="Questions fréquentes" lead="Les questions les plus posées, classées par thème. Pour des explications plus détaillées sur les mécaniques du jeu, voir la rubrique « Mécaniques »." />
+  <section class="container-wide py-10">
+    <dl class="space-y-6 max-w-3xl">
+      {faqs.map((f) => (
+        <div class="rounded border border-iron-800 bg-iron-900/40 px-5 py-4">
+          <dt class="text-base font-semibold text-cannon-400">Q · {f.q}</dt>
+          <dd class="mt-2 text-sm text-iron-300 leading-relaxed">
+            A · {f.a}{f.href && <> <a class="text-cannon-400 hover:text-cannon-300" href={f.href}>{f.linkLabel}</a></>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</BaseLayout>

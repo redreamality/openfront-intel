@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Callout from '../../components/Callout.astro';
+import FormulaBlock from '../../components/FormulaBlock.astro';
+import formulas from '../../data/formulas.json';
+const nukes = formulas.groups.nukes;
+---
+
+<BaseLayout title="Nuclear Weapons & SAM" description="AtomBomb, HydrogenBomb, MIRV stats and SAM interception network mechanics.">
+  <PageHeader eyebrow="MECHANICS · 06" title="Nuclear Weapons & SAM" lead="OpenFront's nuclear strikes are 'gold-bought kill shots'. Players who understand blast radii, SAM range, and MIRV start dominating after minute 5." />
+  <article class="container-prose py-10 prose prose-invert max-w-none">
+    <h2>Three Nuclear Weapons</h2>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Cost</th><th>Inner</th><th>Outer</th><th>SAM Interceptable</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>AtomBomb</td><td>750,000</td><td>12</td><td>30</td><td>✓</td></tr>
+        <tr><td>HydrogenBomb</td><td>5,000,000</td><td>80</td><td>100</td><td>✓</td></tr>
+        <tr><td>MIRVWarhead</td><td>— (released by MIRV)</td><td>12</td><td>18</td><td>✓ normal in-flight SAM target</td></tr>
+        <tr><td>MIRV (carrier)</td><td>25M + 15M per prior launch</td><td colspan="2">Splits into multiple MIRVWarheads</td><td>✗</td></tr>
+      </tbody>
+    </table>
+    <p><strong>v0.34.11 source behavior:</strong> the carrier remains outside the SAM target list. After separation, each MIRVWarhead flies through normal NukeExecution and SAM trajectory checks. The first carrier costs 25M; every game-wide launch raises the next price by 15M. There is no global MIRV launch lockout. <a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/src/core/execution/SAMLauncherExecution.ts" target="_blank" rel="noopener">Verify SAM targeting</a>, <a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/src/core/execution/MIRVExecution.ts" target="_blank" rel="noopener">MIRV execution</a>, and <a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/src/core/configuration/Config.ts" target="_blank" rel="noopener">price formula</a>.</p>
+    <Callout type="spec" title="Blast Radius Explained">
+      <p><strong>Inner</strong> radius: 100% destruction of all tiles. <strong>Outer</strong> is the fallout zone, ~50% BFS probability spread, leaving radiation. Radiation weakens attacker mag: <code>mag *= (5 − 2 × falloutRatio)</code>.</p>
+    </Callout>
+
+    <h2>v34 Atom Bomb Batches and Silo Timing</h2>
+    <p>Press <code>8</code> once for x1 or twice for x5. The radial menu offers Atom Bomb x1/x2/x5/xMax; Hydrogen Bomb and MIRV remain single actions. Gold, a maximum of 50 actions, and the loaded tubes across all Silos cap the batch.</p>
+    <p>One Silo releases queued bombs one tick apart. Separate ready Silos can each release one bomb on the same tick. Bulk input therefore shortens setup but does not make every bomb leave one Silo simultaneously or bypass SAM checks. Verify the <a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.34.0-beta1/src/core/game/Game.ts" target="_blank" rel="noopener">batch limits</a>, <a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.34.0-beta1/src/client/hud/layers/RadialMenuElements.ts" target="_blank" rel="noopener">radial quantities</a>, and <a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.34.0-beta1/src/core/execution/NukeExecution.ts" target="_blank" rel="noopener">same-Silo scheduling</a>.</p>
+
+    <h2>Water Nukes Mode (isWaterNukes)</h2>
+    <p>When enabled, nuclear blast uses <strong>smooth circular</strong> pattern instead of BFS spread—ocean tiles get evenly cleared. Major threat to coastal players. Disabled by default in private lobbies.</p>
+
+    <h2>SAM Defense</h2>
+    <FormulaBlock label={nukes} items={nukes.items} />
+    <ul>
+      <li><strong>Intercepts AtomBomb, HydrogenBomb, and in-flight MIRVWarhead</strong> through the same trajectory and timing logic. The carrier itself is not a target before separation.</li>
+      <li>Range grows from 70 to cap of 150 tiles: recommend at least level 3 (~90-100 tiles) for effective coverage.</li>
+      <li>Cooldown 90 ticks ≈ 9 seconds. Different Silos can launch together, while one Silo staggers by one tick; a single ready SAM still cannot cover a batch—use 2-3 overlapping launchers.</li>
+      <li>Build time 300 ticks (30 seconds), can't be rushed last-minute.</li>
+    </ul>
+
+    <h2>Nuclear Strike Timing</h2>
+    <ol>
+      <li><strong>Before 3 min</strong>: Don't build nukes, gold should go to City/Port economy.</li>
+      <li><strong>3-5 min</strong>: 1 Missile Silo + 1 SAM for deterrence.</li>
+      <li><strong>5-8 min</strong>: Accumulate 5M gold for hydrogen bomb, target enemy City clusters or Silos.</li>
+      <li><strong>8 min+</strong>: Check the current MIRV price before using it to pressure SAM coverage.</li>
+    </ol>
+
+    <Callout type="warn" title="MIRV Psychological Warfare">
+      <p>MIRV's <strong>real value is saturation, not guaranteed damage</strong>. The carrier reaches separation, then each warhead becomes a normal SAM target. Attackers must overload ready shots or coverage paths; defenders should overlap launchers without clustering them inside one blast area.</p>
+    </Callout>
+
+    <h2>Counter-Nuclear Essentials</h2>
+    <ul>
+      <li>At least 2 SAMs covering same target for salvo defense.</li>
+      <li>Don't cluster SAMs—one hydrogen bomb outer radius (100 tiles) can wipe them all.</li>
+      <li>Place Silos inside SAM coverage to prevent counter-strike decapitation.</li>
+      <li>Upgrading Cities is also "counter-nuclear": population buffer lets you survive one hydrogen bomb without collapse.</li>
+    </ul>
+  </article>
+</BaseLayout>

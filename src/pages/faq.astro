@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+type Faq = { q: string; a: string; href?: string; linkLabel?: string };
+
+const faqs: Faq[] = [
+  {
+    q: 'What is OpenFront.io?',
+    a: 'OpenFront.io is an online real-time strategy game based on real geography and abstract maps. Players compete by expanding territory, forming alliances, and launching nuclear weapons. Maintained by evanpelle, source code is AGPL-3.0 open source.',
+  },
+  {
+    q: 'Where do I play?',
+    a: 'Use the official site openfront.io in a modern browser. The current formal release provides no APK asset; iOS can add the site to the Home Screen for fullscreen.',
+    href: '/guides/mobile-app-download/',
+    linkLabel: 'Check the sourced mobile app and download answer.',
+  },
+  {
+    q: 'Can I play without an account?',
+    a: 'Yes. Accounts are mainly for preserving stats, skins, and alliance history. Anonymous players can join public lobbies normally.',
+  },
+  {
+    q: 'Where does combat calculation run?',
+    a: 'Core simulation runs in each player\'s browser (deterministic TypeScript in Web Worker). Server only collects Intents and broadcasts Turns each tick—this is why games are smooth but occasionally have desync corrections.',
+  },
+  {
+    q: 'Why can\'t I spawn trade ships?',
+    a: 'v32 centers trade-ship spawn suppression at 400 active ships. More ships still mean lower spawn probability, and the "embargo mercy timer" also slows players who reject trades. Improve route quality and existing Ports before adding more weak routes.',
+  },
+  {
+    q: 'Can I intercept MIRV?',
+    a: 'Yes, after separation. In v33.1, each MIRV warhead flies as a normal nuke and SAM can target it through the usual trajectory and timing check. The carrier is not targeted before it splits, and the MIRV launch puts its Missile Silo on cooldown. Overlap SAMs, preserve ready shots, and spread critical assets.',
+  },
+  {
+    q: 'Why did I get crushed after betraying my ally?',
+    a: 'Betrayal puts you in traitor state: defense ×0.5, speed ×0.8, lasts 30 seconds. Also auto-triggers embargo from former ally. Unless you can finish the kill in 30 seconds, betrayal usually hurts you more.',
+  },
+  {
+    q: 'How many levels can a City have?',
+    a: 'v24: City/Port/SAM/Silo all support 4 upgrade levels. City gives +250,000 troop cap per level, max +1,000,000 at level 4.',
+  },
+  {
+    q: 'Can I change default settings?',
+    a: 'Yes. In v33.5, a private host can choose teams, spawn and timing, alliances, resources, special modes, disabled units, anonymous names, a whitelist, and Host Cheats. Admin-pinned teams for managed games and some public-playlist flags are not ordinary Host controls.',
+    href: '/mechanics/modes/',
+    linkLabel: 'Choose private lobby settings by match goal.',
+  },
+  {
+    q: 'Is this site\'s data reliable?',
+    a: 'All values extracted by scripts/extract-game-data.mjs from OpenFrontIO source (src/core/configuration/Config.ts, src/core/game/Game.ts, resources/maps). Last update time and OpenFrontIO version shown at database page footer.',
+  },
+];
+---
+
+<BaseLayout title="FAQ" description="Frequently asked questions about OpenFront.io and this site.">
+  <PageHeader eyebrow="FAQ" title="Frequently Asked Questions" lead="Common questions organized by topic. For detailed mechanics, see the Mechanics section." />
+  <section class="container-wide py-10">
+    <dl class="space-y-6 max-w-3xl">
+      {faqs.map((f) => (
+        <div class="rounded border border-iron-800 bg-iron-900/40 px-5 py-4">
+          <dt class="text-base font-semibold text-cannon-400">Q · {f.q}</dt>
+          <dd class="mt-2 text-sm text-iron-300 leading-relaxed">
+            A · {f.a}{f.href && <> <a class="text-cannon-400 hover:text-cannon-300" href={f.href}>{f.linkLabel}</a></>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</BaseLayout>

@@ -1,0 +1,86 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/AGENTS.md'
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+
+      - name: Checkout OpenFrontIO (read-only)
+        uses: actions/checkout@v4
+        with:
+          repository: openfrontio/OpenFrontIO
+          path: OpenFrontIO-src
+          fetch-depth: 1
+          sparse-checkout: |
+            src/core
+            resources/maps
+            resources/changelog.md
+          sparse-checkout-cone-mode: false
+
+      - name: Stage upstream beside site
+        run: |
+          mv OpenFrontIO-src ../OpenFrontIO
+          ls ../OpenFrontIO
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile=false
+
+      - name: Build
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /${{ github.event.repository.name }}
+          PUBLIC_GOOGLE_CMP_ENABLED: ${{ vars.PUBLIC_GOOGLE_CMP_ENABLED }}
+          PUBLIC_FEEDLOG_URL: ${{ vars.PUBLIC_FEEDLOG_URL }}
+        run: pnpm build
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout site automation
+        uses: actions/checkout@v4
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Submit deployed sitemap to IndexNow
+        run: node scripts/submit-indexnow.mjs --submit --sitemap-url https://openfront.fyi/sitemap-0.xml

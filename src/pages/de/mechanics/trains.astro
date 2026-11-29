@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Callout from '../../../components/Callout.astro';
+---
+
+<BaseLayout title="Züge und Schienen" description="OpenFront.io v24-Neuerung: Der Gold-Kreislauf Factory → Railroad → Train.">
+  <PageHeader eyebrow="MECHANIK · 08" title="Züge und Schienen" lead="Das in v24 eingeführte experimentelle Landhandelssystem; in Solo und privaten Lobbies standardmäßig aktiv. Ein etabliertes Schienennetz ist stabiler als Handelsschiffe, kostet aber im Frühspiel viel Investition." />
+  <article class="container-prose py-10 prose prose-invert max-w-none">
+    <Callout type="warn" title="Verfügbarkeit">
+      <p>Züge und Schienen sind aktuell nur in <strong>Solo</strong> und <strong>privaten Lobbies</strong> verfügbar (v24-Experimentalfeature). In öffentlichen Lobbies standardmäßig deaktiviert; richte dich nach den Einstellungen deiner Lobby.</p>
+    </Callout>
+
+    <h2>Drei Komponenten</h2>
+    <ol>
+      <li><strong>Factory</strong> — Produktionsquelle für Züge, Kosten <code>min(1M, 2^n × 125k)</code>. Teilt sich Counter mit dem Port.</li>
+      <li><strong>City</strong> — „Gold-Abrechnungspunkt" für Zughalt; seit v24 ist kein Port mehr vorausgesetzt.</li>
+      <li><strong>Railroad</strong> — Verbindet Factory und City automatisch, max. 120 tiles, kann Ringe bilden.</li>
+    </ol>
+
+    <h2>Schlüsselwerte</h2>
+    <table>
+      <thead><tr><th>Wert</th><th>Größe</th></tr></thead>
+      <tbody>
+        <tr><td>Zuggeschwindigkeit</td><td>2 tiles / tick</td></tr>
+        <tr><td>Wagenabstand</td><td>2 tiles</td></tr>
+        <tr><td>Zug-Spawn-Takt</td><td><code>(numFactories + 10) × 15</code> ticks</td></tr>
+        <tr><td>Station-Reichweite</td><td>15 – 100 tiles</td></tr>
+        <tr><td>Max. Schienenlänge</td><td>120 tiles</td></tr>
+        <tr><td>Besuch verbündeter Stadt</td><td>35.000 Gold / Station</td></tr>
+        <tr><td>Besuch Team-Stadt</td><td>25.000 Gold / Station</td></tr>
+        <tr><td>Besuch eigene Stadt</td><td>10.000 Gold / Station</td></tr>
+        <tr><td>Distanzstrafe</td><td>5.000 × max(0, citiesVisited − 9), Untergrenze 5.000</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Netzplanung</h2>
+    <ol>
+      <li><strong>Stationsplatzierung</strong>: 5–8 City + Factory auf einer 80–120 tiles langen Ringstrecke. Verbündete Städte im Ring verdoppeln den Ertrag.</li>
+      <li><strong>Keine einzelnen Fernpunkte</strong>: Ein Abschnitt über 100 tiles kann nicht verbunden werden — mit Zwischen-City segmentieren.</li>
+      <li><strong>Kernschutz</strong>: Eine eroberte Zugstation = Gold-Verlust. Mindestens 1 DefensePost mitten im Ring platzieren.</li>
+    </ol>
+
+    <h2>Zug vs. Handelsschiff vs. Basis-Gold</h2>
+    <Callout type="spec" title="Marginaler Vergleich (grob)">
+      <ul>
+        <li><strong>Basis-Gold</strong>: 100/tick kontinuierlich, 1 Minute ≈ 60.000 — stabil, aber klein.</li>
+        <li><strong>Handelsschiff</strong>: Ein volles Schiff bringt im Schnitt 30k–70k pro Lieferung; v32 erlaubt größere Flotten, doch die Sigmoid-Dämpfung verlangsamt weitere Spawns.</li>
+        <li><strong>Zug + verbündeter Ring</strong>: 5-Stationen-Ring mit 3 Zügen, durchschnittlich ≈ 200k+ Gold pro Minute — das wichtigste Late-Game-Einkommensplus.</li>
+      </ul>
+    </Callout>
+
+    <h2>Praxis-Tipps</h2>
+    <ul>
+      <li>Schienen lohnen sich nur mit Bündnispartner: Eigener Ring zahlt nur 10k/Station, schlechtes ROI.</li>
+      <li>v24-Zugfabriken erzeugen neue Schienenringe automatisch — beim Planen bewusst Platz für Gleise reservieren.</li>
+      <li>Wenn der Gegner die Schiene zerschneidet, bleiben Züge stehen — keine Strecke direkt an die Grenze legen.</li>
+    </ul>
+  </article>
+</BaseLayout>

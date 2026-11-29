@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Callout from '../../../components/Callout.astro';
+---
+
+<BaseLayout title="Trains et rails" description="Nouvelle mécanique de la v24 d'OpenFront.io : la boucle d'or Factory → Railroad → Train.">
+  <PageHeader eyebrow="MÉCANIQUES · 08" title="Trains et rails" lead="Système expérimental de commerce terrestre introduit en v24, disponible par défaut en solo / salon privé. Une fois construit, le réseau ferré est plus stable que les navires de commerce, mais demande un investissement initial lourd." />
+  <article class="container-prose py-10 prose prose-invert max-w-none">
+    <Callout type="warn" title="Disponibilité">
+      <p>Trains et rails ne sont actuellement disponibles qu'en <strong>mode solo</strong> et <strong>salons privés</strong> (fonctionnalité expérimentale v24). Désactivés par défaut en salon public, référez-vous aux paramètres de votre salon.</p>
+    </Callout>
+
+    <h2>Les trois composants</h2>
+    <ol>
+      <li><strong>Factory</strong> — source de production des trains, coût <code>min(1M, 2^n × 125k)</code>. Partage le compteur avec Port.</li>
+      <li><strong>City</strong> — « point de paiement » où s'arrête le train, plus besoin de Port préalable depuis v24.</li>
+      <li><strong>Railroad</strong> — câblage automatique entre Factory et City, longueur max 120 tiles, peut former une boucle.</li>
+    </ol>
+
+    <h2>Valeurs clés</h2>
+    <table>
+      <thead><tr><th>Paramètre</th><th>Valeur</th></tr></thead>
+      <tbody>
+        <tr><td>Vitesse du train</td><td>2 tiles / tick</td></tr>
+        <tr><td>Espacement entre voitures</td><td>2 tiles</td></tr>
+        <tr><td>Cadence de génération</td><td><code>(numFactories + 10) × 15</code> ticks</td></tr>
+        <tr><td>Distance max entre stations</td><td>15 à 100 tiles</td></tr>
+        <tr><td>Longueur max de rail</td><td>120 tiles</td></tr>
+        <tr><td>Revenu City alliée</td><td>35 000 d'or / station</td></tr>
+        <tr><td>Revenu City équipe</td><td>25 000 d'or / station</td></tr>
+        <tr><td>Revenu City personnelle</td><td>10 000 d'or / station</td></tr>
+        <tr><td>Pénalité de distance</td><td>5 000 × max(0, citiesVisited − 9), plancher 5 000</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Stratégie de maillage</h2>
+    <ol>
+      <li><strong>Placement des stations</strong> : visez 5 à 8 City + Factory formant une boucle de 80 à 120 tiles. Inclure des City alliées dans la boucle double le revenu.</li>
+      <li><strong>Évitez les écarts trop grands</strong> : un segment de plus de 100 tiles ne se connecte pas ; insérez une City de transition.</li>
+      <li><strong>Protégez les nœuds critiques</strong> : une station capturée = revenu perdu, placez un DefensePost au milieu de la boucle.</li>
+    </ol>
+
+    <h2>Trains vs navires de commerce vs or de base</h2>
+    <Callout type="spec" title="Comparaison de rendement marginal (estimation)">
+      <ul>
+        <li><strong>Or de base</strong> : 100 / tick constant, environ 60 000 par minute — stable mais modeste.</li>
+        <li><strong>Navires de commerce</strong> : un navire moyen rapporte 30k à 70k par trajet ; la v32 permet une flotte plus grande, mais la suppression sigmoid ralentit toujours les nouveaux spawns.</li>
+        <li><strong>Train + boucle alliée</strong> : boucle à 5 stations, 3 trains, environ 200k+ d'or par minute — la plus grosse source de revenu explosif en late-game.</li>
+      </ul>
+    </Callout>
+
+    <h2>Conseils de terrain</h2>
+    <ul>
+      <li>Ne construisez des rails que si vous avez un allié : une boucle en solo ne rapporte que 10k/station, peu rentable.</li>
+      <li>En v24, la Factory peut générer automatiquement de nouvelles boucles ; <strong>laissez de l'espace au sol</strong> pour les rails lors du placement.</li>
+      <li>Si l'adversaire coupe vos rails, vos trains s'arrêtent net — ne placez pas tous vos rails à la frontière.</li>
+    </ul>
+  </article>
+</BaseLayout>

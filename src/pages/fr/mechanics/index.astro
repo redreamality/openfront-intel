@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import MechanicsGuide from '../../../components/MechanicsGuide.astro';
+
+const base = import.meta.env.BASE_URL;
+const langPrefix = 'fr/';
+const sections = [
+  { href: `${base}${langPrefix}mechanics/basics/`, title: 'Les bases : Spawn et Expansion', desc: "Immunité de spawn, durée des phases, cadre de décision initial.", tag: 'Initiation' },
+  { href: `${base}${langPrefix}mechanics/economy/`, title: 'Économie : or, commerce et population', desc: "Or de base, troupes de City, navires de commerce, revenus des trains.", tag: 'Économie' },
+  { href: `${base}${langPrefix}mechanics/military/`, title: 'Militaire : attaque, défense et combat', desc: "Coefficients de terrain, postes de défense, malus de population, pénalité de trahison.", tag: 'Combat' },
+  { href: `${base}${langPrefix}mechanics/structures/`, title: 'Bâtiments : les 6 structures clés', desc: 'City / Port / Factory / DefensePost / SAM / Silo.', tag: 'Bâtiments' },
+  { href: `${base}${langPrefix}mechanics/units/`, title: 'Unités : navires, trains et munitions', desc: "Navires de transport, warships, navires de commerce, trains, obus / missiles SAM.", tag: 'Unités' },
+  { href: `${base}${langPrefix}mechanics/nukes/`, title: 'Armes nucléaires et SAM', desc: 'AtomBomb / HydrogenBomb / MIRV et le bouclier SAM.', tag: 'Guerre nucléaire' },
+  { href: `${base}${langPrefix}mechanics/alliances/`, title: 'Alliances et trahisons', desc: "Alliance de 5 min, embargo automatique, malus de trahison 0,5 × 0,8.", tag: 'Diplomatie' },
+  { href: `${base}${langPrefix}mechanics/nations/`, title: 'IA des Nations : décisions et contre-jeu', desc: "Comment les Nations s'étendent, construisent, s'allient, trahissent, emploient leurs navires et choisissent leurs cibles nucléaires.", tag: 'IA' },
+  { href: `${base}${langPrefix}mechanics/trains/`, title: 'Trains et rails', desc: "Nouvelle mécanique v24 : Factory → Train → réseau commercial de City.", tag: 'Nouveauté' },
+  { href: `${base}${langPrefix}mechanics/trade/`, title: 'Système commercial', desc: "Échelle des navires, revenus par distance et timer de pitié pour refus de commerce.", tag: 'Économie' },
+  { href: `${base}${langPrefix}mechanics/modes/`, title: 'Modes et salons privés', desc: 'Réglages équitables pour amis, entraînement, tests ou événements.', tag: 'Guide de décision' },
+];
+---
+
+<BaseLayout title="Mécaniques du jeu" description="Toutes les mécaniques de base d'OpenFront.io : du spawn à la guerre nucléaire, 11 thèmes expliqués systématiquement.">
+  <PageHeader eyebrow="MÉCANIQUES" title="Mécaniques du jeu" lead="11 chapitres organisés par système. Les exemples numériques sont limités à l’instantané éditorial v33 et aux chemins source cités ; les correctifs ultérieurs peuvent différer. Commencez par « Les bases » et « Économie »." />
+  <section class="container-wide py-10">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {sections.map((s, i) => (
+        <a href={s.href} class="card group block">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-mono text-iron-500">{String(i + 1).padStart(2, '0')}</span>
+            <span class="tag-chip">{s.tag}</span>
+          </div>
+          <h2 class="mt-3 text-lg font-semibold text-cannon-400 group-hover:text-cannon-300">{s.title}</h2>
+          <p class="mt-2 text-sm text-iron-300 leading-relaxed">{s.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <MechanicsGuide />
+</BaseLayout>

@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import meta from '../../data/_meta.json';
+import maps from '../../data/maps.json';
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="À propos du site" description="Positionnement, sources et stack technique du site OpenFront Intel.">
+  <PageHeader eyebrow="ABOUT" title="À propos du site" lead="Une base de connaissances OpenFront.io maintenue par la communauté." />
+  <article class="container-prose py-10 prose prose-invert max-w-none">
+    <h2>Positionnement</h2>
+    <p>Ce site rassemble des ressources autour du jeu RTS open source <a href="https://openfront.io/" target="_blank" rel="noopener">OpenFront.io</a>, couvrant :</p>
+    <ul>
+      <li>Explication systématique des mécaniques de base (spawn, économie, militaire, armes nucléaires, alliances, trains, etc.).</li>
+      <li>Base de données numérique des unités / structures (synchronisée automatiquement depuis le code source).</li>
+      <li>Liste et catégories des {maps.meta.total} cartes.</li>
+      <li>Stratégies tactiques et tutoriels pour débutants.</li>
+      <li>Lecture des journaux de mise à jour.</li>
+    </ul>
+    <p>Destiné à tous les joueurs qui veulent prendre OpenFront.io au sérieux — surtout ceux qui veulent <strong>quantifier leur ressenti en chiffres</strong>.</p>
+
+    <h2>Sources des données</h2>
+    <p>Toutes les valeurs numériques (coûts, dégâts, rayons, cooldowns, liste de cartes) sont extraites par <code>scripts/extract-game-data.mjs</code> depuis le dépôt officiel <a href="https://github.com/openfrontio/OpenFrontIO" target="_blank" rel="noopener">openfrontio/OpenFrontIO</a>, en lisant les fichiers suivants :</p>
+    <ul>
+      <li><code>src/core/configuration/Config.ts</code> — coûts des unités et formules.</li>
+      <li><code>src/core/game/Game.ts</code> — énumération UnitType et groupements.</li>
+      <li><code>resources/maps/</code> — listing des cartes.</li>
+      <li><code>resources/changelog.md</code> — changements de version.</li>
+    </ul>
+    <p>Snapshot actuel des données :</p>
+    <ul>
+      <li><strong>Version OpenFrontIO</strong> : {meta.upstreamVersion}</li>
+      <li><strong>Dernière collecte</strong> : <code>{meta.generatedAt}</code></li>
+      <li><strong>Mode de collecte</strong> : <code>{meta.source.includes('snapshot') ? 'embedded snapshot' : 'live source'}</code></li>
+    </ul>
+
+    <h2>Stack technique</h2>
+    <ul>
+      <li><strong>Astro</strong> (v5) + <strong>Tailwind CSS</strong>, sortie statique pure.</li>
+      <li>Collections de contenu MDX (Content Collections).</li>
+      <li>Déploiement statique via GitHub Pages ; Google Analytics n'est activé qu'après consentement et aucune publicité n'est actuellement diffusée.</li>
+    </ul>
+
+    <h2>Licences et avertissements</h2>
+    <ul>
+      <li>Ce site est une ressource communautaire, non officielle d'OpenFront.io.</li>
+      <li>Le code source du jeu est sous licence <a href="https://www.gnu.org/licenses/agpl-3.0" target="_blank" rel="noopener">AGPL-3.0</a>.</li>
+      <li>Les ressources du jeu sont sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+      <li>Sauf mention contraire, le contenu textuel de ce site est librement réutilisable sous CC BY-SA 4.0, en citant la source.</li>
+      <li>Le nom « OpenFront » est la propriété de © OpenFront and Contributors.</li>
+    </ul>
+
+    <h2>Retours</h2>
+    <p>Si vous trouvez une erreur ou souhaitez contribuer, <a href="https://github.com/redreamality/openfront-intel/issues" target="_blank" rel="noopener">ouvrez un ticket dans le dépôt du site</a>. Consultez aussi notre <a href={`${base}fr/editorial-policy/`}>politique éditoriale</a>.</p>
+
+    <p class="text-iron-500">
+      <a href={`${base}fr/`}>← Retour à l'accueil</a>
+    </p>
+  </article>
+</BaseLayout>

@@ -1,0 +1,303 @@
+---
+title: "OpenFront MIRV: Rising Cost, Warheads, and SAM Defense"
+description: "See the MIRV price ladder, warhead ceiling, SAM interception rule, and the attack and defense decision in one OpenFront answer."
+pubDate: 2026-08-22
+updatedDate: 2026-09-20
+tags: [mirv, nukes, sam, missile-silo, strategy]
+category: Tutorial
+difficulty: Advanced
+version: v34
+freshnessSummary: "Verified against v0.34.11: each MIRV starts at 25M and rises by 15M per game-wide launch; no global launch cooldown."
+---
+
+## Direct answer: how does a MIRV work in OpenFront?
+
+**The short result:** a MIRV starts at 25M and rises 15M with each game-wide launch. The carrier cannot be targeted by SAM, but separated warheads can be intercepted one by one. The 350 figure is a candidate ceiling, not a guaranteed hit count.
+
+An OpenFront MIRV launches an unarmed carrier from a ready Missile Silo, flies to a separation point, and then creates many independent nuclear warheads aimed across the selected player's land.
+
+The carrier cannot be targeted by SAM Launchers. That does **not** make the whole strike immune to air defense.
+
+After separation, every `MIRVWarhead` becomes a normal in-flight nuclear target. A SAM must spend one ready missile slot on each warhead it intercepts.
+
+The game attempts to choose as many as 350 targets. Only the clicked center target is assured. Map edges, water, small holdings, ownership, spacing, and random candidate searches can produce far fewer.
+
+A MIRV is therefore a territory-shaped saturation weapon, not a guaranteed package of 350 hits. Its value depends on the target's land geometry and the ready SAM network when the warheads appear.
+
+The current formal release boundary is [v0.34.11](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.34.11). The fixed-price and global lockout experiment in v0.34.0-beta1 was reverted before the stable v0.34.0 release.
+
+The exact rules below are linked to the immutable v0.34.11 source.
+
+## Rising price and Silo reload
+
+In v0.34.11, the price uses the number `n` of MIRVs launched by all players this game. For `k` consecutive planned launches, assuming nobody else fires in between:
+
+```text
+next MIRV = 25,000,000 + 15,000,000 × n
+MIRV budget = k × next MIRV + 15,000,000 × k × (k - 1) / 2
+```
+
+The first through fifth launches cost 25M, 40M, 55M, 70M, and 85M. The game-wide counter increments on launch, even if the strike is later intercepted.
+
+Three consecutive launches from zero cost 120M and five cost 275M. Another player's launch between yours raises your remaining budget by 15M per remaining MIRV.
+
+There is no global 60-second MIRV lockout in the current release. Teammates still need their own Gold and ready Silo tubes; planning several MIRVs is a sequence of individual actions.
+
+Each Missile Silo tube still reloads for 90 ticks. Count ready tubes independently from the global price counter.
+
+Before each launch, recalculate the price from the live menu. Infinite Gold is a special lobby exception; these examples assume ordinary Gold rules.
+
+
+## Missile Silo slots control launch tempo
+
+A Missile Silo costs 1,000,000 Gold and takes 100 ticks, or 10 seconds, to build under normal rules. A level-N Silo has N independent launch slots.
+
+Every Atom Bomb, Hydrogen Bomb, or MIRV carrier occupies one slot when launched. That slot needs 90 ticks, or 9 seconds, before it is ready again.
+
+Upgrading adds a slot; it does not shorten the 9-second cooldown. The new slot begins with its own 90-tick loading period, so an upgrade is not an instant extra shot.
+
+The game chooses the nearest ready Silo by Manhattan distance to the target. Current source code defines no maximum nuclear launch range.
+
+When one Silo receives a batch, its nukes begin at least one tick apart. Separate ready Silos can launch on the same tick.
+
+The normal radial menu exposes x1, x2, x5, and xMax only for Atom Bombs. Hydrogen Bombs and MIRVs remain single actions in the ordinary interface.
+
+For a MIRV plan, count ready tubes and the current game-wide launch count as well as money. A 75M budget cannot buy three consecutive MIRVs from zero: they cost 120M, and one ready tube cannot fire three at once.
+
+## Carrier flight and separation
+
+The carrier flies at 15 tiles per tick. It is faster than an Atom or Hydrogen Bomb, both of which use a base speed of 10.
+
+The carrier does not explode at the clicked location. It travels toward an intermediate separation point derived from the launch and target coordinates.
+
+At separation, the carrier creates the center warhead plus as many valid extra targets as its search can find. Those warheads then fly independently from the separation point.
+
+The SAM target list contains Atom Bombs, Hydrogen Bombs, and MIRV Warheads. It deliberately excludes the carrier.
+
+That distinction matters for timing. Defenders cannot erase the package before it opens, but they can start assigning missiles once the individual warheads have valid trajectories.
+
+## Why “350 warheads” is a ceiling, not a promise
+
+The target generator stops at 350 targets, but it can stop earlier when repeated candidate searches fail. The clicked center target is inserted first.
+
+Every extra target must satisfy all of these conditions:
+
+- It is a valid tile inside the map.
+- It is land rather than water or an impassable tile.
+- It belongs to the same player who owns the clicked target.
+- It lies within 1,500 Euclidean tiles of the clicked target.
+- It stays at least 55 Manhattan tiles from every target already selected.
+
+These rules make a broad continental empire a better saturation target than a narrow island chain with the same number of troops.
+
+A click near a map edge wastes part of the 1,500-tile search circle outside the playable area. A coastal click spends another large portion over water.
+
+Fragmented ownership also reduces candidates. Enemy, allied, neutral, and unowned land inside the circle cannot become extra targets for that MIRV.
+
+The search is randomized and bounded. Even a large legal region does not justify predicting an exact warhead count without the live map state and seeded random sequence.
+
+## Warhead speed, spacing, and arrival pattern
+
+MIRV warheads start at 22 tiles per tick. Their order adds a speed bonus from 0 through 4, giving later groups speeds up to 26.
+
+Each warhead also waits a random 0 through 14 ticks before beginning its flight. One tick is 100 milliseconds.
+
+Targets are sorted from farther to nearer by Manhattan distance before the speed stagger is assigned. The independent waiting delay can still change the visible arrival order.
+
+The strike is therefore a spread in both space and time. It is not one explosion, and it is not a perfectly simultaneous wall of 350 projectiles.
+
+Each warhead has an inner blast radius of 12 tiles and an outer radius of 18. The outer value is a limit, not a promise that every territory tile inside it disappears.
+
+Normal nuclear fallout uses an irregular seeded outer ring. Exact destroyed territory and casualties need the actual impact set and player state.
+
+## How SAM defense really checks a warhead
+
+A SAM Launcher does more than ask whether the destination is inside a circle. It searches a projectile's future trajectory for a valid intercept point.
+
+The launcher first discovers candidate nukes within a broad 600-tile search radius. That value helps it see fast projectiles early; it is not the launcher's real firing range.
+
+A level-N SAM has N missile slots and uses this actual range:
+
+```text
+SAM range = 150 - 480 / (level + 5)
+```
+
+Level 1 reaches 70 tiles, level 5 reaches 102, level 10 reaches 118, and level 20 reaches 130.8. The value approaches 150 but never reaches it at a finite level.
+
+Every used SAM slot reloads for 90 ticks, or 9 seconds. Upgrading adds a slot and more range, but the new slot must load before firing.
+
+The target also needs a `targetable` trajectory tile inside that range. Nukes are targetable only while strictly within 150 tiles of their launch point or destination.
+
+Finally, the SAM missile, moving at 12 tiles per tick, must have enough time to reach the chosen intercept tile. A drawn coverage circle alone cannot prove that condition.
+
+## SAM target choice under a mixed strike
+
+One SAM missile destroys one Atom, Hydrogen, or MIRV warhead. The old idea that one interceptor clears a whole MIRV cloud is wrong for v33.
+
+When several targets qualify, Hydrogen Bombs receive a dedicated priority bonus. Distance to the SAM and urgency before impact also influence the score.
+
+Once one launcher claims a projectile, other SAMs filter it out. This prevents two launchers from deliberately wasting shots on the same target.
+
+A fully loaded level-N launcher can assign as many as N missiles in one tick. It cannot do so when some of those slots are still cooling down.
+
+This is why `eligible projectiles - ready SAM slots` is only a pressure estimate. It ignores geometry, arrival order, targetability, intercept time, and target priority.
+
+A positive result does not guarantee that many penetrations. A zero or negative result does not guarantee a clean defense.
+
+## Offensive workflow: prepare the strike
+
+### Step 1: read the global price counter before committing
+
+Read the current price and number of launches, then budget each subsequent MIRV 15M higher.
+
+If another player launches before you, recalculate from the new rung. Count your ready Silo tubes separately.
+
+Do not confuse the game-wide price counter with a launch lockout: the reverted beta1 timer is not active.
+
+### Step 2: inspect the target's shape
+
+Prefer a click deep inside a broad, continuous block of enemy land. Keep the 1,500 radius and 55-tile spacing rules in mind.
+
+Avoid centering over a coast, map edge, narrow peninsula, or mixed-ownership frontier unless the center target itself is the strategic objective.
+
+### Step 3: count ready Silo slots
+
+Open with separate ready Silos when simultaneous pressure matters. One high-level Silo provides parallel slots, but a recent upgrade may still be loading.
+
+If the target has ready SAMs, a lone Atom launched too early can consume no useful cooldown if it is intercepted long before the main wave arrives.
+
+### Step 4: force a hard defensive choice
+
+Mixing Hydrogen and MIRV pressure can change SAM target priority. The Hydrogen bonus may draw a ready missile when both trajectories qualify.
+
+That is an opportunity, not a deterministic recipe. Different paths or arrival times can prevent the intended targets from competing in the same decision tick.
+
+### Step 5: exploit the result immediately
+
+A MIRV is expensive area disruption. Prepare troops, transports, or a second front before launch so damaged borders convert into territory gains.
+
+If the strike only destroys scattered land and you cannot advance, opponents may reclaim the gaps while your Silo and economy recover.
+
+## Defensive workflow: survive the split
+
+### Build depth, not one decorative circle
+
+SAM value comes from both geometry and loaded slots. Place launchers where targetable approach or terminal segments can enter real firing range.
+
+One highly upgraded SAM has many slots, but all those slots share one location. Multiple positions can cover different terminal geometries and reduce a single crater's effect.
+
+### Track cooldown queues
+
+After a launch, note the 9-second reload. A displayed level is not the same as the number of shots ready now.
+
+Do not upgrade at the instant you expect a strike and assume the new slot works immediately. It begins unloaded for the same 90 ticks.
+
+### Reduce valuable target density
+
+MIRV extra targets require the selected player's land. Complex ownership, water, and narrow shapes reduce legal spacing opportunities.
+
+Do not surrender good territory merely to lower a hypothetical count. Instead, avoid clustering every critical facility in one broad, obvious target region.
+
+### Preserve the counterattack
+
+SAMs cannot promise zero impacts. Keep troops and routes outside the likely target area so surviving forces can reclaim scattered damage.
+
+The defense succeeds when you retain an army, launch capacity, and connected land after the wave, not only when the interceptor animation looks busy.
+
+## Worked scenario: three MIRVs against level-5 SAMs
+
+Assume no MIRV has yet launched. One attacker plans three successful launches, so the weapon bill is 25M + 40M + 55M = 120M.
+
+The attacker owns two level-2 Silos. If all four slots are loaded, four launches can be issued without waiting for a reload.
+
+The defender has two level-5 SAMs. One has two cooling slots and the other is fully loaded, leaving three plus five ready shots.
+
+Eight ready shots do not mean only eight MIRV warheads can be stopped during the entire event. Reloads may finish while later warheads are still in flight.
+
+It also does not mean eight will be stopped. Some paths may never offer a reachable targetable point inside either 102-tile firing range.
+
+If the calculator shows 140 eligible projectiles and eight ready shots, the theoretical gap is +132. That is pressure information, not a forecast of 132 impacts.
+
+The true result still depends on how many targets each MIRV generated, which warheads cross coverage, their delays, and whether other nukes alter SAM priority.
+
+## Failure examples and corrections
+
+### “The MIRV carrier bypassed SAM, so all warheads are safe”
+
+Wrong. The carrier is excluded, but every spawned warhead is an eligible SAM target with its own trajectory.
+
+### “Three teammates can each fire one for 25M”
+
+Wrong under v0.34.11. If no MIRV has been launched, their three successive launches cost 25M, 40M, and 55M across the team. They need ready tubes and Gold, but there is no global launch lockout.
+
+### “The menu says 350, so the map gets 350 impacts”
+
+Wrong. The generator can choose at most 350 valid spaced targets. Small, coastal, fragmented, or edge holdings usually offer fewer candidates.
+
+### “My level-5 SAM circle covers the destination”
+
+Incomplete. Level 5 has 102 range, but an intercept still needs a targetable trajectory point, a ready slot, and enough missile travel time.
+
+### “A level-10 SAM always stops ten warheads”
+
+Wrong. Ten is its maximum simultaneous loaded slots. Eligibility, claims by other SAMs, geometry, and timing can reduce actual shots.
+
+### “Outer radius 18 means every tile in that disk is gone”
+
+Wrong for territory. The outer ring is irregular and seeded. Exact losses cannot be inferred from radius alone.
+
+## MIRV FAQ
+
+### Can a SAM shoot the MIRV before it splits?
+
+No. The carrier is not in the SAM target whitelist. SAMs can engage the individual MIRV warheads after separation.
+
+### Is 350 the usual warhead count?
+
+It is the maximum requested target count, not a usual or guaranteed result. Actual count depends on valid enemy land, spacing, map bounds, water, ownership, and random search.
+
+### Does each player have a separate MIRV price counter?
+
+No. The launch count is game-wide, and each new MIRV raises the next price by 15M for everyone. Only individual Silo tubes have the 90-tick reload; the beta1 global launch cooldown was reverted.
+
+### Does MIRV use a Missile Silo slot?
+
+Yes. The carrier launch consumes one ready Silo slot and that slot reloads for 90 ticks, or 9 seconds.
+
+### Can one SAM missile destroy several warheads?
+
+No under current v34 behavior. Each interceptor claims and destroys one eligible nuclear projectile.
+
+### Is a higher SAM level only extra range?
+
+No. Each level adds one missile slot and increases range through the level formula. A newly added slot must load before use.
+
+### Can I calculate exact MIRV casualties from the clicked point?
+
+No. You need the generated targets, irregular impact tiles, ownership, troop state, attacks, transports, and seeded random outcomes.
+
+### Where can I calculate the exact costs and ready slots?
+
+Use the [OpenFront nuke calculator](/guides/nuke-calculator/) for the current price ladder, Silo slots, SAM slots, range, and a labeled pressure estimate.
+
+## Formal sources and verification boundary
+
+The player-facing release boundary is [v0.34.11](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.34.11).
+
+The mechanics on this page are grounded in the exact v0.34.11 tagged implementation and tests:
+
+- [Config.ts: rising cost, speeds, radii, reloads, and SAM range](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/src/core/configuration/Config.ts)
+- [MIRVExecution.ts: carrier, launch recording, and target generation](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/src/core/execution/MIRVExecution.ts)
+- [NukeExecution.ts: trajectories, targetable segments, and impacts](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/src/core/execution/NukeExecution.ts)
+- [SAMLauncherExecution.ts: discovery, priority, and intercept timing](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/src/core/execution/SAMLauncherExecution.ts)
+- [SAMMissileExecution.ts: eligible projectile types and hits](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/src/core/execution/SAMMissileExecution.ts)
+- [PlayerImpl.ts: costs and nearest ready Silo selection](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/src/core/game/PlayerImpl.ts)
+- [UnitImpl.ts: Silo and SAM slot queues](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/src/core/game/UnitImpl.ts)
+- [MIRV execution tests](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/tests/core/executions/MIRVExecution.test.ts)
+- [SAM launcher tests](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/tests/core/executions/SAMLauncherExecution.test.ts)
+- [Missile Silo tests](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/tests/MissileSilo.test.ts)
+- [StatsImpl.ts: game-wide MIRV launch count](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/src/core/game/StatsImpl.ts)
+
+For broader strategic restraint and retaliation planning, continue with [nuclear deterrence](/strategies/nuclear-deterrence/).
+
+For Atom, Hydrogen, Silo, and SAM rules outside the MIRV flow, use [nuclear weapon mechanics](/mechanics/nukes/).

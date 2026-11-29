@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Callout from '../../../components/Callout.astro';
+import FormulaBlock from '../../../components/FormulaBlock.astro';
+import formulas from '../../../data/formulas.json';
+const alliance = formulas.groups.alliance;
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Bündnisse und Verrat" description="OpenFront.io: Bündnisdauer, Verlängerung, automatisches Embargo und Verratsdebuffs im Detail.">
+  <PageHeader eyebrow="MECHANIK · 07" title="Bündnisse und Verrat" lead="Bündnisse sind der wichtigste Hebel im Mid-Game. Die 5-Minuten-Uhr, das Verlängerungsfenster und der Verratspreis sind der Schlüssel, um die Absichten des Gegners einzuschätzen." />
+  <article class="container-prose py-10 prose prose-invert max-w-none">
+    <h2>Kerndaten zu Bündnissen</h2>
+    <FormulaBlock label={alliance} items={alliance.items} />
+
+    <h2>Lebenszyklus eines Bündnisses</h2>
+    <ol>
+      <li><strong>Anfrage</strong>: Eine Seite klickt auf das Avatar der anderen → Request Alliance.</li>
+      <li><strong>Annahme</strong>: Bei Zustimmung ist das Bündnis gegründet, Countdown 3000 ticks (5 Minuten).</li>
+      <li><strong>Verlängerungshinweis</strong>: 300 ticks (30 Sekunden) vor Ablauf erhalten beide Seiten die „Extend"-Aufforderung.</li>
+      <li><strong>Beide stimmen zu</strong>: Verlängerung um weitere 5 Minuten.</li>
+      <li><strong>Nur eine Seite stimmt zu</strong>: Es beginnt ein „Verlängerungsfenster", in dem die andere Seite noch reagieren kann. Reagiert niemand bis zum Ablauf, endet das Bündnis natürlich (kein Verrat).</li>
+    </ol>
+
+    <h2>Der Preis des Verrats (Betrayal)</h2>
+    <Callout type="danger" title="Aktiver Bündnisbruch = traitor-Status">
+      <ul>
+        <li>Verteidigung ×0,5 (doppelter Schaden im Empfang)</li>
+        <li>Vormarschgeschwindigkeit ×0,8</li>
+        <li>Dauer 300 ticks (30 Sekunden)</li>
+        <li>Automatisches Embargo gegen ehemalige Verbündete und einige weitere Spieler</li>
+        <li>Rotes „Betrayed"-Banner im UI; v24 zusätzlich rote Rahmenwarnung (devalnor)</li>
+      </ul>
+    </Callout>
+
+    <h2>Embargo</h2>
+    <ul>
+      <li><strong>Temporäres Embargo</strong>: Wird durch Angriffshandlung automatisch ausgelöst, dauert 300 ticks.</li>
+      <li><strong>Permanentes Embargo</strong>: Manuell gesetzt, bis der Spieler es selbst aufhebt.</li>
+      <li>Zwischen den Embargo-Parteien spawnen keine Handelsschiffe; mehrere gleichzeitige Embargos können das Gold-Einkommen einer Seite kollabieren lassen.</li>
+      <li>Bots haben kein Handelsverhalten — ein Embargo gegen Bots ist sinnlos.</li>
+    </ul>
+
+    <h2>Versteckte Vorteile eines Bündnisses</h2>
+    <ul>
+      <li>Wenn ein Zug verbündete Städte besucht: <strong>35k</strong> (vs. Team 25k / Eigene 10k); ein verbündetes Schienennetz ist der größte Wirtschaftshebel im Late-Game.</li>
+      <li>Verbündete sehen Details deiner Truppen/Gebäude (geteilte Sichtbarkeit).</li>
+      <li>Atomwaffen-Friendly-Fire wird durch Bündnisschutz automatisch behandelt — aber <strong>nicht</strong> komplett verhindert: Großnukes können verbündetes Territorium dennoch treffen.</li>
+    </ul>
+
+    <Callout type="tip" title="Drei Prinzipien der Bündnispartnerwahl">
+      <ol>
+        <li>Spieler mit <strong>gemeinsamen Gegnern</strong> finden: Wen du angreifen willst, will auch er angreifen — die stabilste Beziehung.</li>
+        <li><strong>Geografisch nah, aber nicht direkt benachbart</strong>: Handelsschiffe und Züge nutzbar, ohne dass Grenzstreitigkeiten zum Bruch führen.</li>
+        <li>Spieler vermeiden, die <strong>offensichtlich schwächer</strong> sind: Er bricht das Bündnis vielleicht im Moment des Angriffs, um sich zu retten, und verschlechtert deine Lage.</li>
+      </ol>
+    </Callout>
+
+    <h2>Das Fenster für einen Verratsschlag</h2>
+    <p>Wenige Situationen rechtfertigen Vertragsbruch:</p>
+    <ul>
+      <li>Der Gegner hat noch keinen Nuklearschild und du hast HydrogenBomb-Salven vorbereitet — in den 30 Sekunden traitor-Phase eine Salve plus Bodenoffensive auf das Zentrum.</li>
+      <li>maxTroops des Gegners erreicht das Limit und deine Bevölkerung ist gesättigt — die 0,8× speed-Strafe stört nicht groß, weil du ohnehin langsam vorrückst.</li>
+      <li>Im Dreierbündnis fällst du zurück und würdest sterben — verrate den großen Verbündeten und nimm dem Dritten Territorium ab.</li>
+    </ul>
+    <p>In allen anderen Fällen ist es klüger, <strong>das Bündnis natürlich auslaufen zu lassen</strong>: keine Debuffs, kein automatisches Embargo, einfach keine Verlängerung.</p>
+    <p>Gegen eine Nation erklärt der <a href={`${base}de/mechanics/nations/`}>Leitfaden zu Nation-KI-Entscheidungen</a>, wie v0.33.7 Kandidaten für Bündnis und Verrat auswählt.</p>
+  </article>
+</BaseLayout>

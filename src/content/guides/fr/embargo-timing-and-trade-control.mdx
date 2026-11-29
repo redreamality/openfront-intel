@@ -1,0 +1,82 @@
+---
+title: "OpenFront : embargo et contrôle du commerce"
+description: "Choisir un embargo ciblé ou global, préserver les partenaires neutres et distinguer un arrêt manuel du commerce de l'embargo temporaire créé par une attaque."
+pubDate: 2026-09-23
+updatedDate: 2026-10-23
+tags: [embargo, trade, diplomacy, port, warship]
+category: Tutorial
+difficulty: Intermédiaire
+version: v0.35.2
+freshnessSummary: "Conditions, cibles, durée, annulation des navires et gares entre joueurs vérifiées sur le tag officiel v0.35.2. Global : 100 ticks, sans condition d'influence, de capitale ou de port. Embargo temporaire créé par une attaque : 3000 ticks."
+---
+
+Choisissez un embargo ciblé pour arrêter le commerce avec un seul joueur. Utilisez **Stop Trading with Enemies** seulement si vous souhaitez arrêter vos échanges avec tous les non-alliés admissibles, partenaires neutres compris. Aucun de ces boutons ne ferme le commerce de votre adversaire avec les autres joueurs. Un embargo manuel persiste jusqu'à sa suppression ; les cinq minutes concernent un mécanisme distinct, créé par une attaque.
+
+## Choisir la commande et comprendre sa durée
+
+Un embargo ciblé modifie une seule relation commerciale : celle qui vous lie au joueur sélectionné. C'est généralement le choix le plus facile à contrôler lorsque vous avez identifié une connexion précise à fermer. Il est inutile de couper les autres partenaires pour atteindre cette connexion. Le début d'un embargo manuel crée une restriction persistante ; son arrêt supprime votre restriction envers ce joueur. Aucun compte à rebours de cinq minutes ne s'applique à cette commande. Ne prévoyez donc pas une reprise automatique des revenus pour financer votre prochaine défense.
+
+La commande globale effectue plusieurs opérations à la fois. En v0.35.2, elle ignore votre propre joueur, les Bots, vos coéquipiers et les joueurs personnellement alliés avec vous. Elle commence ou arrête ensuite vos embargos envers les autres joueurs admissibles. Le mot essentiel est **vos** : elle ne modifie pas toutes les relations de la carte. Un adversaire riche peut perdre une connexion intéressante avec votre port et continuer à commercer avec plusieurs autres joueurs. Sa richesse persistante ne démontre pas, à elle seule, que votre embargo a échoué.
+
+L'action globale possède un délai de récupération de 100 ticks de simulation. À dix ticks par seconde, cela représente dix secondes de simulation entre deux actions globales. Il faut également qu'au moins un joueur admissible existe. Il n'est pas nécessaire de posséder 100 points d'influence, une capitale en vie ou un port commercial. L'absence de route utile peut rendre la décision économiquement sans intérêt, mais ne constitue pas cette prétendue interdiction. La commande ciblée n'utilise pas le délai de récupération global.
+
+Une attaque peut créer un autre embargo, temporaire cette fois. Sa durée configurée est de 3000 ticks, soit cinq minutes de simulation. Ce n'est pas une variante de cinq minutes disponible dans le bouton manuel. Attaquer pour créer cette restriction engage des soldats et peut modifier les relations diplomatiques par l'attaque elle-même. Ce n'est donc pas une expérience économique sans conséquence militaire. L'arrêt manuel du commerce ne fixe pas, à lui seul, la relation à moins vingt.
+
+| Action | Portée | Durée ou limite |
+| --- | --- | --- |
+| Embargo manuel ciblé | Vos échanges avec un joueur choisi | Persistant ; sans délai global |
+| Embargo manuel global | Vos échanges avec chaque non-allié admissible | Persistant ; délai global de dix secondes |
+| Embargo créé par une attaque | La relation concernée par l'attaque | Temporaire, 3000 ticks |
+
+Le démarrage global laisse un embargo déjà présent inchangé. Il ne transforme notamment pas une restriction temporaire existante en restriction permanente. Si cette différence compte pour votre plan, vérifiez la commande ciblée de cette relation au lieu de supposer qu'un nouveau balayage global renouvelle ou convertit sa durée.
+
+Pour tester brièvement une décision économique, fermez manuellement une relation et choisissez vous-même le moment de la réévaluer. Vous organisez votre propre suivi ; vous n'activez pas une commande temporisée spéciale. Avant de rouvrir, vérifiez aussi si le partenaire vous impose son propre embargo. Supprimer votre restriction ne supprime pas la sienne. Cette distinction explique pourquoi une tentative de reprise peut ne pas rétablir les échanges.
+
+## Mesurer la route que vous pouvez réellement couper
+
+La bonne cible est une relation commerciale observable dont vous pouvez supporter la perte. Commencez par identifier quel port vous appartenant échange avec quel adversaire, puis comparez cette connexion avec vos autres revenus. Un grand empire ennemi n'est pas automatiquement une cible rentable. Si son commerce passe surtout par des tiers, votre arrêt ne retire peut-être qu'une faible part de ses recettes. Si la même connexion constitue votre revenu principal, vous pouvez souffrir davantage que le joueur plus riche.
+
+Imaginez une FFA dans laquelle Bleu commerce avec vous, Vert et Jaune. Vous observez un flux intéressant entre votre port et celui de Bleu, mais vous ne connaissez pas précisément les deux autres relations. Un embargo ciblé sur Bleu arrête la connexion que vous contrôlez. Il n'arrête pas le commerce de Bleu avec Vert ou Jaune. La décision consiste donc à déterminer si la suppression de cette connexion améliore votre position, et non si un clic peut effondrer toute l'économie de Bleu. Gardez cette limite lorsque vous regardez le classement.
+
+Ajoutez maintenant Rouge, un partenaire neutre dont la route doit financer votre prochain achat défensif. Un arrêt global couperait Bleu et Rouge si aucun n'est personnellement allié avec vous. Vous perdriez ainsi la réserve que vous souhaitiez protéger. La commande ciblée ferme Bleu tout en laissant Rouge à l'extérieur de l'action. Si votre objectif est seulement de ne plus financer un rival, la portée supérieure du bouton global n'apporte pas automatiquement un bénéfice. La perte accidentelle de Rouge peut coûter davantage que la pression exercée sur Bleu.
+
+Les navires déjà partis ne garantissent pas un dernier paiement. Pour un navire commercial non capturé, le jeu vérifie pendant son activité si le commerce avec le propriétaire du port de destination reste autorisé. Si ce n'est plus le cas, le navire est supprimé sans son paiement normal à l'arrivée. Un embargo peut donc toucher des navires en route, et pas uniquement les prochains départs. Il s'agit d'une annulation du commerce, pas d'un revenu de piraterie accordé à celui qui appuie sur le bouton.
+
+Une escorte ne contourne pas cette restriction. Un navire de guerre peut protéger une route autorisée contre la capture, mais il ne peut pas forcer une destination sous embargo à accepter le commerce. Réciproquement, un embargo ne défend pas votre côte : l'adversaire peut encore construire une flotte ou préparer un débarquement. Le guide [commerce ou piraterie](/fr/guides/trade-vs-piracy/) aide à séparer la protection d'une route autorisée, la capture d'un navire et la fermeture d'une relation.
+
+Après l'arrêt, observez vos revenus, votre réserve et le trafic de la route concernée. Un intervalle bref peut être brouillé par les achats, les autres ports, les arrivées en gare et les captures. Ne confondez pas ces variations avec une mesure complète de la dépendance ennemie. Maintenez ou annulez l'embargo selon la valeur de la connexion et vos dépenses à venir, plutôt que selon un emoji reçu. Votre position peut s'améliorer même si l'adversaire ne reconnaît jamais publiquement la pression.
+
+## Préserver les coéquipiers et les partenaires neutres
+
+Avant d'utiliser la commande globale en équipe, distinguez trois relations : un coéquipier, un joueur personnellement allié avec vous et un joueur neutre sans alliance. En v0.35.2, les deux premiers groupes sont ignorés. Le troisième ne bénéficie pas d'une protection simplement parce qu'il ne vous a pas attaqué. Le mot **Enemies** ne désigne pas un filtre fondé uniquement sur un score diplomatique hostile. Un partenaire neutre peut être inclus s'il ne figure dans aucun groupe exclu, même si sa route vous est encore précieuse.
+
+Le changement de version est plus limité qu'une refonte complète. La commande globale de v0.34.25 ignorait déjà votre joueur, les Bots et les membres de votre équipe. La v0.35.0 a ajouté l'exception des alliés personnels et renommé le bouton. Préserver les échanges entre coéquipiers était donc déjà possible auparavant ; préserver une alliance personnelle extérieure à cette équipe est la nouveauté. Face à une ancienne capture d'écran, identifiez la relation évoquée avant de conclure que toute la règle a changé.
+
+Prenez une partie avec Bleu dans votre équipe, Vert personnellement allié à vous et Rouge dans une équipe adverse, sans alliance avec vous. Vous souhaitez fermer vos échanges avec Rouge tout en conservant les deux autres relations. Lorsque les conditions de délai et d'admissibilité le permettent, l'action globale ignore Bleu et Vert et inclut Rouge. Les propres coéquipiers de Rouge peuvent néanmoins continuer à commercer avec lui. Votre action ne ferme pas leur réseau interne et ne fait pas automatiquement exécuter le même embargo à Bleu.
+
+Si Jaune est un autre partenaire neutre, il est également inclus, sauf s'il appartient à votre équipe ou possède une alliance personnelle avec vous. Une alliance entre Jaune et Bleu ne signifie pas une alliance entre Jaune et vous. Examinez votre propre relation plutôt que de supposer qu'un accord diplomatique de votre coéquipier protège toutes les routes de chaque membre. Si vous souhaitez conserver Jaune tout en coupant Rouge, préférez la commande ciblée sur Rouge au balayage global.
+
+La reprise demande autant d'attention. L'action globale d'arrêt des embargos ignore elle aussi les coéquipiers et alliés personnels actuels. Si un joueur a été mis sous embargo puis est devenu votre allié, ne supposez pas qu'une nouvelle action globale supprimera nécessairement l'ancienne restriction. Vérifiez cette relation séparément et retirez directement votre embargo si nécessaire. Contrôlez ensuite si le partenaire impose encore sa propre restriction. Les deux directions déterminent la possibilité de reprendre le commerce.
+
+| Relation avec vous | Incluse dans l'action globale v35 ? |
+| --- | --- |
+| Même équipe | Non |
+| Alliance personnelle | Non |
+| Neutre sans alliance | Oui |
+| Allié seulement avec votre coéquipier | Ce seul fait ne protège pas |
+
+Pour coordonner l'équipe, annoncez précisément la relation que vous modifiez. Dire que vous arrêtez vos échanges avec Rouge est plus exact que d'affirmer que son économie est fermée. Cette seconde affirmation peut conduire vos partenaires à sous-estimer un adversaire encore alimenté par d'autres joueurs. Le guide de [coordination du commerce en équipe](/fr/guides/team-trade-coordination/) permet de comparer les routes et les responsabilités avant d'élargir votre décision locale.
+
+## Vérifier le rail et préparer la reprise
+
+Le rail n'est pas universellement immunisé contre les embargos. La prochaine gare d'un train vérifie si le commerce avec son propriétaire est autorisé. Votre propre gare reste disponible pour votre train ; celle d'un autre joueur dépend de la relation commerciale. Un embargo peut donc perturber l'accès aux gares entre joueurs tout en laissant fonctionner un réseau entièrement domestique. La distinction utile concerne la propriété des gares, pas simplement la différence visuelle entre un train et un navire.
+
+Supposez que vos usines et vos gares constituent un réseau domestique, avec une branche vers la gare d'un rival. Fermer le commerce avec ce rival ne désactive pas automatiquement tous vos trains intérieurs. Cela peut cependant rendre la destination extérieure indisponible. Avant de présenter le rail comme une solution de repli indépendante, examinez les gares réellement nécessaires au trajet. Une alternative qui dépend encore du joueur sous embargo ne devient pas autonome parce qu'elle emprunte la terre. Le guide du [réseau ferroviaire](/fr/guides/train-network/) replace les branches et l'accès aux gares dans leur contexte.
+
+Cette distinction change aussi la lecture du rétablissement adverse. Si le rival gagne encore de l'or, son réseau domestique peut fonctionner, ses échanges maritimes avec des tiers peuvent continuer ou une autre source indépendante peut soutenir ses recettes. Aucune de ces observations ne démontre qu'une escorte a vaincu l'embargo. Vérifiez la relation et la destination avant d'intensifier les opérations. Construire davantage de navires à partir d'une mauvaise explication peut consommer la réserve que la décision économique devait justement préserver.
+
+Pour rétablir vos propres échanges, commencez par déterminer qui maintient une restriction. Retirez votre embargo manuel si vous souhaitez rouvrir, puis vérifiez si l'autre joueur vous impose encore le sien ou si une restriction liée à une attaque est toujours présente. N'appuyez pas sans cesse sur le bouton global en espérant supprimer toutes les causes possibles. Le délai et les exclusions actuelles s'appliquent toujours ; l'action ne modifie que vos propres relations admissibles. Une vérification directe d'un partenaire est souvent plus lisible.
+
+Avant d'agir, répondez à quatre questions dans cet ordre : quel partenaire voulez-vous priver de vos échanges ? Quels partenaires utiles l'action globale inclurait-elle aussi ? Quels revenus ou accès aux gares allez-vous perdre ? Quelle observation vous fera maintenir ou inverser la décision ? Ces questions restent utiles sur une carte compacte, une longue route maritime, en FFA et en équipe. La géographie modifie la valeur et la possibilité de remplacer une connexion ; elle ne transforme pas votre bouton en fermeture générale de l'économie ennemie.
+
+Après l'action, contrôlez votre réserve avant d'ajouter une pression militaire. Un arrêt du commerce ne protège pas un port, n'annule pas un débarquement et ne finance pas une flotte de remplacement. Si vous ne pouvez pas défendre l'extrémité de la route, l'embargo seul ne résout pas ce problème. Reliez la décision économique à la défense, mais évaluez chacune avec ses propres observations. Pour reprendre les bases de l'économie et de la réserve, consultez [la première partie](/fr/guides/first-match/) ; pour décider du commerce, utilisez les conditions de portée, de durée et de reprise décrites ici.

@@ -1,0 +1,371 @@
+---
+title: Nukleare Abschreckung und SAM-Netzwerke
+description: Vom ersten Silo bis zum MIRV — Timing nuklearer Schläge, SAM-Platzierung und Anti-Nuklear-Strategie.
+pubDate: 2026-05-12
+updatedDate: 2026-09-11
+tags: [nukes, SAM, deterrence]
+category: Mittel-Endspiel
+difficulty: Fortgeschritten
+version: v34
+freshnessSummary: "In v0.34.11 starten MIRVs bei 25M und steigen je weltweitem Start um 15M; keine globale Startsperre, Sprengköpfe bleiben SAM-Ziele."
+---
+
+## Direkte Antwort
+
+Nukleare Abschreckung heißt, einen glaubwürdigen Gegenschlag zu bewahren und den ersten Schlag des Gegners teuer oder unsicher zu machen. Dafür brauchst du Gold, Silo, geschützte Startfähigkeit und passende SAM-Abdeckung.
+
+Ein SAM ist Warnung und Grundschutz, keine vollständige Sicherheit. Sein Cooldown von 90 Ticks begrenzt den Durchsatz.
+
+In v33.1 ist der MIRV-Träger kein SAM-Ziel, getrennte Sprengköpfe folgen jedoch den normalen Flugbahn- und Zeitprüfungen.
+
+Wähle die Waffe nach Auftrag. Atombomben sind billiger und kleiner. Wasserstoffbomben decken viel mehr Fläche.
+
+Der MIRV-Träger durchquert das Hauptzielsystem der SAMs und verteilt kleine Sprengköpfe, die nach der Trennung zu normalen Zielen im Flug werden.
+
+Starte nicht nur, weil eine Waffe bereitsteht. Ein Schlag sollte Kapazität entfernen, einen Bodenangriff öffnen, eine Route sperren oder eine defensive Ausgabe erzwingen, die deine Lage verbessert.
+
+## Erforderliche Mechaniken
+
+### Raketensilo
+
+Das erste Raketensilo kostet fest 1.000.000 Gold und benötigt 100 Ticks Bauzeit. Es ist die Startplattform für Atomwaffen.
+
+Silo-Upgrades verkürzen die Nachladezeit. Mehrere Silos erhöhen die Startkapazität, doch jedes offene Silo kann mit seinem Territorium erobert werden.
+
+Ein Silo ohne finanzierte Waffe bleibt ein Signal. Ohne Schutz, Gold oder überlebensfähigen Kern ist es noch keine verlässliche Abschreckung.
+
+### Atombombe
+
+Eine Atombombe kostet 750.000 Gold. Ihre angegebenen Radien betragen 12 Tiles innen und 30 Tiles außen.
+
+SAM-Werfer können sie abfangen. Der niedrigere Preis erlaubt früher mehrere Starts, doch auch Wiederholungen treffen auf Cooldown und Abdeckungsregeln der SAMs.
+
+### Wasserstoffbombe
+
+Eine Wasserstoffbombe kostet 5.000.000 Gold. Ihr innerer Radius beträgt 80 Tiles, der äußere 100.
+
+Auch sie ist durch SAM abfangbar. Die größere Fläche macht Abstand und überlappende Abdeckung noch wichtiger als gegen eine Atombombe.
+
+### MIRV
+
+Der nächste MIRV kostet in v0.34.11 25.000.000 Gold plus 15.000.000 je früherem weltweiten Start. Keine globale Startsperre; Silo-Rohre laden einzeln nach.
+
+Der Träger spaltet sich in mehrere MIRV-Sprengköpfe. Jeder Sprengkopf hat angegebene Innen- und Außenradien von 12 und 18 Tiles.
+
+Der MIRV-Träger kann nicht abgefangen werden.
+
+Nach der Trennung prüft die [SAM-Ausführung aus v0.33.1](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.1/src/core/execution/SAMLauncherExecution.ts) jeden Sprengkopf wie andere unterstützte Nukes nach Flugbahn, Reichweite, Timing, bereiten Schüssen und Cooldown.
+
+Der MIRV-Start setzt auch das tatsächliche Missile Silo in den Cooldown. Ein sofortiger Folgeschlag braucht deshalb ein weiteres bereites Silo oder ein späteres Zeitfenster.
+
+Trägerimmunität macht die MIRV nicht zum automatischen Finisher. Lokaler Sprengkopfabfang, Preis, kleiner Radius, Zielstreuung und schnelle Rückeroberung bleiben relevant.
+
+### SAM-Werfer
+
+Der erste SAM kostet 1.500.000 Gold. Die Kostenformel lautet `min(3.000.000, (n+1) × 1.500.000)`, sodass spätere SAMs ein Limit von 3.000.000 pro Bau erreichen.
+
+Der Bau dauert 300 Ticks oder etwa 30 Sekunden. Ein unfertiger SAM löst keinen bereits anfliegenden Angriff.
+
+Der Cooldown beträgt 90 Ticks, also ungefähr neun Sekunden. Ein einzelner Werfer kann keine unbegrenzte Folge eng getakteter Atom- oder Wasserstoffbomben abfangen.
+
+Die Reichweite folgt `150 - 480 / (level + 5)`. Die ersten Stufen ergeben 70, etwa 81, 90, etwa 97 und 102 Tiles. Höhere Stufen nähern sich dem Limit von 150.
+
+Das Abfangen braucht zudem ein nicht negatives Vorfeuerfenster: `nukeReachTick - samReachTick >= 0`. Kartenabdeckung reicht nicht, wenn die Rakete den Flugweg nicht rechtzeitig erreicht.
+
+### Citys als strategische Tiefe
+
+Jede City-Stufe fügt 250.000 Truppenlimit hinzu. Der feste Puffer fängt keine Waffe ab, kann aber mehr Kapazität für Verteidigung und Erholung nach Verlusten lassen.
+
+Citys, Silos, SAMs und Ports können mit erobertem Land den Besitzer wechseln. Nuklearverteidigung umfasst daher auch das Territorium um das Netzwerk.
+
+## Entscheidungsrahmen
+
+### Schritt 1: Festlegen, was überleben muss
+
+Liste Anlagen auf, deren Verlust deinen Plan beendet: Silos, hochstufige Citys, Schlüssel-Ports, Factories, eine schmale Landverbindung oder die einzige sichere Expansionsroute.
+
+Decke nicht leeres Gebiet ab, nur weil es zentral aussieht. Richte SAM-Zonen auf Anlagen und Wege aus, die Gegenschlag oder Erholung bewahren.
+
+### Schritt 2: Das gegnerische Waffenset bestimmen
+
+Besitzt der Gegner ein Silo, aber wenig Gold, sind Atombomben die billigere Gefahr. Bei 5.000.000 wird die Wasserstoffbombe möglich, bei 25.000.000 die erste MIRV.
+
+Gold ist nicht immer exakt sichtbar. Nutze diese Summen als Fähigkeitsschwellen, nicht als Beweis für eine vorhandene Waffe.
+
+### Schritt 3: Abdeckung von Redundanz trennen
+
+Abdeckung fragt, ob ein Ziel in SAM-Reichweite liegt. Redundanz fragt, ob ein weiterer fertiger SAM feuern kann, während der erste abkühlt.
+
+Zwei überlappende SAM-Kreise verbessern den Schutz eines Kerns gegen Salven. Liegen beide Werfer in einem äußeren 100-Tile-Radius, kann ein erfolgreicher Treffer das ganze Netz bedrohen.
+
+Verteile die Werfer und bewahre trotzdem Überlappung am wichtigen Ziel. Es gibt keinen universellen Abstand für jede Kartenform und SAM-Stufe.
+
+### Schritt 4: Budget für Vergeltung bewahren
+
+Das erste Silo plus erster SAM kostet 2.500.000 Gold, noch ohne Waffe. Eine Atombombe erhöht das Paket auf 3.250.000.
+
+Eine geschützte Wasserstofffähigkeit braucht mindestens 7.500.000 für erstes Silo, ersten SAM und Bombe, noch ohne Upgrades oder Redundanz.
+
+Leere die Kasse nicht für die sichtbare Waffe, wenn dadurch SAM, City oder Bodenverteidigung fehlen, die den Startplatz am Leben halten.
+
+### Schritt 5: Einen Schlagauftrag wählen
+
+Nutze einen kleinen Schlag für ein kleines Ziel. Nutze große Fläche bei genügend Zieldichte. Nutze MIRV, wenn verteilte Flugbahnen mehr Wert schaffen, als die bereite SAM-Abdeckung entfernen kann.
+
+Formuliere vor dem Start den Folgezug in einem Satz. Kannst du nicht erklären, was sich nach dem Einschlag ändert, behalte die Waffe als Druckmittel oder investiere anders.
+
+## Zeitplan und schrittweise Ausführung
+
+### Vor nuklearen Ausgaben
+
+Sichere genug Land und Wirtschaft für das Paket, nicht nur für einen Teil. Prüfe vor dem Sparen, ob Nukes oder SAMs in der Lobby deaktiviert sind.
+
+Halte Schlüsselgebäude von der Grenze entfernt. Ein Nuklearnetz, das ein normaler Bodenangriff erobern kann, ist keine nukleare Lösung.
+
+### Abschreckung aufbauen
+
+Baue das Silo dort, wo es im verteidigten Kern bleibt. Starte den ersten SAM früh genug, damit seine 300 Ticks Bauzeit vor dem erwarteten Gefahrenfenster enden.
+
+Lege gedanklich einen Kreis um die Anlagen, die überleben müssen. Die 70 Tiles der ersten Stufe sind der Ausgangspunkt der Planung.
+
+Zeige keine leere Kasse durch Überbau. Halte genug Gold für die geplante Waffe oder eine weitere defensive Reaktion zurück.
+
+### Erster fertiger Schild
+
+Prüfe nach Fertigstellung, welche Citys, Silos und Wege wirklich in Reichweite liegen. Ein SAM-Symbol beweist nicht die Abdeckung des ganzen Kerns.
+
+Beachte die Fluggeometrie. Die Vorfeuerformel zeigt, dass Abfangen von Erreichungszeit und nominalem Kreis abhängt.
+
+Bei KI-Gegnern sagen bestehende Gebäudehinweise, dass KI-Nukes SAM-Ziele meiden. Das verstärkt Abschreckung, ändert aber weder menschliche Ziele noch Trägerimmunität oder die normalen Prüfungen nach der Trennung.
+
+### Redundanzphase
+
+Füge einen zweiten SAM hinzu, wenn der erste etwas schützt, das keine Cooldown-Lücke überstehen darf. Der zweite Werfer kostet nach der Formel 3.000.000.
+
+Versetze ihn so, dass beide den Kern decken, ohne jeden Werfer und jedes Silo in denselben kompakten Sprengbereich zu stellen.
+
+Kaufe Reichweite nur, wenn der größere Kreis eine echte Anlage oder Flugroute einschließt. Reichweite ohne Zweck ist teure Dekoration.
+
+### Schlag vorbereiten
+
+Prüfe Ziel, gegnerische SAM-Kreise, Bodenfolge und eigenes Gegenschlagrisiko. Starte nicht, wenn der Einschlag diese Bedingungen nicht verändert.
+
+Bei Atom- und Wasserstoffbomben musst du auf gedeckten Flugwegen mit Abfang rechnen. Bei MIRV erreicht der Träger die Trennung; prüfe danach, ob jedes wichtige Ziel im 50-Tile-Schutzbereich eines Werfers liegt.
+
+### Start und Folgeaktion
+
+Starte, wenn Truppen, Verbündete oder Marine die Öffnung nutzen können. Ein Krater ohne Folgezug kann neutraler Raum werden, den der Gegner zurücknimmt.
+
+Beobachte danach Silo-Nachladen, gegnerische Bauten, SAM-Cooldowns und dein Gold. Wiederhole das Ziel nicht automatisch, wenn der erste Schlag die Geometrie verändert hat.
+
+### Erholung nach einem Einschlag
+
+Baue genau die Fähigkeit neu, die der Schlag entfernen sollte. Ersetze gefallene SAM-Abdeckung, verlorenes City-Cap oder die Verteidigung einer geöffneten Route.
+
+Im Water-Nukes-Modus zählt auch schnelle Rückexpansion, weil zerstörtes herrenloses Land zu Wasser werden kann. Nutze dafür den eigenen Guide.
+
+## Zahlenszenarien
+
+### Szenario 1: Kleinste sichtbare Abschreckung
+
+Ein erstes Silo kostet 1.000.000, ein erster SAM 1.500.000, zusammen 2.500.000. Die angegebenen Bauzeiten sind 100 und 300 Ticks.
+
+Eine Atombombe kostet weitere 750.000 und erhöht das Paket auf 3.250.000. Es enthält Startfähigkeit, eine Waffe und eine Schicht Schutz gegen abfangbare Nukes.
+
+Es bietet keine Salvenredundanz und keinen flächigen MIRV-Schutz. Nahe Ziele werden gegen Sprengköpfe geschützt; der Wert hängt weiter von Platzierung und Bereitschaft ab.
+
+### Szenario 2: Kosten überlappender SAMs
+
+Der erste SAM kostet 1.500.000, der zweite 3.000.000. Zwei Werfer kosten daher 4.500.000 vor Upgrades.
+
+Ein dritter kostet ebenfalls 3.000.000, weil die Formel dort deckelt. Drei nicht aufgewertete Werfer kosten insgesamt 7.500.000.
+
+Das Budget kauft mehr Abfangdurchsatz, aber nur dort, wo Kreise und Vorfeuerfenster den ankommenden Weg decken.
+
+### Szenario 3: Reichweite nach Stufe
+
+Nach der generierten Formel ergeben Stufen eins bis fünf 70, etwa 81, 90, etwa 97 und 102 Tiles.
+
+Der Gewinn pro Stufe sinkt auf dem Weg zu 150. Werte auf, wenn eine konkrete Anlage oder Route in den Kreis kommt, nicht weil die Stufenzahl klein aussieht.
+
+### Szenario 4: Zwei Atombomben gegen eine Wasserstoffbombe
+
+Zwei Atombomben kosten 1.500.000 und haben jeweils 12/30 Tiles innen/außen. Eine Wasserstoffbombe kostet 5.000.000 und hat 80/100.
+
+Das billigere Paar bietet zwei Starts und zwei mögliche Ziele. Die Wasserstoffbombe bietet eine viel größere Einzelfläche. SAMs können beide Typen abfangen.
+
+Die bessere Wahl hängt von Zieldichte, Abdeckung, Cooldown-Timing und Auftrag ab. Der Preis macht die Waffen nicht austauschbar.
+
+### Szenario 5: MIRV-Initiative
+
+Zwei aufeinanderfolgende MIRVs ab null kosten 65.000.000. Der erste verteuert den zweiten für alle auf 40M; ein bereites Silo kann ohne globale Wartezeit feuern, sofern genug Gold vorhanden ist.
+
+Der Anstieg belohnt gezielten Einsatz. Der Träger umgeht SAM-Zielerfassung, getrennte Sprengköpfe können jedoch zerstört werden; ihre Radien sind 12/18, das Silo geht in den Cooldown und v24-Krater lassen sich schnell zurücknehmen.
+
+### Szenario 6: City-Puffer
+
+Eine City-Stufe fügt 250.000 Truppenlimit hinzu. Zwei Stufen geben 500.000, vier Stufen 1.000.000.
+
+Das verkleinert keinen Sprengradius. Es gibt der Position mehr Kapazität vor und nach einem Treffer, sofern die City unter deiner Kontrolle bleibt.
+
+## Gegenmaßnahmen der Gegner
+
+### SAM-Sättigung
+
+Ein Gegner kann mehrere abfangbare Waffen eng takten. Ein einzelner SAM hat 90 Ticks Cooldown. Abdeckung ohne zweiten bereiten Werfer kann einen späteren Schuss offenlassen.
+
+Kontere mit überlappenden fertigen Werfern auf Kernanlagen, ohne einen Cluster zu bauen, den eine erfolgreiche Wasserstoffbombe komplett bedroht.
+
+### MIRV-Sättigung
+
+SAMs können den Träger nicht abfangen, getrennte Sprengköpfe aber nach normalen Flugbahnprüfungen bekämpfen. Decke wichtige Pfade überlappend und behalte Abstand, mehrere wiederherstellbare Kerne, Bodentruppen und Wiederaufbauwirtschaft.
+
+Werte nicht einen SAM weiter auf, als würde Reichweite allein jeden Abschuss garantieren. Die breite MIRV-Antwort lautet Überlappung, bereite Schüsse, Widerstandsfähigkeit und Erholung.
+
+### Verteilte Ziele
+
+Ein Gegner kann Citys, Silos, Ports und SAMs trennen, damit eine Explosion weniger Wert trifft. Das senkt die Rendite einer Wasserstoffbombe.
+
+Wähle dann ein engeres Ziel, koordiniere mehrere Fronten oder behalte die Waffe als Druckmittel, statt einen schwachen Schuss zu erzwingen.
+
+### Eroberung am Boden
+
+Silos und SAMs wechseln mit erobertem Territorium den Besitzer, Verteidigungsposten werden zerstört. Ein Landangriff kann das Nuklearnetz ohne Abfangkampf zerlegen.
+
+Schütze die umliegende Grenze und halte Truppen bereit. Nuklearverteidigung ohne normalen Eroberungsschutz hat ein Loch, das kein Werfer deckt.
+
+### Wirtschaftliche Verweigerung
+
+Gegner können Ports, Bahnlinien oder Land angreifen, damit du die nächste Waffenschwelle nicht erreichst. Ein 25-Millionen-MIRV-Plan ist fragil, wenn er von einer offenen Einnahmequelle abhängt.
+
+Kontere mit gemischtem Einkommen, geschützter Infrastruktur und einer billigeren Option, sobald das alte Budget unrealistisch wird.
+
+### Den Krater zurückerobern
+
+Der v24-Hinweis sagt, dass MIRV-Krater schnell erobert werden können. Ohne bereite Truppen kann der Verteidiger Kontrolle wiederherstellen.
+
+Koordiniere den Start mit der Einheit oder Grenzbewegung, die vom Einschlag profitiert.
+
+## Fehlermuster
+
+### Ungeschütztes Silo
+
+Ein Silo außerhalb der SAM-Abdeckung und nahe einer schwachen Grenze bietet sichtbaren Wert für Nuklear- und Landangriffe. Halte die Startfähigkeit im verteidigten System.
+
+### Vertrauen in einen SAM
+
+Ein Werfer schafft echte Abdeckung, besonders gegen KI-Ziele. Sein Cooldown öffnet trotzdem Lücken, und sein MIRV-Schutz gilt nur nah zielenden Sprengköpfen. Bezeichne ihn als erste Schicht, nicht als ganzen Schild.
+
+### Kompaktes Nuklearviertel
+
+Alle Citys, Silos und SAMs zu bündeln vereinfacht die Abwehr, bis eine große Explosion sie gemeinsam erreicht. Bewahre Überlappung ohne Einzelpunktversagen.
+
+### SAM in letzter Sekunde
+
+Der Bau dauert 300 Ticks. Ein Start nach sichtbarer Warnung kann den Werfer unfertig lassen, wenn die Waffe eintrifft.
+
+### Blindes Atombomben-Spam
+
+Mehrere Atombomben erzeugen mehrere Starts, doch gedeckte Schüsse können abgefangen werden. Zähle gegnerische Werfer, Cooldowns, Wege und Zielwert.
+
+### MIRV als automatischer Sieg
+
+SAM-Immunität garantiert nur fehlendes Abfangen, nicht dauerhafte Kontrolle. Kleine Sprengkopfradien, hoher Preis, Streuung und eroberbare Krater begrenzen das Ergebnis.
+
+### Bis null ausgeben
+
+Eine Waffe, die die Kasse leert, lässt womöglich keine Antwort auf den Gegenschlag. Halte ein Budget für Truppen, Abdeckung oder Ersatzbauten.
+
+### Kein Folgezug
+
+Schaden ist nicht gleich strategischer Gewinn. Ohne Land-, Marine- oder Verbündetenaktion kann der Verteidiger wiederaufbauen oder zurückexpandieren.
+
+## Anpassungen an Modus und Karte
+
+### Nukes deaktiviert
+
+Baue keinen Atomplan um gesperrte Waffen. Lenke dasselbe Golddenken auf Citys, Posts, Handel, Züge oder Seekontrolle.
+
+### SAMs deaktiviert
+
+Atom- und Wasserstoffbomben verlieren ihren normalen Abfangjäger. Verteile Anlagen, bewahre mehrere Kerne und biete kein dichtes Ziel für das ganze gegnerische Budget.
+
+### Water Nukes aktiviert
+
+Zerstörtes herrenloses Land kann nach dem Einschlag zu Wasser werden. Die Sprenggrößen bleiben gleich, doch neue dauerhafte Wasserwege können entstehen.
+
+Lies den [Water-Nukes-Guide](/de/guides/water-nukes/), bevor du den normalen Wiederaufbauplan nutzt.
+
+### FFA
+
+Abschreckung umfasst Diplomatie. Ein sichtbarer Gegenschlag kann einen Nachbarn bremsen, während eine andere Front offen bleibt. Allianzen behalten dennoch Dauer und Verratsregeln.
+
+### Team-Modi
+
+Teilt Rollen und nennt Ziele. Ein Spieler finanziert Startfähigkeit, andere liefern Bodenfolge. Ein zentrales Arsenal wird aber auch zum klaren Feindziel.
+
+### Enge regionale Karten
+
+Der äußere 100-Tile-Radius einer Wasserstoffbombe deckt mehr von einem kompakten Kern ab. Wenn Abstand fehlt, wird ein zweiter Kern oder eine weitere Route wichtiger.
+
+### Große Kontinentalkarten
+
+Ein SAM-Kreis deckt womöglich nur einen Cluster. Baue Zonen um echte Anlagen, statt das ganze Territorium einfärben zu wollen.
+
+Nutze die [Kartendatenbank](/de/database/maps/) für das Kartenset und bewerte Distanz und Topologie anschließend in der Partie.
+
+## FAQ
+
+### Was ist die billigste nukleare Abschreckung?
+
+Erstes Silo plus erster SAM kosten 2.500.000 Gold vor einer Waffe. Mit einer Atombombe steigt das Paket auf 3.250.000.
+
+### Wie viel kostet ein MIRV in OpenFront?
+
+Der erste MIRV kostet 25.000.000 Gold; jeder weltweite Start verteuert den nächsten um 15.000.000. v0.34.11 hat keine globale Startsperre.
+
+### Kann ein SAM jede Nuke stoppen?
+
+Nein. Er fängt Atom- und Wasserstoffbomben ab, nicht den MIRV-Träger, und kann vor seinem 90-Tick-Cooldown nur ein unterstütztes Ziel bekämpfen. Getrennte Sprengköpfe sind unterstützt, doch Flugbahn und Timing entscheiden weiter.
+
+### Welche Reichweite hat der erste SAM?
+
+Die Formel ergibt 70 Tiles auf Stufe eins. Stufe zwei liegt bei etwa 81, Stufe drei bei 90. Spätere Stufen nähern sich 150.
+
+### Soll ich zwei SAMs für Überlappung bündeln?
+
+Überlappe Kernanlagen, aber trenne Werfer so, dass eine große Explosion nicht das ganze Netz bedroht. Der genaue Abstand hängt von Karte und Stufen ab.
+
+### Atombombe oder Wasserstoffbombe?
+
+Wähle Atom für einen billigeren kleinen Auftrag oder mehrere Starts. Wähle Wasserstoff, wenn die Fläche 80/100 den Preis von 5.000.000 rechtfertigt.
+
+### Stoppt SAM eine MIRV?
+
+Teilweise. Der Träger ist nicht abfangbar. Nach der Trennung wird jeder Sprengkopf zu einem normalen Ziel; Reichweite, Flugbahn, Flugzeit des Abfangjägers, bereite Schüsse und Cooldown entscheiden, was durchkommt.
+
+### Ist MIRV immer besser als eine Wasserstoffbombe?
+
+Nein. Der Träger durchquert die SAM-Zielerfassung, doch getrennte Sprengköpfe können zerstört werden.
+
+Die erste kostet 25.000.000, spätere werden teurer, das Silo geht in den Cooldown, jeder Kopf ist kleiner und v24-Krater lassen sich schnell zurückerobern.
+
+### Wohin sollte ich zielen?
+
+Ziele auf Anlage oder Route, deren Verlust einen konkreten Folgezug ermöglicht. Dichte Citys, Startfähigkeit, Handel und schmale Verbindungen zählen, aber prüfe zuerst die Abdeckung.
+
+### Wann sollte ich starten?
+
+Starte, wenn der Einschlag Kontrolle, Kapazität, Einkommen oder defensive Ausgaben verändert. Ohne Folgezug kann fortgesetzte Abschreckung wertvoller sein.
+
+## Als Nächstes lesen
+
+Prüfe [Atomwaffen- und SAM-Mechaniken](/de/mechanics/nukes/) für Referenztabelle und Formeln.
+
+Nutze die [Gebäudedatenbank](/de/database/structures/) und [Einheitendatenbank](/de/database/units/) für extrahierte Kosten, Bauzeiten und Waffenhinweise.
+
+Lies [Wirtschaftsgrundlagen](/de/strategies/economy-fundamentals/), bevor du dich auf 5.000.000 oder 25.000.000 festlegst.
+
+Prüfe die [Shortcuts](/de/shortcuts/) für normale Startsteuerung. Kehre danach zur [FFA-Eröffnung](/de/strategies/ffa-opening/) oder [Team-Seekontrolle](/de/strategies/team-naval-control/) zurück.
+
+Wenn ein Hafen und seine Veteranenschiffe zum Ziel werden, erklärt der [Veteranen- und Reparatur-Guide](/de/guides/warship-veterancy/) Kapazität, Rückzugsgrenze und den Wert eines erhaltenen Rumpfs.

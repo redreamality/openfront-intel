@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Callout from '../../../components/Callout.astro';
+import FormulaBlock from '../../../components/FormulaBlock.astro';
+import formulas from '../../../data/formulas.json';
+const nukes = formulas.groups.nukes;
+---
+
+<BaseLayout title="Kernwapens en SAM" description="Alle waarden en interacties van AtomBomb, HydrogenBomb, MIRV en het SAM-luchtafweernet.">
+  <PageHeader eyebrow="MECHANIEK · 06" title="Kernwapens en SAM" lead="De kernaanvallen in OpenFront zijn 'killers die met goud betaald worden'. Wie de explosiestraal, de SAM-range en MIRV kan berekenen begint na 5 minuten een dimensievoorsprong te nemen." />
+  <article class="container-prose py-10 prose prose-invert max-w-none">
+    <h2>Harde cijfers van de drie kernwapens</h2>
+    <table>
+      <thead>
+        <tr><th>Naam</th><th>Kosten</th><th>inner</th><th>outer</th><th>SAM kan onderscheppen</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>AtomBomb</td><td>750.000</td><td>12</td><td>30</td><td>✓</td></tr>
+        <tr><td>HydrogenBomb</td><td>5.000.000</td><td>80</td><td>100</td><td>✓</td></tr>
+        <tr><td>MIRVWarhead</td><td>— (vrijgegeven door MIRV)</td><td>12</td><td>18</td><td>✓ normaal SAM-doel tijdens de vlucht</td></tr>
+        <tr><td>MIRV (voertuig)</td><td>25M + 15M per eerdere lancering</td><td colspan="2">splitst in meerdere MIRVWarheads</td><td>✗</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Gedrag in de v0.34.11-broncode:</strong> de drager blijft buiten de SAM-doellijst. Na de splitsing volgt elke MIRVWarhead NukeExecution en de normale baancontrole. De eerste drager kost 25M; elke wereldwijde lancering verhoogt de volgende prijs met 15M. Geen wereldwijde lanceerblokkade. <a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/src/core/execution/SAMLauncherExecution.ts" target="_blank" rel="noopener">Controleer SAM-selectie</a>, <a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/src/core/execution/MIRVExecution.ts" target="_blank" rel="noopener">MIRV-uitvoering</a> en <a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.34.11/src/core/configuration/Config.ts" target="_blank" rel="noopener">prijsformule</a>.</p>
+    <Callout type="spec" title="Interpretatie van de explosiestraal">
+      <p>Alle tiles binnen <strong>inner</strong> worden voor 100% vernietigd. <strong>outer</strong> is de buitenste ring en verspreidt zich via een BFS-kans (ongeveer 50%), met een achterblijvende fallout-zone. Deze straling verzwakt de mag van de aanvaller tijdelijk: <code>mag *= (5 − 2 × falloutRatio)</code>.</p>
+    </Callout>
+
+    <h2>Atom Bomb-bundels en Silo-timing in v34</h2>
+    <p><code>8</code> eenmaal kiest x1, tweemaal x5. Het radiale menu biedt Atom Bomb x1/x2/x5/xMax; Hydrogen Bomb en MIRV blijven enkel. Goud, maximaal 50 acties en de geladen buizen van alle Silos begrenzen de bundel.</p>
+    <p>Dezelfde Silo lanceert bommen met telkens één tick ertussen; verschillende gereedstaande Silos kunnen in dezelfde tick elk één lanceren. De bundel versnelt invoer, maar laat niet alle bommen uit dezelfde Silo tegelijk vertrekken en omzeilt geen SAM. Controleer de <a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.34.0-beta1/src/core/game/Game.ts" target="_blank" rel="noopener">bundellimieten</a>, <a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.34.0-beta1/src/client/hud/layers/RadialMenuElements.ts" target="_blank" rel="noopener">radiale aantallen</a> en <a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.34.0-beta1/src/core/execution/NukeExecution.ts" target="_blank" rel="noopener">Silo-planning</a>.</p>
+
+    <h2>Watercore-modus (isWaterNukes)</h2>
+    <p>Wanneer ingeschakeld, wordt de explosie berekend als een <strong>gladde cirkel</strong> in plaats van BFS-verspreiding, wat betekent dat ook de zee gelijkmatig wordt opgeruimd — een grote dreiging voor spelers aan de kust. Standaard uitgeschakeld in private lobbies.</p>
+
+    <h2>SAM-afweer</h2>
+    <FormulaBlock label={nukes} items={nukes.items} />
+    <ul>
+      <li><strong>Onderschept AtomBomb, HydrogenBomb en vliegende MIRVWarheads</strong> met dezelfde baan- en tijdlogica. De drager vóór de splitsing is geen doel.</li>
+      <li>Bereik groeit van 70 tot maximaal 150 tiles: minstens niveau 3 (ca. 90-100 tiles) vormt een echt verdedigingsschild.</li>
+      <li>Cooldown 90 ticks ≈ 9 seconden. Verschillende Silos kunnen samen starten en dezelfde Silo vuurt per tick; één gereedstaande SAM dekt de hele bundel niet — laat 2 à 3 installaties overlappen.</li>
+      <li>Bouwduur 300 ticks (30 seconden); niet last-minute te improviseren.</li>
+    </ul>
+
+    <h2>Aanbevelingen voor het tempo van kernaanvallen</h2>
+    <ol>
+      <li><strong>Vóór 3 minuten</strong>: bouw geen kernwapens; goud is beter besteed aan City/Port.</li>
+      <li><strong>3-5 minuten</strong>: 1 Missile Silo + 1 SAM als afschrikking.</li>
+      <li><strong>5-8 minuten</strong>: 5M goud sparen voor een waterstofbom, gericht op vijandelijke City-clusters of Silo.</li>
+      <li><strong>Na 8 minuten</strong>: controleer eerst de actuele MIRV-prijs voordat je de tegenstander dwingt zijn SAM-dekking te spreiden.</li>
+    </ol>
+
+    <Callout type="warn" title="MIRV is psychologische oorlogvoering">
+      <p>De <strong>echte waarde van MIRV is verzadiging, geen gegarandeerde inslag</strong>. Na de splitsing wordt elke kernkop een normaal SAM-doel. Aanvallers moeten geladen schoten of gedekte banen overbelasten; verdedigers overlappen lanceerders zonder ze in één explosiegebied te stapelen.</p>
+    </Callout>
+
+    <h2>Belangrijke punten voor anti-nuke</h2>
+    <ul>
+      <li>Minstens 2 SAM's bedekken hetzelfde doel, voor gelijktijdige inkomende bommen.</li>
+      <li>SAM's niet opeenpakken — één H-bom met outer 100 tiles veegt ze allemaal weg.</li>
+      <li>Plaats Silo's bij voorkeur binnen de SAM-dekking om te vermijden dat ze door tegenaanvallen worden uitgeschakeld.</li>
+      <li>Een City upgraden is ook "anti-nuke": de bevolkingsbuffer laat je een H-bom overleven zonder in te storten.</li>
+    </ul>
+  </article>
+</BaseLayout>

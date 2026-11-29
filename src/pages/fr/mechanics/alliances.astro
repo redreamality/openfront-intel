@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Callout from '../../../components/Callout.astro';
+import FormulaBlock from '../../../components/FormulaBlock.astro';
+import formulas from '../../../data/formulas.json';
+const alliance = formulas.groups.alliance;
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Alliances et trahisons" description="Durée des alliances dans OpenFront.io, mécanique de renouvellement, embargo automatique et détail du malus de trahison.">
+  <PageHeader eyebrow="MÉCANIQUES · 07" title="Alliances et trahisons" lead="L'alliance est le plus grand levier du mid-game. Comprendre l'horloge de 5 minutes, la fenêtre de renouvellement et le coût de la trahison est la clé pour lire les intentions adverses." />
+  <article class="container-prose py-10 prose prose-invert max-w-none">
+    <h2>Données essentielles des alliances</h2>
+    <FormulaBlock label={alliance} items={alliance.items} />
+
+    <h2>Cycle de vie d'une alliance</h2>
+    <ol>
+      <li><strong>Demande</strong> : l'un des deux clique sur le portrait de l'autre → Request Alliance.</li>
+      <li><strong>Acceptation</strong> : l'autre accepte = alliance établie, compte à rebours de 3000 ticks (5 minutes).</li>
+      <li><strong>Invitation à renouveler</strong> : 300 ticks (30 secondes) avant expiration, les deux camps reçoivent une invitation « Extend ».</li>
+      <li><strong>Les deux acceptent</strong> : renouvellement pour 5 nouvelles minutes.</li>
+      <li><strong>Un seul accepte</strong> : passage en « fenêtre d'extension », l'autre a encore le temps de répondre ; sans réponse à l'expiration, l'alliance s'éteint naturellement (sans trahison).</li>
+    </ol>
+
+    <h2>Le coût de la trahison (Betrayal)</h2>
+    <Callout type="danger" title="Rompre le pacte de sa propre initiative = entrer en état traitor">
+      <ul>
+        <li>Défense ×0,5 (vous prenez double)</li>
+        <li>Vitesse de progression ×0,8</li>
+        <li>Durée 300 ticks (30 secondes)</li>
+        <li>Embargo automatique contre l'ex-allié + certains joueurs</li>
+        <li>Bannière rouge « Betrayed » dans l'UI, et en v24 un bord rouge d'avertissement (devalnor)</li>
+      </ul>
+    </Callout>
+
+    <h2>Embargo</h2>
+    <ul>
+      <li><strong>Embargo temporaire</strong> : déclenché automatiquement par une action offensive, dure 300 ticks.</li>
+      <li><strong>Embargo permanent</strong> : configuré manuellement, jusqu'à ce que le joueur le lève lui-même.</li>
+      <li>Aucun navire de commerce ne spawn entre les parties sous embargo ; un embargo multilatéral peut étrangler la production d'or d'un camp.</li>
+      <li>Les Bots ne pratiquent pas le commerce, embargonner un Bot n'a aucun intérêt.</li>
+    </ul>
+
+    <h2>Avantages cachés des alliances</h2>
+    <ul>
+      <li>Quand un train traverse une City alliée : <strong>35k</strong> (vs 25k équipe / 10k chez soi). Le réseau ferré allié est le plus gros levier de saut économique.</li>
+      <li>L'allié voit le détail de vos troupes/bâtiments (partage de vision).</li>
+      <li>Les dégâts collatéraux nucléaires bénéficient d'une protection automatique d'alliance, mais <strong>pas d'exemption</strong> — les gros nukes touchent quand même le territoire allié.</li>
+    </ul>
+
+    <Callout type="tip" title="Les trois principes du choix d'allié">
+      <ol>
+        <li>Cherchez un joueur avec un <strong>adversaire commun</strong> : celui que vous voulez frapper est aussi sa cible — relation la plus stable.</li>
+        <li>Cherchez quelqu'un de <strong>géographiquement proche mais non frontalier</strong> : permet navires de commerce et trains, sans frictions de frontière.</li>
+        <li>Évitez les joueurs <strong>visiblement plus faibles</strong> : ils peuvent rompre l'alliance pour se sauver à l'instant d'une attaque, vous laissant en pire posture.</li>
+      </ol>
+    </Callout>
+
+    <h2>Fenêtres pour une trahison surprise</h2>
+    <p>Quelques rares situations justifient une rupture :</p>
+    <ul>
+      <li>Le bouclier nucléaire adverse n'est pas en place et vous avez déjà une HydrogenBomb prête — pendant les 30 secondes de traitor, salve d'hydrogen + poussée terrestre sur le cœur.</li>
+      <li>Le maxTroops adverse est presque saturé et votre propre population aussi — le 0,8× speed après trahison n'est plus un gros handicap, vous progressiez déjà lentement.</li>
+      <li>Vous êtes le maillon faible d'une alliance à trois, rester signifie mourir — trahir le gros allié pour piller le territoire du tiers.</li>
+    </ul>
+    <p>Sinon, <strong>laisser l'alliance expirer naturellement sans renouveler</strong> est plus rentable que trahir : pas de malus, pas d'embargo automatique, juste une non-reconduction.</p>
+    <p>Face à une Nation, consultez le <a href={`${base}fr/mechanics/nations/`}>guide de décision de l'IA des Nations</a> pour comprendre ses candidats d'alliance et de trahison en v0.33.7.</p>
+  </article>
+</BaseLayout>

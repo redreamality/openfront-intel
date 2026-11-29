@@ -1,0 +1,166 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import CollectionIntro from '../../../components/CollectionIntro.astro';
+import SearchAnswerPaths from '../../../components/SearchAnswerPaths.astro';
+import FirstMatchQuickStart from '../../../components/FirstMatchQuickStart.astro';
+import GuideCatalog from '../../../components/GuideCatalog.astro';
+import { byLang } from '../../../i18n';
+
+const LANG = 'de';
+const base = import.meta.env.BASE_URL;
+const all = (await getCollection('guides', ({ data }) => !data.draft))
+  .filter(byLang(LANG))
+  .sort((a, b) => (b.data.updatedDate ?? b.data.pubDate).valueOf() - (a.data.updatedDate ?? a.data.pubDate).valueOf());
+---
+
+<BaseLayout title="Anleitungen" description="OpenFront.io Tutorials vom Anfänger bis Fortgeschrittenen, Bedienfeld, Tastenkürzel und Analyse der ersten Partie.">
+  <PageHeader eyebrow="GUIDES" title="Anleitungen" lead="Schritt für Schritt vom Öffnen des Spiels bis zu deiner ersten erfolgreichen Expansion." />
+  <FirstMatchQuickStart compact />
+  <SearchAnswerPaths kind="guide" />
+  <CollectionIntro kind="guide" />
+  <section class="container-wide pt-10" aria-labelledby="quick-answers-title" data-quick-answers>
+    <h2 id="quick-answers-title" class="text-2xl font-semibold tracking-tight text-iron-50">Schnell die passende Antwort finden</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-400">Springe direkt zur aktuellen Entscheidung und nutze danach den vollständigen Katalog nach Themen.</p>
+    <div class="mt-6 grid gap-4 md:grid-cols-2" data-quick-answer-grid>
+  <section class="container-wide pt-8" aria-labelledby="transport-landings-route" data-transport-landings-route>
+    <h2 id="transport-landings-route" class="text-lg font-semibold text-iron-50">Planst du eine Landung über offenes Wasser?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Nutze den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/transport-landings/`}>Guide zu Transportlandungen</a>, um eine erreichbare Küste zu wählen, Wellen zu begrenzen, Warships vorzuschicken, einen Brückenkopf zu sichern und eine scheiternde Operation rechtzeitig abzubrechen.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="mobile-controls-route" data-mobile-controls-route>
+    <h2 id="mobile-controls-route" class="text-lg font-semibold text-iron-50">Suchst du OpenFront auf dem Handy?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Prüfe zuerst <a data-mobile-answer-link class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/mobile-app-download/`}>App, Download und APK</a>; wähle danach <a data-mobile-answer-link class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/mobile-controls/`}>Touch-Steuerung</a>, <a data-mobile-answer-link class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/mobile-alternatives/`}>Store-Alternativen</a> oder <a data-mobile-answer-link class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/mobile-reddit-community/`}>Reddit und Community</a> passend zur Frage.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="tall-vs-wide-route" data-tall-vs-wide-route>
+    <h2 id="tall-vs-wide-route" class="text-lg font-semibold text-iron-50">Wann soll eine sichere Wirtschaft mehr Land nehmen?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Nutze den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/tall-vs-wide/`}>Tall-oder-wide-Guide</a>, um Liquidität, Zugang, Notwendigkeit und Deadline vor dem zweiten Stützpunkt zu prüfen.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="team-spawn-formation-route" data-team-spawn-formation-route>
+    <h2 id="team-spawn-formation-route" class="text-lg font-semibold text-iron-50">Sollten Mitspieler gemeinsam spawnen?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Nutze den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/team-spawn-formation/`}>Guide zur Teamspawn-Formation</a>, um Teamringe zu lesen, jedem Spieler eine neutrale Lane zu lassen und zwischen verbundenem Randbogen und bewusster Trennung zu wählen.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="win-conditions-route" data-win-conditions-route>
+    <h2 id="win-conditions-route" class="text-lg font-semibold text-iron-50">Wie endet die Partie genau?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Nutze den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/win-conditions/`}>Siegbedingungen-Guide</a>, um die fünf Endzustände zu unterscheiden, die laufende 80-%-Grenze zu lesen und zu wissen, wann Overtime oder die Doomsday Clock übernimmt.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="overtime-route" data-overtime-route>
+    <h2 id="overtime-route" class="text-lg font-semibold text-iron-50">Beendet Overtime gleich die Partie?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Nutze den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/winning-overtime/`}>Sieg- und Overtime-Guide</a>, um die sinkende Gebietsgrenze zu lesen, den nächsten 30-Sekunden-Übergang zu berechnen und Führung oder Angriff zu wählen.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="water-nukes-route" data-water-nukes-route>
+    <h2 id="water-nukes-route" class="text-lg font-semibold text-iron-50">Suchst du nach Water Nukes?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Öffne direkt den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/water-nukes/`}>eigenständigen Water-Nukes-Guide</a> für Geländeumwandlung, Angriffsentscheidungen, Verteidigung und typische Fehler.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="warship-veterancy-route" data-warship-veterancy-route>
+    <h2 id="warship-veterancy-route" class="text-lg font-semibold text-iron-50">Hat dein Kriegsschiff gelbe Streifen?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Lies den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/warship-veterancy/`}>Guide zu Veteranen und Reparatur</a>, um Streifen, Hafen-Kapazität und Rückzug richtig zu nutzen.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="trade-vs-piracy-route" data-trade-vs-piracy-route>
+    <h2 id="trade-vs-piracy-route" class="text-lg font-semibold text-iron-50">Handeln oder diese Route piratisieren?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Lies den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/trade-vs-piracy/`}>Guide Handel gegen Piraterie</a>, um Entfernung, Kaper-Risiko, Diplomatie und den Wechsel zu Landeinkommen zu vergleichen.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="train-network-route" data-train-network-route>
+    <h2 id="train-network-route" class="text-lg font-semibold text-iron-50">Bringen deine Factory-Züge wirklich Gold?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Lies den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/train-network/`}>Zugnetz-Guide</a> zu Stationsreichweite, Segmentgrenze, Stoppertrag, Hubs und dem sicheren Upgrade-Stopp.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="nuclear-stalemate-breaker-route" data-nuclear-stalemate-breaker-route>
+    <h2 id="nuclear-stalemate-breaker-route" class="text-lg font-semibold text-iron-50">Wie brichst du ein nukleares Patt?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Lies den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/nuclear-stalemate-breaker/`}>Guide zum nuklearen Pattbruch</a>, um zwischen Silo-Raid, Blockade von Port oder Factory und einem Landziel während der 90-Tick-Reload zu wählen.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="mirv-launch-timing-cold-war-route" data-mirv-launch-timing-cold-war-route>
+    <h2 id="mirv-launch-timing-cold-war-route" class="text-lg font-semibold text-iron-50">Wann soll ich in einem Kalten Krieg meine erste MIRV abfeuern?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Nutze den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/mirv-launch-timing-cold-war/`}>MIRV-Abfeuerzeitpunkt-Guide</a>, um die globale Preisstufe zu lesen, die genaue Stufe zu finden, ab der das Ziel günstiger zu treffen ist als weiterzuwarten, und den mehrspielerischen Kalten Krieg zu brechen, ohne den günstigsten Schlag der Partie zu verschwenden.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="team-economy-space-route" data-team-economy-space-route>
+    <h2 id="team-economy-space-route" class="text-lg font-semibold text-iron-50">Blockieren Teamkameraden eure Wirtschaft?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Nutze den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/team-economy-space/`}>Guide für Team-Wirtschaftsraum</a>, um City-, Factory-, Port- und Rail-Korridore zu reservieren, den Zahler zu bestimmen, den ersten Ertrag zu prüfen und eine nicht mehr geschützte Route zu stoppen.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="island-defense-route" data-island-defense-route>
+    <h2 id="island-defense-route" class="text-lg font-semibold text-iron-50">Wird deine Inselküste bald blockiert?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Lies den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/island-defense/`}>Inselverteidigungs-Guide</a>, um Transporte abzuschirmen, Port und Defense Post zu setzen und bei getrennter See auf Land zurückzufallen.
+    </p>
+  </section>
+  <section class="container-wide pt-6" aria-labelledby="doomsday-route" data-doomsday-route>
+    <h2 id="doomsday-route" class="text-lg font-semibold text-iron-50">Suchst du die Doomsday-Clock-Regeln?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Der <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/doomsday-clock/`}>vollständige Doomsday-Clock-Guide</a> erklärt die Wirkung des Modus, alle Gebietswellen, Warnung, Verfall, Erholung und Konter.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="threat-assessment-route" data-threat-assessment-route>
+    <h2 id="threat-assessment-route" class="text-lg font-semibold text-iron-50">Wen solltest du als Naechstes unter Druck setzen?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Nutze den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/threat-assessment/`}>Bedrohungs-Guide</a>, um die ganze Karte zu scannen, ein formverbesserndes Ziel zu waehlen und vor einer gefaehrlichen Flanke zu stoppen.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="no-alliances-route" data-no-alliances-route>
+    <h2 id="no-alliances-route" class="text-lg font-semibold text-iron-50">Spielst du mit deaktivierten Allianzen?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Nutze den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/no-alliances-mode/`}>Guide ohne Allianzen</a>, um einen Reserveboden zu setzen, feindliche Kontakte zu reduzieren, Handel zu erhalten und ohne Waffenstillstand begrenzt anzugreifen.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="defense-posts-route" data-defense-posts-route>
+    <h2 id="defense-posts-route" class="text-lg font-semibold text-iron-50">Wann lohnt sich ein Defense Post?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Nutze den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/defense-posts/`}>Defense-Post-Guide</a>, um den 30-Felder-Kreis, 50 Ticks Bauzeit und eine zweite Linie statt Stapeln zu planen.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="four-islands-team-route" data-four-islands-team-route>
+    <h2 id="four-islands-team-route" class="text-lg font-semibold text-iron-50">Wie koordiniert man ein Four-Islands-Team?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Nutze den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/four-islands-team-coordination/`}>Four-Islands-Koordinations-Guide</a>, um Inselaufgaben, Übergänge, Kernschutz und Rollenwechsel zu planen.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="annexation-enclosure-route" data-annexation-enclosure-route>
+    <h2 id="annexation-enclosure-route" class="text-lg font-semibold text-iron-50">Kannst du einen Kessel schliessen, ohne dich zu ueberdehnen?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Lies den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/annexation-enclosure/`}>Guide zu Annexion und Kessel</a> fuer kleine Tests, die Binnencluster-Regel, Besitzgutschrift und eine zweite Rueckroute.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="near-parity-combat-route" data-near-parity-combat-route>
+    <h2 id="near-parity-combat-route" class="text-lg font-semibold text-iron-50">Eure Balken sehen gleich aus, aber ihr Stoess gewinnt immer?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Lies den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/near-parity-combat/`}>Guide zum Kampf bei Gleichstand</a> um die ganze Armee des Gegners statt der Front zu lesen, zu verstehen, warum der Stoess des groesseren Nachbarn schneller und guenstiger ist, und im Moment zu entscheiden: halten oder gegenstossen.
+    </p>
+  </section>
+  <section class="container-wide pt-8" aria-labelledby="conquest-gold-route" data-conquest-gold-route>
+    <h2 id="conquest-gold-route" class="text-lg font-semibold text-iron-50">Lohnt sich das Finish wirklich für das Eroberungs-Gold?</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-iron-300">
+      Lies den <a class="text-cannon-400 hover:text-cannon-300 underline" href={`${base}de/guides/conquest-gold/`}>Guide zum Eroberungs-Gold</a>, um volle Bot- und Nation-Auszahlungen, die Hälfte bei aktiven Humans und null bei nie angreifenden Humans zu trennen, bevor du die Reserve einsetzt.
+    </p>
+  </section>
+    </div>
+  </section>
+  <GuideCatalog guides={all} lang={LANG} />
+</BaseLayout>
+
+<style>
+  [data-quick-answer-grid] > section { max-width: none; margin: 0; padding: 1.25rem; border: 1px solid rgb(63 63 70 / 0.8); border-radius: 0.5rem; background: rgb(24 24 27 / 0.45); }
+</style>

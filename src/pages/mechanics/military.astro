@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Callout from '../../components/Callout.astro';
+import FormulaBlock from '../../components/FormulaBlock.astro';
+import formulas from '../../data/formulas.json';
+const def = formulas.groups.defense;
+const troops = formulas.groups.troops;
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Military: Combat & Defense" description="OpenFront.io attack/defense mag/speed modifiers, defense post bonuses, large army penalties, betrayal debuffs.">
+  <PageHeader eyebrow="MECHANICS · 03" title="Military: Combat & Defense" lead="Combat boils down to two numbers: mag (armor penetration) and speed (advance rate). Terrain, buildings, and population all multiply these values." />
+  <article class="container-prose py-10 prose prose-invert max-w-none">
+    <h2>Terrain Modifiers</h2>
+    <FormulaBlock label="Terrain mag / speed" items={[
+      { name: 'Plains', expr: 'mag = 80, speed = 16.5' },
+      { name: 'Highland', expr: 'mag = 100, speed = 20' },
+      { name: 'Mountain', expr: 'mag = 120, speed = 25' },
+    ]} />
+    <p>Higher mag = more attacker losses; higher speed = slower advance. <strong>Mountains are hardest to crack, plains are easiest</strong>. v24 added "terrain manipulation" allowing limited modification of adjacent tile terrain.</p>
+
+    <h2>Defense Posts</h2>
+    <Callout type="spec" title="Within 30 tiles range">
+      <p>A completed, defender-owned post applies mag ×5 and speed ×3. Overlapping posts do not stack this multiplier. Coverage can slow a chokepoint sharply, but no fixed number of posts guarantees a hold.</p>
+    </Callout>
+
+    <h2>Large Army Penalty (Defender)</h2>
+    <FormulaBlock label={def} items={def.items} />
+    <p>Key constant: <code>DEFENSE_DEBUFF_MIDPOINT = 150,000 tiles</code>. As defender tiles approach or exceed this, defense decays from 1.0 to 0.7:</p>
+    <ul>
+      <li>50k tiles: almost no decay.</li>
+      <li>150k tiles: half decay (midpoint).</li>
+      <li>300k tiles: approaching minimum 0.7×.</li>
+    </ul>
+    <p>This is OpenFront's core "no permanent superpower" mechanic—grow too large and you can't push or hold.</p>
+
+    <h2>Large Army Bonus (Attacker)</h2>
+    <p>When attacker tiles exceed 100k, the loss modifier is <code>sqrt(100k / tiles)^0.7</code>, equivalent to <code>(100k / tiles)^0.35</code>. It reduces losses at the margin for a large attacker; committed force, terrain, coverage, and the defender still determine the fight.</p>
+
+    <h2>Betrayal Debuffs</h2>
+    <Callout type="warn" title="Cost of Breaking Alliance">
+      <p>Attacking an ally = entering betrayer state:</p>
+      <ul>
+        <li>Defense ×0.5 (you take more damage)</li>
+        <li>Advance speed ×0.8</li>
+        <li>Lasts 300 ticks (30 seconds)</li>
+        <li>Triggers auto-embargo from target + entire map</li>
+      </ul>
+      <p>Therefore "betrayal rush" must either <strong>kill in 30 seconds</strong> (capture their core cities) or <strong>don't start</strong>.</p>
+    </Callout>
+
+    <h2>Population & Attack</h2>
+    <FormulaBlock label={troops} items={troops.items} />
+    <p>Simplified takeaways:</p>
+    <ul>
+      <li>Low population (troops &lt; 30% maxTroops) grows extremely fast—expand aggressively.</li>
+      <li>High population (troops &gt; 80% maxTroops) growth nearly stops—attack immediately or build City to raise maxTroops.</li>
+    </ul>
+
+    <h2>Naval Combat</h2>
+    <ul>
+      <li>Warship HP 1000, auto-retreats to port for repair at ≤750 HP.</li>
+      <li>Shell damage 250, 3 hits kill a full-health warship.</li>
+      <li>v24 warships <strong>prioritize transport ships</strong>, cooldown resets on hit—one patrolling warship can wipe an entire landing fleet.</li>
+    </ul>
+
+    <h2>Combat Checklist</h2>
+    <ul>
+      <li>📍 Check terrain before attacking: target plains edges.</li>
+      <li>🏰 Check enemy DefensePosts: if covering chokepoint, find another route.</li>
+      <li>📊 Treat territory size as one modifier, never a verdict: 100k attacking tiles versus 200k defending tiles does not by itself decide a head-on fight.</li>
+      <li>🤝 Don't betray: unless you can kill them in 30 seconds, betrayal usually hurts you more.</li>
+    </ul>
+    <p>For the live decision sequence, numeric counterattack examples, and stop rules, read the <a href={`${base}guides/land-combat/`}>land combat guide</a>.</p>
+  </article>
+</BaseLayout>

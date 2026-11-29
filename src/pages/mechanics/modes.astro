@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Callout from '../../components/Callout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Game Modes & Private Lobby Settings" description="Choose OpenFront.io v33.11 lobby settings, configure Overtime, join as a spectator, and distinguish Host controls from public playlist modifiers.">
+  <PageHeader eyebrow="MECHANICS · 10" title="Game Modes & Private Lobby Settings" lead="Choose the purpose of the match first, then change only the settings that serve it. This avoids accidental one-sided rules and settings that do not exist in the normal Host menu." />
+  <article class="container-prose py-10 prose prose-invert max-w-none">
+    <Callout type="spec" title="Verified for OpenFront v33.11 · 25 August 2026">
+      <p>The normal Host menu offers FFA or Team, map and AI choices, spawn and timing rules, alliances, resources, special modes, disabled units, anonymous names, a whitelist, and Host Cheats. Internal public-playlist flags such as <code>isPeaceTime</code>, <code>isNukesDisabled</code>, <code>isSAMsDisabled</code>, and <code>isPortsDisabled</code> are not normal Host-menu controls.</p>
+    </Callout>
+
+    <h2>Direct answer: choose a goal, not a preset name</h2>
+    <p>For a fair game with friends, keep Host Cheats off, disclose every global resource change, and use a whitelist if the link must stay private. For fixed-team practice in an ordinary room, choose Team, keep Random Spawn off, and leave automatic gold and troop donations enabled. Use Infinite Gold, Instant Build, disabled units, Water Nukes, Doomsday, or Overtime only for a named drill. For tournaments or repeated rooms, publish a rules checklist and recheck the lobby before every start because named reusable presets are not available in v33.11.</p>
+
+    <h2>Overtime in public, Host, and Singleplayer games</h2>
+    <p>In v33.11, one quarter of public FFA games receive Overtime automatically. Public Team and Special playlists do not. A private Host or Singleplayer setup can enable it manually and choose a start from 1 to 120 minutes; the default is 30. After that time, the FFA win threshold falls from 80% by 1 point every 30 seconds. Team configurations start from 95%. Read the <a href={`${base}guides/winning-overtime/`}>complete Overtime guide</a> before changing the timer, because the live check requires a share strictly above the displayed threshold.</p>
+
+    <h2>How spectator join works in v33.7</h2>
+    <table>
+      <thead><tr><th>Moment</th><th>What to do</th><th>Boundary</th></tr></thead>
+      <tbody>
+        <tr><td>Entering a lobby code</td><td>Choose <strong>Spectate</strong> instead of Join Lobby.</td><td>You do not spawn, receive a team, or consume a player seat.</td></tr>
+        <tr><td>Waiting in the lobby</td><td>Use the Play/Spectate switch before the host starts.</td><td>After start, the player list is frozen and a spectator cannot switch back to Play.</td></tr>
+        <tr><td>Opening a finished match</td><td>Use the same game link or code.</td><td>There is no live lobby to watch, so the game opens as a replay.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What v33.5 changes for managed lobbies</h2>
+    <table>
+      <thead><tr><th>Capability</th><th>Where it applies</th><th>Ordinary Host boundary</th></tr></thead>
+      <tbody>
+        <tr><td>Custom label and longer listing window</td><td>Featured lobbies managed through the admin tooling</td><td>A normal hosted lobby does not become featured automatically.</td></tr>
+        <tr><td>Pinned teams at game creation</td><td>The adminbot create-game request can assign players to teams</td><td>The v33.5 Host menu has no pinned-team button; choose Team and the visible controls instead.</td></tr>
+        <tr><td>Pinned teammates see one another with anonymous names</td><td>Players already assigned to the same managed team</td><td>Anonymous mode still hides opponents according to the room rule.</td></tr>
+        <tr><td>x5 ghost badge at zero cost</td><td>Infinite Gold drills</td><td>This is input feedback, not a new resource or batch rule.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What the mode selector actually changes</h2>
+    <table>
+      <thead>
+        <tr><th>Choice</th><th>Use it for</th><th>Important boundary</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>FFA</td><td>Diplomacy, temporary alliances, solo victory</td><td>Custom alliances can be disabled with 0 minutes or set to 1-15 minutes; otherwise the game uses 5 minutes.</td></tr>
+        <tr><td>Team</td><td>Fixed sides and coordinated practice</td><td>Gold and troop donations turn on automatically. Team membership, not a custom alliance timer, defines the side.</td></tr>
+        <tr><td>Duos / Trios / Quads</td><td>Public playlist team sizes</td><td>These labels describe public rotations. In a private Host room, select Team and set the team count.</td></tr>
+        <tr><td>Special rules</td><td>Water Nukes, Doomsday, or a restricted-unit drill</td><td>They change the decision model of the match; announce them before players commit to a spawn.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Four lobby plans that preserve the purpose of the match</h2>
+
+    <h3>1. Fair game with friends</h3>
+    <ul>
+      <li><strong>Correct setup:</strong> keep Host Cheats off; use a whitelist for invited players; keep standard resources unless everyone accepts the same global Starting Gold, Gold Multiplier, Infinite Gold/Troops, or Instant Build rule.</li>
+      <li><strong>Private link versus public listing:</strong> a whitelist or Host Cheats prevents the room from being publicly listed. Public hosted lobbies also require the host entitlement; sharing a private link does not.</li>
+      <li><strong>Failure case:</strong> a host adds one-sided cheats or changes resources just before starting. Reopen the lobby settings and wait for explicit agreement after any material change.</li>
+      <li><strong>Player response:</strong> do not treat the join link as consent to later rules. Leave before spawn if the displayed settings do not match the agreed game.</li>
+    </ul>
+
+    <h3>2. Fixed-team coordination practice</h3>
+    <ul>
+      <li><strong>Correct setup:</strong> choose Team, set the intended number of teams, and keep Random Spawn off when teammates need to practise adjacent starts or planned fronts.</li>
+      <li><strong>Built-in behavior:</strong> Team turns on gold and troop donations automatically, so do not invent a second hidden step.</li>
+      <li><strong>Failure case:</strong> Random Spawn breaks a drill that assumes known teammates and nearby openings. Restart with selectable spawns instead of judging the plan from the wrong setup.</li>
+      <li><strong>Opponent response:</strong> if the goal is pressure testing, agree on compact maps, immunity, and AI counts in advance so one side cannot quietly lower early contact.</li>
+    </ul>
+
+    <h3>3. Mechanics test or teaching demo</h3>
+    <ul>
+      <li><strong>Correct setup:</strong> use global Infinite Gold/Troops, Instant Build, Starting Gold, or multipliers for symmetric tests. Use Host Cheats only when a single presenter deliberately needs asymmetric resources.</li>
+      <li><strong>Isolate one variable:</strong> disable selected units for a specific counter drill; do not present one disabled-unit list as universally best.</li>
+      <li><strong>Special modes:</strong> Water Nukes changes terrain and coastlines; Doomsday changes expansion and survival thresholds. Read the dedicated guides before using either as a normal-match comparison.</li>
+      <li><strong>Failure case:</strong> results from accelerated resources or host-only cheats do not prove a build works under the normal economy.</li>
+    </ul>
+
+    <h3>4. Tournament or repeated-room workflow</h3>
+    <ul>
+      <li><strong>Publish a checklist:</strong> mode, teams, map policy, Random Spawn, anonymous/revealed names, whitelist, alliance duration, resources, disabled units, immunity, time limit, and special modes.</li>
+      <li><strong>No saved named preset yet:</strong> the approved preset request is targeted at v34 but is still open. Reusing a private room link does not prove every setting was restored.</li>
+      <li><strong>Before every start:</strong> compare the visible settings with the checklist and pause after a change so all players can review it.</li>
+      <li><strong>Failure case:</strong> starting immediately after a material change creates a rules dispute that the current lobby does not prevent for you.</li>
+    </ul>
+
+    <h2>Current Host controls, grouped by decision</h2>
+    <table>
+      <thead>
+        <tr><th>Decision</th><th>Current v33.7 controls</th><th>What can go wrong</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Match structure</td><td>Map/Random Map, FFA/Team, teams, difficulty, 0-400 Bots, 0-400 Nations</td><td>Too much AI can hide whether a player plan works against humans.</td></tr>
+        <tr><td>Spawn and tempo</td><td>Random Spawn, Compact Map, 0-120 min immunity, 1-120 min match limit, 0-600 sec start delay</td><td>Changing contact distance or immunity invalidates an opening comparison.</td></tr>
+        <tr><td>Diplomacy and economy</td><td>Gold/troop donations, 0-15 min custom alliances, multipliers, Starting Gold, Infinite Gold/Troops, Instant Build</td><td>Resource shortcuts or alliance changes can quietly redefine a fair match.</td></tr>
+        <tr><td>Special rules</td><td>Water Nukes, Doomsday speed, disabled units</td><td>Players may prepare for standard terrain or counters that the room removes.</td></tr>
+        <tr><td>Identity and access</td><td>Anonymous Players, per-player name reveal, whitelist</td><td>Anonymous mode is a room rule; it is not the same as a player's local display preference.</td></tr>
+      </tbody>
+    </table>
+
+    <Callout type="warn" title="Do not look for public modifier flags in the Host menu">
+      <p><code>isPeaceTime</code>, <code>isNukesDisabled</code>, <code>isSAMsDisabled</code>, and <code>isPortsDisabled</code> exist in the game configuration used by public rotations, but v33.7 does not expose them as ordinary Host controls. The same boundary applies to admin-pinned teams: use the settings the lobby actually shows; do not plan an ordinary private match around an internal field or API input.</p>
+    </Callout>
+
+    <h2>Next reading</h2>
+    <ul>
+      <li><a href={`${base}guides/first-match/`}>First match</a> for spawn choice and the first expansion.</li>
+      <li><a href={`${base}mechanics/alliances/`}>Alliances and betrayal</a> for the default five-minute lifecycle and its combat costs.</li>
+      <li><a href={`${base}guides/water-nukes/`}>Water Nukes</a> and <a href={`${base}guides/doomsday-clock/`}>Doomsday Clock</a> for the two special rules that change the whole match.</li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.33.7" target="_blank" rel="noopener">Official v0.33.7 Release</a> and <a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.33.7/src/client/JoinLobbyModal.ts" target="_blank" rel="noopener">JoinLobbyModal.ts</a> for spectator entry, switching, seats, and replay fallback.</li>
+      <li><a href="https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.33.5" target="_blank" rel="noopener">Official v0.33.5 Release</a> for the four published changes.</li>
+      <li><a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.33.5/src/server/AdminBotRoutes.ts" target="_blank" rel="noopener">AdminBotRoutes.ts</a> and <a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.33.5/src/server/GameServer.ts" target="_blank" rel="noopener">GameServer.ts</a> for pinned teams, featured metadata, and anonymous teammate visibility.</li>
+      <li><a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.33.5/src/client/HostLobbyModal.ts" target="_blank" rel="noopener">v0.33.5 HostLobbyModal.ts</a> and <a href="https://github.com/openfrontio/OpenFrontIO/blob/v0.33.5/src/client/components/GameConfigSettings.ts" target="_blank" rel="noopener">GameConfigSettings.ts</a> for ordinary visible controls and Team behavior.</li>
+      <li>The preset workflow is not shipped yet, and late rule changes remain a reason to re-check the visible lobby before starting.</li>
+    </ul>
+  </article>
+</BaseLayout>
