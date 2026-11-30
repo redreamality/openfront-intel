@@ -20,4 +20,4 @@ function defineOpenFrontRelease(
   };
 }
 
-export const latestOpenFrontRelease = defineOpenFrontRelease('v0.36.9');
+export const latestOpenFrontRelease = defineOpenFrontRelease('v0.36.10');
