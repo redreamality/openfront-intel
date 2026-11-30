@@ -48,12 +48,19 @@ const patchFacts = {
   nl: ['Gameplay', 'alliantieprompt', 'op water', 'privélobby', 'ranglijst', 'privacybeleid'],
 };
 
-const currentPatchFacts = {
+const retainedStoreFacts = {
   en: ['Featured', 'default', 'countdown', 'See all', 'cannot buy', 'already own', 'empty On sale'],
   zh: ['Featured', '默认', '倒计时', 'See all', '没有任何可购买', '已经拥有', '空的 On sale'],
   fr: ['Featured', 'désormais', 'compte à rebours', 'See all', 'ne pouvez rien acheter', 'possédez déjà', 'On sale vide'],
   de: ['Featured', 'standardmäßig', 'Countdown', 'See all', 'nichts', 'bereits gehört', 'leer'],
   nl: ['Featured', 'standaard', 'afteller', 'See all', 'niets', 'al bezitten', 'leeg On sale'],
+};
+const currentPatchFacts = {
+  en: ['player cards', 'backgrounds', 'stat trackers', 'titles', 'end screen', 'player panel', 'lobby', 'December 1–14, 2026', 'live total', 'homepage', 'Donating', 'GOSH Charity pack'],
+  zh: ['玩家卡片', '背景', '统计追踪器', '称号', '结算画面', '玩家面板', '大厅', '2026 年 12 月 1 日至 14 日', '实时筹款总额', '首页', '捐赠', 'GOSH Charity 礼包'],
+  fr: ['cartes de joueur', 'fonds', 'compteurs de statistiques', 'titres', 'écran de fin', 'panneau du joueur', 'salon', '1er au 14 décembre 2026', 'total en direct', 'accueil', 'Un don', 'pack GOSH Charity'],
+  de: ['Spielerkarten', 'Hintergründen', 'Statistikzählern', 'Titeln', 'Ergebnisbildschirm', 'Spielerpanel', 'Lobby', '1. bis 14. Dezember 2026', 'Spendenstand live', 'Spielstartseite', 'spendet', 'GOSH Charity-Paket'],
+  nl: ['spelerskaarten', 'achtergronden', 'statistiektellers', 'titels', 'eindscherm', 'spelerspaneel', 'lobby', '1 tot en met 14 december 2026', 'actuele donatietotaal', 'startpagina', 'doneert', 'GOSH Charity-pakket'],
 };
 const retainedBotFacts = {
   en: ['bot detector', 'verification', 'lobby joins', 'reliable'],
@@ -103,7 +110,9 @@ for (const contract of contracts) {
     ['current patch and retained hosted cap in direct answer', directAnswer.includes(release.displayVersion)
       && directAnswer.includes('500')],
     ['v36.4 six patch facts', patchFacts[contract.lang].every(signal => body.includes(signal))],
-    ['v36.9 store and offer facts in direct answer', currentPatchFacts[contract.lang].every(signal => directAnswer.includes(signal))],
+    ['v36.10 player card and fundraiser in direct answer', directAnswer.includes('Jingle') &&
+      currentPatchFacts[contract.lang].every(signal => directAnswer.includes(signal))],
+    ['v36.9 store and offer facts retained', retainedStoreFacts[contract.lang].every(signal => body.includes(signal))],
     ['v36.7 bot and lobby facts retained', retainedBotFacts[contract.lang].every(signal => body.includes(signal))],
     ['build preference and shortcut answer', body.includes('Cycle Build Multiplier on Hotkey')
       && body.includes(`](/${contract.lang === 'en' ? '' : contract.lang + '/'}shortcuts/)`)],
@@ -111,7 +120,7 @@ for (const contract of contracts) {
     ['shared release facts', ['Saved games', 'Continue', 'OFstats', 'Atlas', 'World 4000',
       'Giant World', 'World 10000', 'The Box', '210', '50', 'ZQSD', 'SAM'].every((signal) => body.includes(signal))],
     ['current source', body.includes(`](${release.releaseUrl})`)],
-    ['series sources', ['v0.36.0', 'v0.36.1', 'v0.36.2', 'v0.36.3', 'v0.36.4', 'v0.36.5', 'v0.36.7', 'v0.36.8'].every((tag) =>
+    ['series sources', ['v0.36.0', 'v0.36.1', 'v0.36.2', 'v0.36.3', 'v0.36.4', 'v0.36.5', 'v0.36.7', 'v0.36.8', 'v0.36.9'].every((tag) =>
       body.includes(`](https://github.com/openfrontio/OpenFrontIO/releases/tag/${tag})`))],
     ['no inherited v35 patch claims', !body.includes('v0.35.')],
     ['no third-level section bypass', !/^### /m.test(body)],

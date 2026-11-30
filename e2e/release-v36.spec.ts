@@ -9,11 +9,11 @@ const cases = [
   { prefix: '/nl/', warning: 'egaal rood', guest: 'Gasten mogen gedeelde saves spelen', renewal: 'alliantieprompt' },
 ];
 const patchFacts: Record<string, string[]> = {
-  '/': ['Featured', 'See all', 'cannot buy', 'already own', 'empty On sale'],
-  '/zh/': ['Featured', 'See all', '没有任何可购买', '已经拥有', '空的 On sale'],
-  '/fr/': ['Featured', 'See all', 'ne pouvez rien acheter', 'possédez déjà', 'On sale vide'],
-  '/de/': ['Featured', 'See all', 'nichts', 'bereits gehört', 'leer'],
-  '/nl/': ['Featured', 'See all', 'niets', 'al bezitten', 'leeg On sale'],
+  '/': ['player cards', 'December 1–14, 2026', 'GOSH Charity pack'],
+  '/zh/': ['玩家卡片', '2026 年 12 月 1 日至 14 日', 'GOSH Charity 礼包'],
+  '/fr/': ['cartes de joueur', '1er au 14 décembre 2026', 'pack GOSH Charity'],
+  '/de/': ['Spielerkarten', '1. bis 14. Dezember 2026', 'GOSH Charity-Paket'],
+  '/nl/': ['spelerskaarten', '1 tot en met 14 december 2026', 'GOSH Charity-pakket'],
 };
 
 for (const item of cases) {
@@ -23,7 +23,8 @@ for (const item of cases) {
     await expect(link).toContainText('FFA Rating');
     await expect(link).toContainText('Atlas');
     await expect(link).toContainText(latestOpenFrontRelease.displayVersion);
-    await expect(link).toContainText(patchFacts[item.prefix][0]);
+    await expect(link).toContainText(/Jingle[- ]Jam/);
+    await expect(link).toContainText(patchFacts[item.prefix][1]);
     await link.click();
     await page.waitForLoadState('domcontentloaded');
     await expect(page).toHaveURL(`${test.info().project.use.baseURL}${item.prefix}changelog/v36/`);
@@ -36,6 +37,7 @@ for (const item of cases) {
     for (const fact of patchFacts[item.prefix]) {
       await expect(main.locator('.prose p').first()).toContainText(fact);
     }
+    await expect(main.locator('.prose')).toContainText('See all');
     await expect(main).toContainText(item.warning);
     await expect(main).toContainText(item.guest);
     await expect(main).toContainText(item.renewal);
