@@ -1,5 +1,7 @@
 # PowerShell 与 Windows runbook
 
+- **2026-12-02 正式版本文件定位**：再次将 `scripts/audit-release*` 当成 `rg` 路径，Windows 返回 OS error 123，掩盖了同命令的其他匹配。改用真实文件 `scripts/audit-latest-release.mjs` 并分别核对退出码后恢复；未知文件名应先用 `rg --files scripts`。
+
 - **2026-11-29 五语内容维护**：PowerShell 会把法语弯撇号 `’` 当作单引号定界符；用单引号包装含 `d’or` 的文本会触发 `ParserError`，脚本未执行。改用不含变量的双引号字面量，保留原字符，重新通过基线和定位断言后再写入。
 
 - **2026-11-21 核弹兼并维护读取恢复**：第一次读取把 slug 猜成 `nuke-cut.mdx`，文件不存在；通过 `rg --files src/content/guides/en` 找到真实 `nuke-cut-territory-annexation.mdx` 后继续。根因是未先确认文件名，不是内容缺失或网络故障。未修改 AGENTS.md。

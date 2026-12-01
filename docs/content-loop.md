@@ -1,6 +1,6 @@
 # OpenFront Intel 当前执行状态
 
-更新日期：2026-11-29。
+更新日期：2026-12-02。
 
 本文件只保留活动队列、最新来源锚点、统一度量与最近有效运行。选择原则和门槛见 [`content-strategy.md`](content-strategy.md)；当前长文路由与批次见 [`long-form-content-program.md`](long-form-content-program.md)；`What's New` 字段合同见 [`whats-new-content-plan.md`](whats-new-content-plan.md)。2026-07-31 至 2026-08-20 的完整信号、合规自检与逐 PR 记录已移至 [归档](archive/content-loop-through-2026-08-20.md)，定时任务不要读取归档。
 
@@ -50,8 +50,8 @@
 - 快捷键速查维护：[v36 五语操作增量](research/2026-11-14-shortcuts-maintenance.md) 补齐既有 `/shortcuts/` 的 J/O 捐赠、I 玩家面板、H 独立建造，以及建造数量 1→5→10→15 至 50 的循环和 Alt+滚轮。训练长文保留原 v35 核验范围，不新增重复答案。本 PR 合并即完成并转 Monitoring；下一触发为相关正式操作变化、确认错误或本批自身完整 GSC final 窗口。
 
 - 移动建造维护：[五语快捷建造答案](research/2026-11-13-mobile-quick-build-maintenance.md) 将既有 mobile-controls 的首屏和建造小节同步至正式 v36 常驻栏、预览移动及二次点按确认；手势阈值和舰队细节保留旧核验边界。本 PR 合并即完成并转 Monitoring，下一触发仅为正式操作变化、确认错误或自身完整 GSC final 窗口，不新增同意图页面。
-- 正式 v36 响应：最新正式 Release 为 [`v0.36.10`](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.36.10)，tag commit `a7a5bb588f68e7facc9f448c12c886c08ed5bffe`，API 发布于 2026-11-30T17:39:13Z。五语 `/changelog/v36/` 与首页当前版本、优先入口同步；本次增量为结算画面、玩家面板和大厅可见的玩家卡片（背景、统计追踪器、称号），以及 2026-12-01 至 12-14 的 Jingle Jam GOSH Charity 募款、首页与大厅实时总额和捐赠礼包。没有新增对局规则或公开自建房间 500 人上限变化。旧版本说明保留原有范围；生成快照与 Footer 仍为 v35。系列基础见 [v36 正式响应](research/2026-11-12-v36-release-response.md)，前次商店增量见 [v36.9](research/2026-11-27-v369-release-maintenance.md)，本次见 [v36.10 维护来源](research/2026-12-01-v3610-release-maintenance.md)。本 PR 合并即完成并转 Monitoring；验收覆盖五语 release/content、check、普通生产构建、链接、SEO 基线比较及首页到版本页的浏览器回归。下一触发为新正式 Release、确认事实错误或实际部署日 T 后自身 T+1 至 T+28 完整 GSC final 窗口。
-- 当前 upstream `main` 独立游标为 `287f4fa92d62c0059b9f3ccf82c0b4b2bbfb61c1`（2026-11-30 核验）；相对上一游标 `3533320f3e1bfae6d9e5ff3eda3c0083433a7763` 新增一笔玩家卡片修复（#6605），不作为已发布功能或玩法依据；公开版本仍为正式 v0.36.9。
+- 正式 v36 响应：最新正式 Release 为 [`v0.36.12`](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.36.12)，tag commit `0d75e74445e79f1ce34121d3b7309ea4dce59449`，API 发布于 2026-12-01T18:24:22Z。五语首页与 `/changelog/v36/` 同步捐赠礼包库存显示修复，以及 v0.36.11 的卡片解锁条件、免费统计、旗帜移除、四张地图修复和捐赠声明。保留 [v36.10 活动边界](research/2026-12-01-v3610-release-maintenance.md)，生成快照与 Footer 仍为 v35。详见 [v36.12 维护来源](research/2026-12-02-v3612-release-maintenance.md)。五语版本、内容、类型、生产构建、链接、SEO 差异及首页到版本页回归通过后，本 PR 合并即完成并转 Monitoring。下一触发为新正式 Release、已确认错误，或部署日 T 后 T+1 至 T+28 完整 GSC final 窗口。
+- upstream `main` 独立游标为 `ab4b22f4021cabda4c2f35e188b4e3b9443034be`（2026-12-02 本地核验）。提交说明涉及礼包到账后的资料刷新（#6641）；公开说明仅采用正式 Release 描述的库存修复，不把 main 上的实现细节或其他提交当成已发布承诺。
 - 开局落后节奏维护：[五语首城预算案例](research/2026-11-30-early-game-behind-tempo-pivot-community-source-pack.md#2026-11-30-standard-ffa-city-budget-correction) 保留既有唯一答案，区分机器人面板与自己的金币余额，修正首城门槛并移除固定兵力上限跳变。五语单篇审计、渲染及链接验证后，合并即完成并转 Monitoring；仅相关正式变化、确认错误或发布后 T+1 至 T+28 完整 GSC final 窗口触发复核。
 - 中期生存答案维护：[五语 SAM 与导弹发射井造价修正](research/2026-11-29-midgame-sam-maintenance.md) 修正现有攻略的摘要、表格和海峡案例，不将四座 SAM 写成廉价或保证成功的防御。本 PR 合并即完成并转 Monitoring；仅相关正式规则变化、确认错误或实际部署日 T 后 T+1 至 T+28 的完整 GSC final 窗口触发复核。
 - 正式 Release 游标：[`v0.35.10`](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.35.10)，tag commit `79aed26b677c234046ac6c82d1ed95f82b0e0227`；API 发布时间为 2026-11-03T04:05:22Z，非 TEST、非预发布。五语 v35 主答案已补齐 Viverse 集成的正式边界；v35.9 的 Tutorial 扩充、氏族 Top donors 与 Store 余额修复，v35.7 的 Tutorial、氏族 Map alpha、加载失败反馈与外观 AI 标签保留各自边界。v35.10 没有宣布战斗、经济、地图或成长规则变化。对应维护记录见 [v35.10 Release maintenance](research/2026-11-04-v3510-release-maintenance.md)；发布后转 Monitoring，仅新正式变化、确认错误或自身完整 final 窗口触发重开。

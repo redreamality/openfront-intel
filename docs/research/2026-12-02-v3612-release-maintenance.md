@@ -1,0 +1,11 @@
+# OpenFront v0.36.11–v0.36.12 release maintenance
+
+Verified December 2, 2026 (UTC+10). The two official releases were published on December 1 UTC:
+
+- [v0.36.12](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.36.12), 18:24:22Z, tag commit `0d75e74445e79f1ce34121d3b7309ea4dce59449`: items from the GOSH Charity pack had not appeared in Inventory until the player reloaded after donating. This is a display fix, not a new entitlement, a guarantee about grant timing, or an extension of the campaign.
+- [v0.36.11](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.36.11), 17:22:44Z, target `29a5c4119ae305d74145dd50954e98c425aa1b79`: any card background unlocks the player card; Wins, Games and Win % trackers are free on every card; the card no longer shows a flag. The notes list fixes for Los Angeles, Hong Kong, China and Qing China without specifying map-level changes. They also say the charity's donation statement appears wherever the pack is offered.
+- [v0.36.10](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.36.10) remains the source for the December 1–14, 2026 campaign and the original player card rollout. Upstream `main` was checked separately at `ab4b22f4021cabda4c2f35e188b4e3b9443034be`; its implementation details are not used as public release claims.
+
+Player task and fixed query cluster: OpenFront v36.11/v36.12 patch notes, player card stats and GOSH Charity pack Inventory. The existing localized `/changelog/v36/` is the direct answer; the five homepage priority links remain the natural entry. The final Search Console window 2026-10-28 through 2026-11-24 (Web, schemaVersion 2) predates these patches; it provides no evidence of landing-page performance for this intent. Use byProperty for query metrics and byPage only for landing-page diagnosis, with anchors separate. Revisit the fixed cluster when the first full post-deployment 28-day window is final, holding country and device constant or reporting them separately.
+
+Acceptance: five localized pages and homepage entries distinguish the Inventory fix from the card and map changes; official links point to the correct releases. Keep the existing v36 route, v35 data snapshot, lobby limits and older guides' verification bounds. This is release maintenance, not a new long-form guide.

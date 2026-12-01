@@ -8,12 +8,12 @@ const cases = [
   { prefix: '/de/', warning: 'durchgehendes Rot', guest: 'Gäste können geteilte Spielstände spielen', renewal: 'Erneuerungsaufforderung' },
   { prefix: '/nl/', warning: 'egaal rood', guest: 'Gasten mogen gedeelde saves spelen', renewal: 'alliantieprompt' },
 ];
-const patchFacts: Record<string, string[]> = {
-  '/': ['player cards', 'December 1–14, 2026', 'GOSH Charity pack'],
-  '/zh/': ['玩家卡片', '2026 年 12 月 1 日至 14 日', 'GOSH Charity 礼包'],
-  '/fr/': ['cartes de joueur', '1er au 14 décembre 2026', 'pack GOSH Charity'],
-  '/de/': ['Spielerkarten', '1. bis 14. Dezember 2026', 'GOSH Charity-Paket'],
-  '/nl/': ['spelerskaarten', '1 tot en met 14 december 2026', 'GOSH Charity-pakket'],
+const patchFacts: Record<string, { inventory: string; dates: string; stats: string }> = {
+  '/': { inventory: 'Inventory', dates: 'December 1–14, 2026', stats: 'Wins, Games and Win %' },
+  '/zh/': { inventory: '库存', dates: '2026 年 12 月 1 日至 14 日', stats: '胜场、对局场次和胜率' },
+  '/fr/': { inventory: 'inventaire', dates: '1er au 14 décembre 2026', stats: 'victoires, de parties jouées et de taux de victoire' },
+  '/de/': { inventory: 'Inventar', dates: '1. bis 14. Dezember 2026', stats: 'Siege, Spiele und Siegquote' },
+  '/nl/': { inventory: 'inventaris', dates: '1 tot en met 14 december 2026', stats: 'overwinningen, gespeelde wedstrijden en winstpercentage' },
 };
 
 for (const item of cases) {
@@ -24,7 +24,9 @@ for (const item of cases) {
     await expect(link).toContainText('Atlas');
     await expect(link).toContainText(latestOpenFrontRelease.displayVersion);
     await expect(link).toContainText(/Jingle[- ]Jam/);
-    await expect(link).toContainText(patchFacts[item.prefix][1]);
+    const { inventory, dates, stats } = patchFacts[item.prefix];
+    await expect(link).toContainText(inventory);
+    await expect(link).toContainText(dates);
     await link.click();
     await page.waitForLoadState('domcontentloaded');
     await expect(page).toHaveURL(`${test.info().project.use.baseURL}${item.prefix}changelog/v36/`);
@@ -33,10 +35,12 @@ for (const item of cases) {
     await expect(page).not.toHaveTitle(/…/);
     await expect(main.locator('h1')).toContainText(latestOpenFrontRelease.displayVersion);
     await expect(main.locator('.prose p').first()).toContainText(latestOpenFrontRelease.displayVersion);
-    await expect(main.locator('.prose p').first()).toContainText('500');
-    for (const fact of patchFacts[item.prefix]) {
-      await expect(main.locator('.prose p').first()).toContainText(fact);
-    }
+    await expect(main.locator('.prose p').first()).toContainText(inventory);
+    await expect(main.locator('.prose p').first()).toContainText('GOSH Charity');
+    await expect(main.locator('.prose p').nth(1)).toContainText(stats);
+    await expect(main.locator('.prose p').nth(1)).toContainText(item.prefix === '/zh/' ? '洛杉矶' : 'Los Angeles');
+    await expect(main.locator('.prose p').nth(2)).toContainText(dates);
+    await expect(main.locator('.prose p').nth(2)).toContainText('500');
     await expect(main.locator('.prose')).toContainText('See all');
     await expect(main).toContainText(item.warning);
     await expect(main).toContainText(item.guest);
