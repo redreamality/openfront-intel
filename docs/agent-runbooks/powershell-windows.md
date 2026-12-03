@@ -1,8 +1,11 @@
 # PowerShell 与 Windows runbook
 
+- **2026-12-04 首页组件定位**：`rg` 路径参数 `src/components/Home*` 或 `e2e/whats-new*` 返回 OS error 123；改从真实目录搜索并用 `--glob` 后核验五语首页和页面用例。否定匹配的 `rg` 退出 1 仅代表没有匹配项，不是读取失败。文档补丁若因长段或标题上下文不匹配被拒绝，改用已核实的短标题定位并拆分，避免误伤其他文件。
+
 - **2026-12-02 正式版本文件定位**：再次将 `scripts/audit-release*` 当成 `rg` 路径，Windows 返回 OS error 123，掩盖了同命令的其他匹配。改用真实文件 `scripts/audit-latest-release.mjs` 并分别核对退出码后恢复；未知文件名应先用 `rg --files scripts`。
 
 - **2026-11-29 五语内容维护**：PowerShell 会把法语弯撇号 `’` 当作单引号定界符；用单引号包装含 `d’or` 的文本会触发 `ParserError`，脚本未执行。改用不含变量的双引号字面量，保留原字符，重新通过基线和定位断言后再写入。
+- **2026-12-04 复发**：manifest 校验摘要中的弯撇号同样中止了 PowerShell，改用 ASCII 摘要后重跑并逐项核对生成文件哈希。逐 URL 报告统计先筛掉表头与空行，再调用 `.Trim()`，避免对缺字段行报空值错误。
 
 - **2026-11-21 核弹兼并维护读取恢复**：第一次读取把 slug 猜成 `nuke-cut.mdx`，文件不存在；通过 `rg --files src/content/guides/en` 找到真实 `nuke-cut-territory-annexation.mdx` 后继续。根因是未先确认文件名，不是内容缺失或网络故障。未修改 AGENTS.md。
 

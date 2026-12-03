@@ -1,5 +1,9 @@
 # 构建、Astro 与 Playwright runbook
 
+- **2026-12-04 版本对照构建**：`astro build --outDir <缓存目录>` 成功后，直接运行 `audit-seo.mjs --help` 仍会实际审计默认 `dist/`；该脚本没有 help 或自定义路径参数。将同一审计源码在只读基线探针中指向显式缓存目录后，重新得到完整可比较的基线诊断。不要把探针路径错误计为构建失败。
+- **2026-12-04 内置快照来源测试**：没有独立上游 checkout 时，生产构建会清空 extraction commit，旧 e2e 却要求其始终存在。改为根据构建时的元数据分别验证固定 commit 与无 commit 的 fallback 链接；不要在 Playwright 测试运行期间恢复生成文件。
+- **2026-12-04 首页发现回归**：联盟续期完整性测试曾要求旧攻略留在首页最新五篇，因新文章排序落榜而失败。改为从首页进入攻略目录再点击该指南，保留续期事实与历史版本来源断言。
+
 - **Windows 内容缓存**：同一 worktree 不要并行运行 `astro check` 与 `astro build`。2026-12-03 对照构建期间启动 check，写入共享 `node_modules/.astro/data-store.json.tmp` 时发生 `EPERM` rename；等构建退出后串行复验。
 
 - **2026-11-29 对照构建与类型检查顺序**：没有相邻 `OpenFrontIO` 时，`prebuild` 记录 `[extract] mode=snapshot`，并写入 `_meta.json.upstreamCommit: null`。这时直接运行 `pnpm check`，`ProvenancePanel.astro` 的 `commit.slice` 分支会因常量被推断为 `never` 而报错。对照构建后保留产物报告，先按记录的 SHA256 恢复本轮生成文件，再用跟踪快照重跑类型检查。识别 fallback 时同时核对 JSON 和 `mode=snapshot` 日志；日志不含 JSON 的 `embedded-snapshot-v35` 字面值。

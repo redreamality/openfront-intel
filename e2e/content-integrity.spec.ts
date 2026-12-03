@@ -78,10 +78,16 @@ test('provenance distinguishes the extraction checkout from the editorial snapsh
   await expect(provenance).toContainText(
     `editorial validation scope and embedded fallback remain ${snapshotMeta.upstreamVersion}`,
   );
-  await expect(provenance).toContainText('Extraction checkout commit');
-  await expect(
-    provenance.locator('a[href*="github.com/openfrontio/OpenFrontIO/blob/"]').first(),
-  ).toHaveAttribute('href', /\/blob\/(?:[0-9a-f]{40}|main)\//);
+  const commit = snapshotMeta.upstreamCommit;
+  const source = provenance.locator('a[href*="github.com/openfrontio/OpenFrontIO/blob/"]').first();
+  if (commit) {
+    await expect(provenance).toContainText('Extraction checkout commit');
+    await expect(provenance.locator(`a[href$="/commit/${commit}"]`)).toBeVisible();
+    await expect(source).toHaveAttribute('href', new RegExp(`/blob/${commit}/`));
+  } else {
+    await expect(provenance).not.toContainText('Extraction checkout commit');
+    await expect(source).toHaveAttribute('href', /\/blob\/main\//);
+  }
 });
 
 const aboutCases = [

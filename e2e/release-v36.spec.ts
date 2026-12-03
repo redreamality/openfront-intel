@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { latestOpenFrontRelease } from '../src/config/openfront-release';
+import { latestOpenFrontRelease, v36OpenFrontRelease } from '../src/config/openfront-release';
 
 const cases = [
   { prefix: '/', warning: 'solid red', guest: 'Guests can play shared saves', renewal: 'renewal prompt' },
@@ -17,24 +17,31 @@ const patchFacts: Record<string, { inventory: string; dates: string; stats: stri
 };
 
 for (const item of cases) {
-  test(`v36 release flow ${item.prefix} preserves current and historical scope`, async ({ page }) => {
+  test(`v37 release flow ${item.prefix} preserves historical release scope`, async ({ page }) => {
     await page.goto(item.prefix, { waitUntil: 'domcontentloaded' });
     const link = page.locator('[data-home-priority-link][data-priority-id="latest"]');
-    await expect(link).toContainText('FFA Rating');
-    await expect(link).toContainText('Atlas');
     await expect(link).toContainText(latestOpenFrontRelease.displayVersion);
-    await expect(link).toContainText(/Jingle[- ]Jam/);
-    const { inventory, dates, stats } = patchFacts[item.prefix];
-    await expect(link).toContainText(inventory);
-    await expect(link).toContainText(dates);
+    await expect(link).toContainText('25');
     await link.click();
-    await page.waitForLoadState('domcontentloaded');
-    await expect(page).toHaveURL(`${test.info().project.use.baseURL}${item.prefix}changelog/v36/`);
-    const main = page.locator('main');
-    await expect(page).toHaveTitle(new RegExp(latestOpenFrontRelease.displayVersion.replaceAll('.', '\\.')));
+    await expect(page).toHaveURL(`${test.info().project.use.baseURL}${item.prefix}changelog/v37/`);
+    await expect(page).toHaveTitle(/v37\.0/);
     await expect(page).not.toHaveTitle(/…/);
-    await expect(main.locator('h1')).toContainText(latestOpenFrontRelease.displayVersion);
-    await expect(main.locator('.prose p').first()).toContainText(latestOpenFrontRelease.displayVersion);
+    const current = page.locator('main');
+    await expect(current.locator('h1')).toContainText(latestOpenFrontRelease.displayVersion);
+    for (const signal of ['HUD', 'FFA', '25', '150', '1000', '20', '115', '125', 'GIF', 'PNG']) {
+      await expect(current.locator('.prose')).toContainText(signal);
+    }
+    await expect(current.locator(`[data-provenance-panel] a[href="${latestOpenFrontRelease.releaseUrl}"]`)).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await current.locator(`.prose a[href="${item.prefix}changelog/v36/"]`).click();
+    await expect(page).toHaveURL(`${test.info().project.use.baseURL}${item.prefix}changelog/v36/`);
+    const { inventory, dates, stats } = patchFacts[item.prefix];
+    const main = page.locator('main');
+    await expect(page).toHaveTitle(/v36\.12/);
+    await expect(page).not.toHaveTitle(/…/);
+    await expect(main.locator('h1')).toContainText(v36OpenFrontRelease.displayVersion);
+    await expect(main.locator('.prose p').first()).toContainText(v36OpenFrontRelease.displayVersion);
     await expect(main.locator('.prose p').first()).toContainText(inventory);
     await expect(main.locator('.prose p').first()).toContainText('GOSH Charity');
     await expect(main.locator('.prose p').nth(1)).toContainText(stats);
@@ -50,9 +57,7 @@ for (const item of cases) {
     for (const text of ['Saved games', 'Continue', 'OFstats', 'World 4000', 'World 10000', '210', 'Plutonium', 'Activity', 'boat', 'ship']) {
       await expect(main).toContainText(text);
     }
-    await expect(main.locator('[data-provenance-panel] a[href="' + latestOpenFrontRelease.releaseUrl + '"]')).toBeVisible();
-    await page.setViewportSize({ width: 390, height: 844 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await expect(main.locator(`[data-provenance-panel] a[href="${v36OpenFrontRelease.releaseUrl}"]`)).toBeVisible();
 
     await page.goto(`${item.prefix}changelog/v35/`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('h1')).toContainText('v35.10');

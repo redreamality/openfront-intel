@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { latestOpenFrontRelease } from '../src/config/openfront-release';
+import { v36OpenFrontRelease } from '../src/config/openfront-release';
 
 const cases = [
   { prefix: '/', prompt: 'renewal prompt', reserve: 'original expiry' },
@@ -12,10 +12,11 @@ const cases = [
 for (const item of cases) {
   test(`Nation alliance renewal ${item.prefix} keeps consent and historical scope`, async ({ page }) => {
     await page.goto(item.prefix, { waitUntil: 'domcontentloaded' });
-    const latest = page.locator('[data-home-latest-guide][data-guide-slug="nation-alliance-decisions"]');
-    await expect(latest).toBeVisible();
-    await latest.click();
-    await page.waitForLoadState('domcontentloaded');
+    const catalog = page.locator(`[data-home-latest-guides] a[href="${item.prefix}guides/"]`);
+    await expect(catalog).toBeVisible();
+    await catalog.click();
+    await expect(page).toHaveURL(new RegExp(`${item.prefix}guides/$`));
+    await page.locator(`[data-guide-card-list] a[href="${item.prefix}guides/nation-alliance-decisions/"]`).click();
     await expect(page).toHaveURL(new RegExp(`${item.prefix}guides/nation-alliance-decisions/$`));
 
     const prose = page.locator('main .prose');
@@ -39,6 +40,6 @@ for (const item of cases) {
     await release.click();
     await page.waitForLoadState('domcontentloaded');
     await expect(page).toHaveURL(new RegExp(`${item.prefix}changelog/v36/$`));
-    await expect(page.locator('h1')).toContainText(latestOpenFrontRelease.displayVersion);
+    await expect(page.locator('h1')).toContainText(v36OpenFrontRelease.displayVersion);
   });
 }
