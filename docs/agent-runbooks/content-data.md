@@ -1,5 +1,8 @@
 # 内容、数据与多语 runbook
 
+- **2026-12-03 同名正式 tag 复核**：仅比较 `v0.36.12` 字符串会漏掉正式正文、发布时间和 tag commit 的变化。重新读取正式 Release 正文与 tag commit 后，补齐五语 Steam 显示变化。首次按猜测路径查找 release 审计脚本失败；用 `rg --files scripts` 找到实际的 `scripts/audit-latest-release.mjs`。
+- **同轮静态渲染复验**：中文首段先写 Steam、后写 Jingle Jam，不能用英语词序匹配五语。提取首段后独立核对平台、活动、日期和正式链接。
+
 - **2026-11-30 五语开局案例事实维护**：v0.36.9 的 `EngineConfig.ts` 已迁到 `packages/engine/src/configuration/`；尝试旧 `src/core/configuration/` 得到 404，改读正式 tag 的递归树后成功。五语机械替换首轮因荷兰语原句无 `om` 命中保护，检查真实句子后修复；写入前先验证五语旧句均只出现一次，首轮没有部分写入。
 
 - **2026-10-25 v35.4 补丁恢复**：两个手工补丁分别把长段首句当成完整行、猜测中文标题，导致 apply_patch 原子校验拒绝；均无部分写入。读取真实完整行和标题后拆成小补丁恢复，五语版本审计通过；禁止以补丁失败推断内容缺失。

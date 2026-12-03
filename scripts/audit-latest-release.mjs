@@ -122,6 +122,7 @@ for (const contract of contracts) {
     ['guest shared save access', contract.guests.test(body)],
     ['private threshold and default', contract.thresholds.test(body)],
     ['current patch in direct answer', directAnswer.includes(release.displayVersion)
+      && ['Steam', 'Jingle'].every(signal => directAnswer.includes(signal))
       && currentPatchFacts[contract.lang].every(signal => directAnswer.includes(signal))],
     ['v36.4 six patch facts', patchFacts[contract.lang].every(signal => body.includes(signal))],
     ['v36.11 player card, maps and charity statement', cardAndMapFacts[contract.lang].every(signal => sections[0].includes(signal))],
