@@ -1,5 +1,7 @@
 # 构建、Astro 与 Playwright runbook
 
+- **Windows 内容缓存**：同一 worktree 不要并行运行 `astro check` 与 `astro build`。2026-12-03 对照构建期间启动 check，写入共享 `node_modules/.astro/data-store.json.tmp` 时发生 `EPERM` rename；等构建退出后串行复验。
+
 - **2026-11-29 对照构建与类型检查顺序**：没有相邻 `OpenFrontIO` 时，`prebuild` 记录 `[extract] mode=snapshot`，并写入 `_meta.json.upstreamCommit: null`。这时直接运行 `pnpm check`，`ProvenancePanel.astro` 的 `commit.slice` 分支会因常量被推断为 `never` 而报错。对照构建后保留产物报告，先按记录的 SHA256 恢复本轮生成文件，再用跟踪快照重跑类型检查。识别 fallback 时同时核对 JSON 和 `mode=snapshot` 日志；日志不含 JSON 的 `embedded-snapshot-v35` 字面值。
 
 - **2026-11-27 GEO 推送前隔离复验**：基于 `25b86b3`（v36.9）创建独立 worktree，只迁移七个 GEO 文件，排除主目录生成数据改动与五语未发布草稿。最新正式 Release GET 为 v0.36.9，五语版本契约 5/5；check 0 errors/0 warnings，普通构建 1175 页，schema 1170/1170（1020 篇文章与五语首页），56249 条内链零坏链，生成数据无 diff。全站 SEO 仍因 138 项标题截断、84 项跳转链接退出 1，与该基线 runbook 的已知类型/数量一致，不称全站通过。
