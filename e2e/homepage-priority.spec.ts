@@ -6,31 +6,26 @@ const homepageCases = [
     lang: 'en',
     path: '/',
     prefix: '/',
-    latestSignal: 'FFA Rating',
   },
   {
     lang: 'zh',
     path: '/zh/',
     prefix: '/zh/',
-    latestSignal: 'FFA Rating',
   },
   {
     lang: 'fr',
     path: '/fr/',
     prefix: '/fr/',
-    latestSignal: 'FFA Rating',
   },
   {
     lang: 'de',
     path: '/de/',
     prefix: '/de/',
-    latestSignal: 'FFA Rating',
   },
   {
     lang: 'nl',
     path: '/nl/',
     prefix: '/nl/',
-    latestSignal: 'FFA Rating',
   },
 ] as const;
 
@@ -73,8 +68,8 @@ for (const homepageCase of homepageCases) {
       await expect(links.nth(index)).toHaveAttribute('href', expectedHrefs[index]);
     }
     await expect(links.first()).toContainText(latestOpenFrontRelease.displayVersion);
-    await expect(links.first()).toContainText(homepageCase.latestSignal);
-    await expect(links.first()).toContainText('Atlas');
+    await expect(links.first()).toContainText('HUD');
+    await expect(links.first()).toContainText('25');
 
     const contentOrder = await main.evaluate((element) =>
       [...element.querySelectorAll('[data-home-priority], [data-home-browse], [data-home-reference]')].map((section) => {

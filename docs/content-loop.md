@@ -1,6 +1,6 @@
 # OpenFront Intel 当前执行状态
 
-更新日期：2026-12-03。
+更新日期：2026-12-04。
 
 本文件只保留活动队列、最新来源锚点、统一度量与最近有效运行。选择原则和门槛见 [`content-strategy.md`](content-strategy.md)；当前长文路由与批次见 [`long-form-content-program.md`](long-form-content-program.md)；`What's New` 字段合同见 [`whats-new-content-plan.md`](whats-new-content-plan.md)。2026-07-31 至 2026-08-20 的完整信号、合规自检与逐 PR 记录已移至 [归档](archive/content-loop-through-2026-08-20.md)，定时任务不要读取归档。
 
@@ -32,6 +32,11 @@
 `LF-NUKE-01/02`、`LF-ECON-01/02`、`LF-MAP-01/02/03/04`、`LF-LOBBY-01`、`LF-AI-01`、`LF-PLAY-01/02/03` 均已完成。`DOOM-SEO-01` 已完成并等待稳定 GSC 窗口；`FRESH-01` 的 v33.6 响应已由 PR #36 完成；`NUKE-01` 已退出 Monitoring；`SPAWN-01` 与 `ROOM-01` 已合并进既有主答案。已完成项不再逐轮复核，除非触发条件变化。
 
 ## 最新来源锚点
+
+- 正式 v37 响应：[`v0.37.0`](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.0) 于 `2026-12-03T18:48:43Z` 发布，tag commit 为 `b6cf48a1f2a77531e1e42b17e82b757c2f0e020f`。词簇为 OpenFront v37 / patch notes / FFA Overtime、HUD 及各语等价词；玩家任务是确认正式版对下一局的影响。原首页最新入口指向 v36.12，五语唯一新答案为 `/changelog/v37/`，由首页 Hero、优先卡、What's New 和历史索引发现。只采用正式 Release 正文，不把场景编辑器或 Steam Workshop 从 beta 推断为已上线。保留 v35 数据快照与 v36.12 历史来源。
+- 本轮上游 `main` 独立游标为 `b6cf48a1f2a77531e1e42b17e82b757c2f0e020f`，恰与正式 tag 相同。GSC 2026-11-04 至 2026-12-01（Web final，schema 2）早于发布，只作基线。五语版本、内容、类型、生产构建、链接、SEO 差异和首页导航验收后，合并即完成并转 Monitoring。后续优先核验移动操作、工厂与加时常青答案；搜索复盘等实际部署日 T 后 T+1 至 T+28 均为 GSC final，并固定词簇及国家、设备口径。
+
+以下为此前批次核验记录，版本和游标以各段记录日期为准。
 
 - 核弹切地当前答案维护：[v36 正式修正与 v35 历史清单](research/2026-11-21-nuke-annexation-v36-maintenance.md) 在五语既有主答案首屏区分辐射坑隔海仍可兼并、同 tick Nation 重复兼并修复、内陆小尖角保护；原精细捕获排序与案例保留 v0.35.0..v0.35.2 范围，各旧小节标题明确历史。正式正文没有给出的当前完整算法、数字或普遍海岸豁免不扩写。本 PR 合并即完成并转 Monitoring；仅相关正式变化、确认错误或实际部署日 T 后 T+1 至 T+28 完整 GSC final 窗口触发。
 

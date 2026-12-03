@@ -1,6 +1,6 @@
 ---
 import meta from '../data/_meta.json';
-import { latestOpenFrontRelease } from '../config/openfront-release';
+import { latestOpenFrontRelease, v36OpenFrontRelease } from '../config/openfront-release';
 import { getLangFromUrl, type Lang } from '../i18n';
 
 interface SourceLink {
@@ -104,6 +104,7 @@ const generatedAt = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : lang, {
 const releaseTag = version && /^v\d+$/.test(version)
   ? version === latestOpenFrontRelease.series
     ? latestOpenFrontRelease.tag
+    : version === v36OpenFrontRelease.series ? v36OpenFrontRelease.tag
     : version === 'v35' ? 'v0.35.10' : version.replace(/^v(\d+)$/, 'v0.$1.0')
   : version;
 const releaseHref = kind === 'changelog' && version && releaseStatus !== 'not-released'

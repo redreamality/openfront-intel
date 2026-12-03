@@ -11,7 +11,7 @@ async function loadModule(path) {
   return import(`data:text/javascript;base64,${Buffer.from(output.outputText).toString('base64')}`);
 }
 
-const { latestOpenFrontRelease: release } = await loadModule('src/config/openfront-release.ts');
+const { latestOpenFrontRelease: latest, v36OpenFrontRelease: release } = await loadModule('src/config/openfront-release.ts');
 const { ui } = await loadModule('src/i18n/ui.ts');
 const contracts = [
   { lang: 'en', headings: [/^Direct answer/, /^What should/, /^Which fixes/],
@@ -149,5 +149,44 @@ for (const contract of contracts) {
     console.log(`PASS ${path}: ${counts.join('/')} words; zh uses Intl.Segmenter isWordLike`);
   }
 }
-console.log(`${contracts.length - failed}/${contracts.length} latest-release contracts pass for ${release.tag}`);
+console.log(`${contracts.length - failed}/${contracts.length} historical contracts pass for ${release.tag}`);
+const historicalFailures = failed;
+const localizedScopes = {
+  en: ['public FFA', 'weighted allied tiles', 'allied structure', 'Anonymous mode', 'White Sea'],
+  zh: ['公开 FFA', '加权格', '盟友建筑', '匿名模式', '白海'],
+  fr: ['FFA public', 'cases alliées pondérées', 'structure alliée', 'mode anonyme', 'mer Blanche'],
+  de: ['öffentlichen FFA', 'gewichtete Felder', 'verbündetes Bauwerk', 'anonyme Modus', 'Weiße Meer'],
+  nl: ['openbare FFA', 'gewogen tegels', 'geallieerd gebouw', 'anonieme modus', 'Witte Zee'],
+};
+for (const { lang } of contracts) {
+  const path = `src/content/changelog/${lang}/${latest.series}.mdx`;
+  const source = (await readFile(resolve(ROOT, path), 'utf8')).replaceAll('\r\n', '\n');
+  const [, frontmatter, body] = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? [];
+  if (!frontmatter) throw new Error(`Missing frontmatter: ${path}`);
+  const fields = frontmatter.split('\n');
+  const sections = body.trim().split(/^#{2,6} .+\n/gm).slice(1);
+  const counts = sections.map(text => {
+    const clean = text.replace(/https?:\/\/[^\s)]+|<[^>]+>/g, ' ');
+    return lang === 'zh'
+      ? [...new Intl.Segmenter('zh', { granularity: 'word' }).segment(clean)].filter(s => s.isWordLike).length
+      : (clean.match(/[\p{L}\p{N}]+(?:['’.-][\p{L}\p{N}]+)*/gu)?.length ?? 0);
+  });
+  const checks = [
+    ['frontmatter', [
+      `version: ${latest.series}`, 'releaseStatus: released', 'tags: [changelog, balance, features]',
+      `category: ${lang === 'zh' ? '版本笔记' : 'Release Notes'}`,
+    ].every(line => fields.includes(line))],
+    ['metadata version', ['title', 'description'].every(key =>
+      fields.some(line => line.startsWith(`${key}:`) && line.includes(latest.displayVersion)))],
+    ['section word counts', counts.length > 0 && counts.every(count => count >= 401)],
+    ['current source and preceding series', body.includes(`](${latest.releaseUrl})`) &&
+      body.includes(`](/${lang === 'en' ? '' : `${lang}/`}changelog/v36/)`)],
+    ['released scope', [...localizedScopes[lang], 'HUD', '25', '30', '150', '1000', '27', '43', '115', '125', 'MIRV', 'GIF', 'PNG']
+      .every(signal => body.includes(signal)) && !/Steam Workshop|scenario editor/i.test(body)],
+  ];
+  const errors = checks.filter(([, pass]) => !pass).map(([label]) => label);
+  if (errors.length) failed++;
+  console[errors.length ? 'error' : 'log'](`${errors.length ? 'FAIL' : 'PASS'} ${path}: ${counts.join('/')} words ${errors.join('; ')}`);
+}
+console.log(`${contracts.length - failed + historicalFailures}/${contracts.length} latest-release contracts pass for ${latest.tag}`);
 if (failed) process.exitCode = 1;

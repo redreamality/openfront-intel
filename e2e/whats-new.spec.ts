@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { latestOpenFrontRelease } from '../src/config/openfront-release';
 
 const cases = [
   { path: '/whats-new/', nav: "What's New", title: "What's New", live: 'Released articles', read: 'Read the version article' },
@@ -19,6 +20,9 @@ for (const item of cases) {
     await expect(page.locator('[data-whats-new-group="not-released"]')).toHaveCount(0);
     await expect(page.locator('[data-whats-new-status="not-released"]')).toHaveCount(0);
     await expect(page.locator('[data-whats-new-status="released"]').first()).toBeVisible();
+    const current = page.locator(`[data-whats-new-article="${latestOpenFrontRelease.series}"]`);
+    await expect(current).toBeVisible();
+    await expect(current.getByRole('link', { name: item.read })).toHaveAttribute('href', new RegExp(`changelog/${latestOpenFrontRelease.series}/$`));
     await expect(page.locator('a[href*="/issues/"], a[href*="/pull/"]')).toHaveCount(0);
 
     const v34 = page.locator('[data-whats-new-article="v34"]');
@@ -40,13 +44,13 @@ test("v34 keeps its article URL and marks the formal release as published", asyn
   await expect(page.locator('a[href*="/issues/"], a[href*="/pull/"]')).toHaveCount(0);
 });
 
-test("homepage promotes the released v34 article at its stable URL", async ({ page }) => {
+test('homepage promotes the latest released article at its stable URL', async ({ page }) => {
   await page.goto('/zh/', { waitUntil: 'domcontentloaded' });
   const strip = page.locator('[data-home-whats-new]');
   await expect(strip).toBeVisible();
   await expect(strip.locator('li')).toHaveCount(3);
   await expect(strip.getByRole('link', { name: '查看全部最新动态' })).toHaveAttribute('href', '/zh/whats-new/');
-  await expect(strip.getByRole('link', { name: /v34/ })).toHaveAttribute('href', /\/zh\/changelog\/v34\/$/);
+  await expect(strip.locator(`a[href="/zh/changelog/${latestOpenFrontRelease.series}/"]`)).toBeVisible();
   await expect(strip.getByText('已发布', { exact: true }).first()).toBeVisible();
 });
 
