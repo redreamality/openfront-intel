@@ -33,8 +33,8 @@
 
 ## 最新来源锚点
 
-- 正式 v37 响应：[`v0.37.0`](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.0) 于 `2026-12-03T18:48:43Z` 发布，tag commit 为 `b6cf48a1f2a77531e1e42b17e82b757c2f0e020f`。词簇为 OpenFront v37 / patch notes / FFA Overtime、HUD 及各语等价词；玩家任务是确认正式版对下一局的影响。原首页最新入口指向 v36.12，五语唯一新答案为 `/changelog/v37/`，由首页 Hero、优先卡、What's New 和历史索引发现。只采用正式 Release 正文，不把场景编辑器或 Steam Workshop 从 beta 推断为已上线。保留 v35 数据快照与 v36.12 历史来源。
-- 本轮上游 `main` 独立游标为 `b6cf48a1f2a77531e1e42b17e82b757c2f0e020f`，恰与正式 tag 相同。GSC 2026-11-04 至 2026-12-01（Web final，schema 2）早于发布，只作基线。五语版本、内容、类型、生产构建、链接、SEO 差异和首页导航验收后，合并即完成并转 Monitoring。后续优先核验移动操作、工厂与加时常青答案；搜索复盘等实际部署日 T 后 T+1 至 T+28 均为 GSC final，并固定词簇及国家、设备口径。
+- 正式 v37 响应：[`v0.37.2`](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.2) 于 `2026-12-04T20:31:30Z` 发布，合并 v37.1 的大厅底部广告移除与 v37.2 的 Reduce motion、排行榜行数/相邻排名固定、Notifications size、Jingle Jam 收起、建造栏热键和手机攻击比例修复。词簇为 OpenFront v37.2 / patch notes / HUD、notifications、leaderboard、FFA Overtime 及各语等价词；玩家任务是确认补丁如何改变下一局的信息读取。五语唯一新答案仍为 `/changelog/v37/`，由首页 Hero、优先卡、What's New 和历史索引发现。只采用正式 Release 正文，不把场景编辑器或 Steam Workshop 从 beta 推断为已上线。保留 v35 数据快照与 v36.12 历史来源。
+- 本轮上游 `main` 独立游标为 `256e761c77f2af9e2ff79dd9033eccf4ae2d0ed1`（2026-12-05 核验）；仅用于确认正式 v37.2 已有对应主线，不将 beta 或未发布改动写成玩家承诺。GSC 2026-11-04 至 2026-12-01（Web final，schema 2）早于发布，只作基线。五语版本、内容、类型、生产构建、链接、SEO 差异和首页导航验收后，合并即完成并转 Monitoring。后续优先核验移动操作、工厂与加时常青答案；搜索复盘等实际部署日 T 后 T+1 至 T+28 均为 GSC final，并固定词簇及国家、设备口径。
 
 以下为此前批次核验记录，版本和游标以各段记录日期为准。
 

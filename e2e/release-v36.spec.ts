@@ -2,11 +2,11 @@ import { expect, test } from '@playwright/test';
 import { latestOpenFrontRelease, v36OpenFrontRelease } from '../src/config/openfront-release';
 
 const cases = [
-  { prefix: '/', warning: 'solid red', guest: 'Guests can play shared saves', renewal: 'renewal prompt' },
-  { prefix: '/zh/', warning: '实心红色', guest: '访客可以游玩别人分享的存档', renewal: '续期提示' },
-  { prefix: '/fr/', warning: 'rouge fixe', guest: 'visiteurs peuvent jouer aux sauvegardes partagées', renewal: 'renouvellement' },
-  { prefix: '/de/', warning: 'durchgehendes Rot', guest: 'Gäste können geteilte Spielstände spielen', renewal: 'Erneuerungsaufforderung' },
-  { prefix: '/nl/', warning: 'egaal rood', guest: 'Gasten mogen gedeelde saves spelen', renewal: 'alliantieprompt' },
+  { prefix: '/', warning: 'solid red', guest: 'Guests can play shared saves', renewal: 'renewal prompt', patch: ['Reduce motion', 'Notifications size', 'Jingle Jam'] },
+  { prefix: '/zh/', warning: '实心红色', guest: '访客可以游玩别人分享的存档', renewal: '续期提示', patch: ['减少动态效果', '通知大小', 'Jingle Jam'] },
+  { prefix: '/fr/', warning: 'rouge fixe', guest: 'visiteurs peuvent jouer aux sauvegardes partagées', renewal: 'renouvellement', patch: ['Réduire les animations', 'Taille des notifications', 'Jingle Jam'] },
+  { prefix: '/de/', warning: 'durchgehendes Rot', guest: 'Gäste können geteilte Spielstände spielen', renewal: 'Erneuerungsaufforderung', patch: ['Weniger Bewegung', 'Benachrichtigungsgröße', 'Jingle-Jam'] },
+  { prefix: '/nl/', warning: 'egaal rood', guest: 'Gasten mogen gedeelde saves spelen', renewal: 'alliantieprompt', patch: ['Beweging verminderen', 'Meldingsgrootte', 'Jingle Jam'] },
 ];
 const patchFacts: Record<string, { inventory: string; dates: string; stats: string }> = {
   '/': { inventory: 'Inventory', dates: 'December 1–14, 2026', stats: 'Wins, Games and Win %' },
@@ -24,11 +24,11 @@ for (const item of cases) {
     await expect(link).toContainText('25');
     await link.click();
     await expect(page).toHaveURL(`${test.info().project.use.baseURL}${item.prefix}changelog/v37/`);
-    await expect(page).toHaveTitle(/v37\.0/);
+    await expect(page).toHaveTitle(/v37\.2/);
     await expect(page).not.toHaveTitle(/…/);
     const current = page.locator('main');
     await expect(current.locator('h1')).toContainText(latestOpenFrontRelease.displayVersion);
-    for (const signal of ['HUD', 'FFA', '25', '150', '1000', '20', '115', '125', 'GIF', 'PNG']) {
+    for (const signal of ['HUD', 'FFA', '25', '150', '1000', '20', '115', '125', 'GIF', 'PNG', ...item.patch]) {
       await expect(current.locator('.prose')).toContainText(signal);
     }
     await expect(current.locator(`[data-provenance-panel] a[href="${latestOpenFrontRelease.releaseUrl}"]`)).toBeVisible();
