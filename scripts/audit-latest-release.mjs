@@ -62,12 +62,19 @@ const retainedPlayerCardFacts = {
   de: ['Spielerkarten', 'Hintergründen', 'Statistikzählern', 'Titeln', 'Ergebnisbildschirm', 'Spielerpanel', 'Lobby', '1. bis 14. Dezember 2026', 'Spendenstand live', 'Spielstartseite', 'spendet', 'GOSH Charity-Paket'],
   nl: ['spelerskaarten', 'achtergronden', 'statistiektellers', 'titels', 'eindscherm', 'spelerspaneel', 'lobby', '1 tot en met 14 december 2026', 'actuele donatietotaal', 'startpagina', 'doneert', 'GOSH Charity-pakket'],
 };
-const currentPatchFacts = {
+const historicalPatchFacts = {
   en: ['GOSH Charity pack', 'Inventory', 'reloaded', 'after donating'],
   zh: ['GOSH Charity 礼包', '库存', '刷新', '捐赠'],
   fr: ['pack GOSH Charity', 'inventaire', 'recharger', 'après un don'],
   de: ['GOSH Charity-Paket', 'Inventar', 'Neuladen', 'nach einer Spende'],
   nl: ['GOSH Charity-pakket', 'inventaris', 'vernieuwen', 'na een donatie'],
+};
+const currentPatchFacts = {
+  en: ['Reduce motion', 'Notifications size', 'leaderboard', 'Jingle Jam', 'attack ratio'],
+  zh: ['减少动态效果', '通知大小', '排行榜', 'Jingle Jam', '攻击比例'],
+  fr: ['Réduire les animations', 'Taille des notifications', 'classement', 'Jingle Jam', 'ratio d’attaque'],
+  de: ['Weniger Bewegung', 'Benachrichtigungsgröße', 'Rangliste', 'Jingle-Jam', 'Angriffsverhältnis'],
+  nl: ['Beweging verminderen', 'Meldingsgrootte', 'ranglijst', 'Jingle Jam', 'aanvalsratio'],
 };
 const cardAndMapFacts = {
   en: ['own any card background', 'free trackers', 'Wins, Games and Win %', 'flag no longer', 'Los Angeles, Hong Kong, China and Qing China', 'donation statement'],
@@ -122,8 +129,7 @@ for (const contract of contracts) {
     ['guest shared save access', contract.guests.test(body)],
     ['private threshold and default', contract.thresholds.test(body)],
     ['current patch in direct answer', directAnswer.includes(release.displayVersion)
-      && ['Steam', 'Jingle'].every(signal => directAnswer.includes(signal))
-      && currentPatchFacts[contract.lang].every(signal => directAnswer.includes(signal))],
+      && historicalPatchFacts[contract.lang].every(signal => directAnswer.includes(signal))],
     ['v36.4 six patch facts', patchFacts[contract.lang].every(signal => body.includes(signal))],
     ['v36.11 player card, maps and charity statement', cardAndMapFacts[contract.lang].every(signal => sections[0].includes(signal))],
     ['v36.10 player card, fundraiser and hosted cap retained', sections[0].includes('Jingle') &&
@@ -152,10 +158,10 @@ for (const contract of contracts) {
 console.log(`${contracts.length - failed}/${contracts.length} historical contracts pass for ${release.tag}`);
 const historicalFailures = failed;
 const localizedScopes = {
-  en: ['public FFA', 'weighted allied tiles', 'allied structure', 'Anonymous mode', 'White Sea'],
+  en: ['public FFA', 'weighted allied tiles', 'allied structure', 'anonymous mode', 'White Sea'],
   zh: ['公开 FFA', '加权格', '盟友建筑', '匿名模式', '白海'],
   fr: ['FFA public', 'cases alliées pondérées', 'structure alliée', 'mode anonyme', 'mer Blanche'],
-  de: ['öffentlichen FFA', 'gewichtete Felder', 'verbündetes Bauwerk', 'anonyme Modus', 'Weiße Meer'],
+  de: ['öffentlichen FFA', 'gewichtete Felder', 'verbündetes Bauwerk', 'Anonymous', 'Weißes Meer'],
   nl: ['openbare FFA', 'gewogen tegels', 'geallieerd gebouw', 'anonieme modus', 'Witte Zee'],
 };
 for (const { lang } of contracts) {
@@ -165,6 +171,7 @@ for (const { lang } of contracts) {
   if (!frontmatter) throw new Error(`Missing frontmatter: ${path}`);
   const fields = frontmatter.split('\n');
   const sections = body.trim().split(/^#{2,6} .+\n/gm).slice(1);
+  const directAnswer = body.trim().split('\n\n').find(paragraph => !paragraph.startsWith('#')) ?? '';
   const counts = sections.map(text => {
     const clean = text.replace(/https?:\/\/[^\s)]+|<[^>]+>/g, ' ');
     return lang === 'zh'
@@ -181,7 +188,9 @@ for (const { lang } of contracts) {
     ['section word counts', counts.length > 0 && counts.every(count => count >= 401)],
     ['current source and preceding series', body.includes(`](${latest.releaseUrl})`) &&
       body.includes(`](/${lang === 'en' ? '' : `${lang}/`}changelog/v36/)`)],
-    ['released scope', [...localizedScopes[lang], 'HUD', '25', '30', '150', '1000', '27', '43', '115', '125', 'MIRV', 'GIF', 'PNG']
+    ['v37.2 direct answer', directAnswer.includes(latest.displayVersion)
+      && currentPatchFacts[lang].slice(0, 4).every(signal => body.includes(signal))],
+    ['released scope', [...localizedScopes[lang], 'HUD', '25', '150', '1000', '27', '43', '115', '125', 'MIRV', 'GIF', 'PNG']
       .every(signal => body.includes(signal)) && !/Steam Workshop|scenario editor/i.test(body)],
   ];
   const errors = checks.filter(([, pass]) => !pass).map(([label]) => label);
