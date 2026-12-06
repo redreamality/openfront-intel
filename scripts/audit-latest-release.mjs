@@ -76,6 +76,13 @@ const currentPatchFacts = {
   de: ['Weniger Bewegung', 'Benachrichtigungsgröße', 'Rangliste', 'Jingle-Jam', 'Angriffsverhältnis'],
   nl: ['Beweging verminderen', 'Meldingsgrootte', 'ranglijst', 'Jingle Jam', 'aanvalsratio'],
 };
+const soloAndTradeFacts = {
+  en: ['published custom maps', 'scenario editor access', 'attack-triggered embargo'],
+  zh: ['已发布的自定义地图', '场景编辑器权限', '因攻击产生的禁运'],
+  fr: ['cartes personnalisées publiées', 'éditeur de scénarios', 'embargo causé par une attaque'],
+  de: ['veröffentlichte eigene Karten', 'Zugang zum Szenario-Editor', 'durch einen Angriff ausgelöste Embargo'],
+  nl: ['gepubliceerde aangepaste kaarten', 'toegang tot de scenario-editor', 'embargo door een aanval'],
+};
 const cardAndMapFacts = {
   en: ['own any card background', 'free trackers', 'Wins, Games and Win %', 'flag no longer', 'Los Angeles, Hong Kong, China and Qing China', 'donation statement'],
   zh: ['任意卡片背景', '免费', '胜场、对局场次和胜率', '不再显示旗帜', '洛杉矶、香港、中国和清朝中国', '捐赠声明'],
@@ -161,7 +168,7 @@ const localizedScopes = {
   en: ['public FFA', 'weighted allied tiles', 'allied structure', 'anonymous mode', 'White Sea'],
   zh: ['公开 FFA', '加权格', '盟友建筑', '匿名模式', '白海'],
   fr: ['FFA public', 'cases alliées pondérées', 'structure alliée', 'mode anonyme', 'mer Blanche'],
-  de: ['öffentlichen FFA', 'gewichtete Felder', 'verbündetes Bauwerk', 'Anonymous', 'Weißes Meer'],
+  de: ['öffentlichen FFA', 'gewichtete Felder', 'verbündetes Bauwerk', 'anonymen Teamlobbys', 'Weißes Meer'],
   nl: ['openbare FFA', 'gewogen tegels', 'geallieerd gebouw', 'anonieme modus', 'Witte Zee'],
 };
 for (const { lang } of contracts) {
@@ -188,10 +195,13 @@ for (const { lang } of contracts) {
     ['section word counts', counts.length > 0 && counts.every(count => count >= 401)],
     ['current source and preceding series', body.includes(`](${latest.releaseUrl})`) &&
       body.includes(`](/${lang === 'en' ? '' : `${lang}/`}changelog/v36/)`)],
-    ['v37.2 direct answer', directAnswer.includes(latest.displayVersion)
+    ['v37.3 direct answer', [latest.displayVersion, 'Crowd Control', 'Deluxe', ...soloAndTradeFacts[lang].slice(0, 2)]
+      .every(signal => directAnswer.includes(signal))],
+    ['attack embargo scope', body.includes(soloAndTradeFacts[lang][2])],
+    ['v37.2 patch facts retained', body.includes('](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.2)')
       && currentPatchFacts[lang].slice(0, 4).every(signal => body.includes(signal))],
     ['released scope', [...localizedScopes[lang], 'HUD', '25', '150', '1000', '27', '43', '115', '125', 'MIRV', 'GIF', 'PNG']
-      .every(signal => body.includes(signal)) && !/Steam Workshop|scenario editor/i.test(body)],
+      .every(signal => body.includes(signal)) && !/Steam Workshop/i.test(body)],
   ];
   const errors = checks.filter(([, pass]) => !pass).map(([label]) => label);
   if (errors.length) failed++;
