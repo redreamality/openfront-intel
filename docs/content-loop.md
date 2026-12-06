@@ -1,6 +1,6 @@
 # OpenFront Intel 当前执行状态
 
-更新日期：2026-12-04。
+更新日期：2026-12-07。
 
 本文件只保留活动队列、最新来源锚点、统一度量与最近有效运行。选择原则和门槛见 [`content-strategy.md`](content-strategy.md)；当前长文路由与批次见 [`long-form-content-program.md`](long-form-content-program.md)；`What's New` 字段合同见 [`whats-new-content-plan.md`](whats-new-content-plan.md)。2026-07-31 至 2026-08-20 的完整信号、合规自检与逐 PR 记录已移至 [归档](archive/content-loop-through-2026-08-20.md)，定时任务不要读取归档。
 
@@ -33,8 +33,8 @@
 
 ## 最新来源锚点
 
-- 正式 v37 响应：[`v0.37.2`](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.2) 于 `2026-12-04T20:31:30Z` 发布，合并 v37.1 的大厅底部广告移除与 v37.2 的 Reduce motion、排行榜行数/相邻排名固定、Notifications size、Jingle Jam 收起、建造栏热键和手机攻击比例修复。词簇为 OpenFront v37.2 / patch notes / HUD、notifications、leaderboard、FFA Overtime 及各语等价词；玩家任务是确认补丁如何改变下一局的信息读取。五语唯一新答案仍为 `/changelog/v37/`，由首页 Hero、优先卡、What's New 和历史索引发现。只采用正式 Release 正文，不把场景编辑器或 Steam Workshop 从 beta 推断为已上线。保留 v35 数据快照与 v36.12 历史来源。
-- 本轮上游 `main` 独立游标为 `256e761c77f2af9e2ff79dd9033eccf4ae2d0ed1`（2026-12-05 核验）；仅用于确认正式 v37.2 已有对应主线，不将 beta 或未发布改动写成玩家承诺。GSC 2026-11-04 至 2026-12-01（Web final，schema 2）早于发布，只作基线。五语版本、内容、类型、生产构建、链接、SEO 差异和首页导航验收后，合并即完成并转 Monitoring。后续优先核验移动操作、工厂与加时常青答案；搜索复盘等实际部署日 T 后 T+1 至 T+28 均为 GSC final，并固定词簇及国家、设备口径。
+- 正式 v37 响应：[`v0.37.3`](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.3) 于 `2026-12-06T15:45:04Z` 发布，tag commit 为 `d796769165dae977114777e5797c955fd79c7cb4`；独立查询的上游 `main` 本轮恰与 tag 同点。沿用现有五语唯一答案 `/changelog/v37/`，补齐单人自定义地图资格、主播 Crowd Control、场景编辑、攻击禁运与账号提示。由首页 Hero、优先卡、What's New 和历史索引发现。不从单人入口推断公开多人或 Steam Workshop 支持，也不将攻击禁运修复泛化到其他禁运。保留 v37.2 历史补丁、v36.12 历史来源及 v35 数据快照。
+- 固定词簇：OpenFront v37.3 / patch notes / Solo custom maps / Crowd Control / alliance trade 及各语等价词。玩家任务是判断自己的地图游玩资格、主播连接入口和结盟后贸易恢复条件；上一版主答案缺少这些正式变化。GSC 2026-11-04 至 2026-12-01（Web final，schema 2，词级用 byProperty，页面诊断用 byPage）早于发布，不估算新版收益。五语版本、内容、类型、生产构建、链接、SEO 差异和首页导航验收后，合并即完成并转 Monitoring；仅新正式变化、事实错误或部署日 T 后 T+1 至 T+28 完整 GSC final 窗口触发复核，国家和设备固定或分列。
 
 以下为此前批次核验记录，版本和游标以各段记录日期为准。
 

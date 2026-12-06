@@ -21,13 +21,15 @@ for (const item of cases) {
     await page.goto(item.prefix, { waitUntil: 'domcontentloaded' });
     const link = page.locator('[data-home-priority-link][data-priority-id="latest"]');
     await expect(link).toContainText(latestOpenFrontRelease.displayVersion);
-    await expect(link).toContainText('25');
+    await expect(link).toContainText('Crowd Control');
     await link.click();
     await expect(page).toHaveURL(`${test.info().project.use.baseURL}${item.prefix}changelog/v37/`);
-    await expect(page).toHaveTitle(/v37\.2/);
+    await expect(page).toHaveTitle(/v37\.3/);
     await expect(page).not.toHaveTitle(/…/);
     const current = page.locator('main');
     await expect(current.locator('h1')).toContainText(latestOpenFrontRelease.displayVersion);
+    await expect(current.locator('.prose p').first()).toContainText('Crowd Control');
+    await expect(current.locator('.prose p').first()).toContainText('Deluxe');
     for (const signal of ['HUD', 'FFA', '25', '150', '1000', '20', '115', '125', 'GIF', 'PNG', ...item.patch]) {
       await expect(current.locator('.prose')).toContainText(signal);
     }

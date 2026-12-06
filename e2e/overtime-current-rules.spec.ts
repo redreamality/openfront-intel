@@ -27,13 +27,14 @@ for (const item of cases) {
 
     const body = page.locator('article .prose');
     await expect(body).toContainText(item.defaultRule);
+    await expect(body).toContainText('25:00');
     await expect(body).toContainText(item.team);
     await expect(body).toContainText(item.share);
     await expect(body).not.toContainText(/59[.,]8\s*%|95\s*%/);
-    await expect(page.locator('[data-freshness-summary]')).toContainText('v0.34.25');
+    await expect(page.locator('[data-freshness-summary]')).toContainText('v0.37.2');
     await expect(page.locator('[data-freshness-summary] time'))
-      .toHaveAttribute('datetime', '2026-10-14');
-    await expect(body.locator('a[href="https://github.com/openfrontio/OpenFrontIO/blob/v0.34.25/src/server/MapPlaylist.ts"]'))
+      .toHaveAttribute('datetime', '2026-12-06');
+    await expect(body.locator('a[href="https://github.com/openfrontio/OpenFrontIO/blob/v0.37.2/src/server/MapPlaylist.ts"]'))
       .toHaveCount(1);
   });
 }
