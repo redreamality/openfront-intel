@@ -45,12 +45,15 @@ test('Svalmel comparison stacks options within the mobile viewport', async ({ pa
   await page.goto('/fr/maps/svalmel/#opening-comparison', { waitUntil: 'domcontentloaded' });
   const comparison = page.locator('#opening-comparison');
   await comparison.locator('.region-picker [data-region="north"]').click();
-  const west = await comparison.locator('[data-opening="west"]').boundingBox();
-  const north = await comparison.locator('[data-opening="north"]').boundingBox();
-  if (!west || !north) throw new Error('The mobile comparison should show both selected openings.');
-  expect(north.y).toBeGreaterThanOrEqual(west.y + west.height);
-  expect(north.x).toBeGreaterThanOrEqual(0);
-  expect(north.x + north.width).toBeLessThanOrEqual(320);
+  await expect(comparison.locator('[data-opening]:visible')).toHaveCount(2);
+  const { westBottom, northTop, northLeft, northRight } = await comparison.evaluate((element) => {
+    const west = element.querySelector('[data-opening="west"]')!.getBoundingClientRect();
+    const north = element.querySelector('[data-opening="north"]')!.getBoundingClientRect();
+    return { westBottom: west.bottom, northTop: north.top, northLeft: north.left, northRight: north.right };
+  });
+  expect(northTop).toBeGreaterThanOrEqual(westBottom);
+  expect(northLeft).toBeGreaterThanOrEqual(0);
+  expect(northRight).toBeLessThanOrEqual(320);
 });
 
 test.describe('Svalmel without scripting', () => {
