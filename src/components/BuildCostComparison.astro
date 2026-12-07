@@ -1,0 +1,183 @@
+---
+import structures from '../data/structures.json';
+import { buildCosts, isBuilding } from '../config/build-cost';
+import { getIntlLocale, getLangFromUrl } from '../i18n';
+import { buildCostCopy } from '../i18n/build-cost';
+
+const lang = getLangFromUrl(Astro.url);
+const copy = buildCostCopy[lang];
+const options = Object.keys(buildCosts).filter(isBuilding).map((id) => ({
+  id,
+  name: structures.find((structure) => structure.id === id)?.i18n[lang].name ?? id,
+}));
+const countInputs = [
+  { id: 'Trade', name: copy.trade },
+  ...options.filter(({ id }) => id === 'City' || id === 'DefensePost' || id === 'SAMLauncher'),
+];
+const plans = [
+  { id: 'a', title: copy.a, building: 'Port' },
+  { id: 'b', title: copy.b, building: 'Factory' },
+];
+---
+
+<section
+  id="build-cost-compare"
+  class="not-prose my-6 scroll-mt-24 rounded-lg border border-iron-700 bg-iron-900 p-4 sm:p-6"
+  aria-labelledby="build-cost-title"
+  data-locale={getIntlLocale(lang)}
+  data-minutes={copy.minutes}
+  data-remaining={copy.remaining}
+  data-shortfall={copy.shortfall}
+>
+  <h2 id="build-cost-title" class="mb-4 text-xl font-bold text-iron-100">{copy.title}</h2>
+  <form data-comparison-form hidden>
+    <label class="block max-w-xs">
+      <span class="field-label">{copy.budget}</span>
+      <input name="budget" type="number" min="0" max="999999999999" step="1" required value="500000" />
+    </label>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      {plans.map(({ id, title, building }) => (
+        <fieldset class="min-w-0 rounded border border-iron-700 p-3">
+          <legend class="px-1 font-semibold text-iron-100">{title}</legend>
+          <label class="block">
+            <span class="field-label">{copy.building}</span>
+            <select name={`building-${id}`}>
+              {options.map(({ id, name }) => (
+                <option value={id} selected={id === building}>{name}</option>
+              ))}
+            </select>
+          </label>
+          <label class="mt-3 block">
+            <span class="field-label">{copy.income}</span>
+            <input name={`income-${id}`} type="number" min="1" max="999999999999" step="1" />
+          </label>
+        </fieldset>
+      ))}
+    </div>
+    <details class="my-4">
+      <summary class="cursor-pointer font-medium text-iron-200">{copy.counts}</summary>
+      <p class="my-3 text-sm text-iron-300">{copy.countsNote}</p>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {countInputs.map(({ id, name }) => (
+          <label class="block">
+            <span class="field-label">{name}</span>
+            <input name={`count-${id}`} type="number" min="0" max="999999" step="1" value="0" />
+          </label>
+        ))}
+      </div>
+    </details>
+    <button type="submit" class="rounded bg-cannon-500 px-4 py-2 font-semibold text-iron-950 hover:bg-cannon-400">
+      {copy.compare}
+    </button>
+    <p role="alert" class="mt-2 text-sm text-amber-200" data-comparison-error hidden>{copy.same}</p>
+  </form>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="comparison-results mt-4 gap-4 sm:grid-cols-2" data-comparison-results hidden>
+      {plans.map(({ id, title }) => (
+        <div class="min-w-0 border-t border-iron-700 pt-3" data-result={id}>
+          <h3 class="font-semibold text-iron-100">{title}: <span data-building></span></h3>
+          <dl class="mt-2 grid gap-1 text-sm">
+            <div><dt>{copy.cost}</dt><dd data-build-cost></dd></div>
+            <div><dt data-balance-label></dt><dd data-balance></dd></div>
+            <div><dt>{copy.payback}</dt><dd data-payback></dd></div>
+          </dl>
+        </div>
+      ))}
+    </div>
+  </div>
+  <p class="mt-4 text-sm text-iron-300">{copy.note}</p>
+</section>
+
+<style>
+  .field-label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  input, select {
+    @apply w-full min-w-0 rounded border border-iron-600 bg-iron-950 px-2 py-2 text-iron-100;
+  }
+  input:focus-visible, select:focus-visible, summary:focus-visible, button:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-cannon-400;
+  }
+  .comparison-results:not([hidden]) {
+    display: grid;
+  }
+  dl div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 0.5rem;
+  }
+  dd {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  import { buildCosts, isBuilding, nextBuildingCost } from '../config/build-cost';
+  import { trackEngagement } from '../scripts/engagement';
+
+  const root = document.querySelector<HTMLElement>('#build-cost-compare');
+  const form = root?.querySelector<HTMLFormElement>('[data-comparison-form]');
+  const results = root?.querySelector<HTMLElement>('[data-comparison-results]');
+  const error = root?.querySelector<HTMLElement>('[data-comparison-error]');
+
+  if (root && form && results && error) {
+    const number = new Intl.NumberFormat(root.dataset.locale);
+    const compared = new Set<string>();
+    form.hidden = false;
+    form.addEventListener('input', () => {
+      results.hidden = true;
+      error.hidden = true;
+    });
+    form.addEventListener('invalid', (event) => {
+      // A browser cannot focus an invalid control inside collapsed details.
+      if (event.target instanceof HTMLElement) {
+        const details = event.target.closest('details');
+        if (details) details.open = true;
+      }
+    }, true);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const budget = Number(fields.get('budget'));
+      const buildingA = String(fields.get('building-a'));
+      const buildingB = String(fields.get('building-b'));
+      if (!isBuilding(buildingA) || !isBuilding(buildingB)) return;
+      if (buildingA === buildingB) {
+        error.hidden = false;
+        form.querySelector<HTMLSelectElement>('[name="building-b"]')?.focus();
+        return;
+      }
+      const plans = [['a', buildingA], ['b', buildingB]] as const;
+      for (const [plan, building] of plans) {
+        const panel = results.querySelector(`[data-result="${plan}"]`);
+        const selection = form.querySelector<HTMLSelectElement>(`[name="building-${plan}"]`);
+        const count = buildCosts[building].count;
+        const price = nextBuildingCost(building, count ? Number(fields.get(`count-${count}`)) : 0);
+        const balance = budget - price;
+        const income = Number(fields.get(`income-${plan}`));
+        const setText = (target: string, value: string) => {
+          const node = panel?.querySelector(target);
+          if (node) node.textContent = value;
+        };
+        setText('[data-building]', selection?.selectedOptions[0]?.textContent ?? building);
+        setText('[data-build-cost]', number.format(price));
+        setText('[data-balance-label]', (balance < 0 ? root.dataset.shortfall : root.dataset.remaining) ?? '');
+        setText('[data-balance]', number.format(Math.abs(balance)));
+        setText('[data-payback]', income > 0
+          ? (root.dataset.minutes ?? '{time}').replace('{time}', number.format(Math.ceil(price / income * 100) / 100))
+          : '\u2014');
+      }
+      results.hidden = false;
+      const pair = [buildingA, buildingB].sort().join(':');
+      if (!compared.has(pair)) {
+        compared.add(pair);
+        trackEngagement('build_cost_compare', { building_a: buildingA, building_b: buildingB });
+      }
+    });
+  }
+</script>

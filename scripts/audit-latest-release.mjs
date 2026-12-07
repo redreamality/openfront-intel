@@ -178,7 +178,8 @@ for (const { lang } of contracts) {
   if (!frontmatter) throw new Error(`Missing frontmatter: ${path}`);
   const fields = frontmatter.split('\n');
   const sections = body.trim().split(/^#{2,6} .+\n/gm).slice(1);
-  const directAnswer = body.trim().split('\n\n').find(paragraph => !paragraph.startsWith('#')) ?? '';
+  const directAnswer = body.replace(/^import .+\n/gm, '').trim().split('\n\n')
+    .find(paragraph => !paragraph.startsWith('#')) ?? '';
   const counts = sections.map(text => {
     const clean = text.replace(/https?:\/\/[^\s)]+|<[^>]+>/g, ' ');
     return lang === 'zh'

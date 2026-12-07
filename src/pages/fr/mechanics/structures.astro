@@ -3,12 +3,14 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import UnitTable from '../../../components/UnitTable.astro';
 import Callout from '../../../components/Callout.astro';
+import BuildCostComparison from '../../../components/BuildCostComparison.astro';
 import structures from '../../../data/structures.json';
 ---
 
 <BaseLayout title="Bâtiments : les 6 structures clés" description="Coûts, usages et améliorations des City, Port, Factory, DefensePost, SAMLauncher et MissileSilo.">
   <PageHeader eyebrow="MÉCANIQUES · 04" title="Bâtiments : les 6 structures clés" lead="Chaque bâtiment d'OpenFront est un pari « de l'or contre une capacité durable ». Comprendre les rendements marginaux de chaque structure est l'exercice essentiel du mid-game." />
   <article class="container-prose py-10 prose prose-invert max-w-none">
+    <BuildCostComparison />
     <h2>Les 6 bâtiments</h2>
     <UnitTable units={structures} showCategory={false} />
 
