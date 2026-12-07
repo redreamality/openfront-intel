@@ -3,12 +3,14 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import UnitTable from '../../../components/UnitTable.astro';
 import Callout from '../../../components/Callout.astro';
+import BuildCostComparison from '../../../components/BuildCostComparison.astro';
 import structures from '../../../data/structures.json';
 ---
 
 <BaseLayout title="建筑：6 种核心结构" description="City、Port、Factory、DefensePost、SAMLauncher、MissileSilo 的造价、用途与升级。">
   <PageHeader eyebrow="MECHANICS · 04" title="建筑：6 种核心结构" lead="OpenFront 的每一座建筑都是「投入金币换某种长期能力」的赌博，理解每种建筑的边际收益是中盘核心功课。" />
   <article class="container-prose py-10 prose prose-invert max-w-none">
+    <BuildCostComparison />
     <h2>全部 6 种建筑</h2>
     <UnitTable units={structures} showCategory={false} />
 

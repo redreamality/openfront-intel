@@ -1,0 +1,32 @@
+---
+import { getLocalizedPath, type Lang } from '../i18n';
+
+const destinations = {
+  'svalmel-opening': '/maps/svalmel/#opening-comparison',
+  'building-costs': '/mechanics/structures/#build-cost-compare',
+  'alliance-trade': '/mechanics/trade/',
+} as const;
+
+interface Props {
+  lang: Lang;
+  link: keyof typeof destinations;
+}
+
+const { lang, link } = Astro.props;
+const href = getLocalizedPath(destinations[link], lang, import.meta.env.BASE_URL);
+---
+
+<p class="border-l-2 border-cannon-600 pl-3 text-sm">
+  <a href={href} data-context-link={link}><slot /></a>
+</p>
+
+<script>
+  import { trackEngagement } from '../scripts/engagement';
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-context-link]')) {
+    link.addEventListener('click', () => {
+      const linkId = link.dataset.contextLink;
+      if (linkId) trackEngagement('context_link_open', { link_id: linkId });
+    });
+  }
+</script>

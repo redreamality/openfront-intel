@@ -1,0 +1,61 @@
+---
+import { getLangFromUrl, getLocalizedPath } from '../i18n';
+import { openingChoices, openingScenarioCopy, type OpeningChoice } from '../i18n/opening-scenario';
+
+const base = import.meta.env.BASE_URL;
+const lang = getLangFromUrl(Astro.url);
+const copy = openingScenarioCopy[lang];
+const links: Record<OpeningChoice, string> = {
+  push: getLocalizedPath('/guides/land-combat/', lang, base),
+  ally: getLocalizedPath('/mechanics/alliances/', lang, base),
+  redirect: `#${copy.borderAnchor}`,
+};
+---
+
+<section
+  id="opening-scenario"
+  aria-labelledby="opening-scenario-title"
+  data-opening-scenario="blocked-coast"
+  class="not-prose my-8 scroll-mt-24 border-y border-iron-700 py-5"
+>
+  <h3 id="opening-scenario-title" class="text-lg font-semibold text-iron-50">{copy.title}</h3>
+  <p class="mt-2 text-sm leading-relaxed text-iron-200">{copy.prompt}</p>
+  <div class="mt-4 divide-y divide-iron-700 border-y border-iron-700">
+    {openingChoices.map((choice) => {
+      const [label, feedback, next] = copy.choices[choice];
+      return (
+        <details name="opening-scenario-choice" data-opening-choice={choice}>
+          <summary class="min-h-11 cursor-pointer break-words px-3 py-3 text-sm font-semibold text-iron-100 marker:text-cannon-400 hover:bg-iron-800 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cannon-400">
+            {label}
+          </summary>
+          <div class="bg-iron-900/50 px-3 pb-4 pt-2 text-sm leading-relaxed text-iron-200">
+            <p data-opening-feedback>{feedback}</p>
+            <a href={links[choice]} class="mt-2 inline-block text-cannon-400 underline underline-offset-4 hover:text-cannon-300">
+              {next}
+            </a>
+          </div>
+        </details>
+      );
+    })}
+  </div>
+  <p data-opening-takeaway class="mt-4 text-sm leading-relaxed text-iron-200">
+    <strong class="text-iron-50">{copy.takeawayLabel}</strong> {copy.takeaway}
+  </p>
+</section>
+
+<script>
+  import { trackEngagement } from '../scripts/engagement';
+
+  for (const scenario of document.querySelectorAll<HTMLElement>('[data-opening-scenario]')) {
+    const scenarioId = scenario.dataset.openingScenario;
+    const revealed = new Set<string>();
+    for (const option of scenario.querySelectorAll<HTMLDetailsElement>('details[data-opening-choice]')) {
+      option.addEventListener('toggle', () => {
+        const choice = option.dataset.openingChoice;
+        if (!option.open || !scenarioId || !choice || revealed.has(choice)) return;
+        revealed.add(choice);
+        trackEngagement('guide_scenario_answer', { scenario_id: scenarioId, choice_id: choice });
+      });
+    }
+  }
+</script>

@@ -91,7 +91,7 @@ for (const locale of locales) {
     await expect(main).toContainText(locale.spawnBoundary);
     await expect(main).toContainText(locale.transportBoundary);
     await expect(main.locator('h2').filter({ hasText: /Scenario|场景|Scénario|Szenario/ })).toHaveCount(3);
-    await expect(main.locator(`img[src="${rawRoot}/svalmel/thumbnail.webp"]`)).toHaveCount(1);
+    await expect(main.locator('#opening-comparison img[src="/images/maps/svalmel-v33.7.webp"]')).toHaveCount(1);
     await expect(main.locator(`a[href="${licenseUrl}"]`)).toHaveCount(1);
     await expect(main.locator(`a[href="${sourceRoot}/svalmel/thumbnail.webp"]`)).toHaveCount(1);
     await expect(main.locator(`a[href="${dyslexdriaPath}"]`)).toHaveCount(2);
