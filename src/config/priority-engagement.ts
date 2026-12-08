@@ -32,7 +32,7 @@ export const priorityEngagement: Readonly<Record<string, readonly EngagementTarg
   '/': ['opening', 'map', 'release'],
   '/guides/': ['opening', 'touch', 'practice'],
   '/strategies/': ['opening', 'map', 'cost'],
-  '/mechanics/': ['modes', 'cost', 'keys'],
+  '/mechanics/': ['opening', 'cost', 'keys'],
   '/whats-new/': ['release', 'modes', 'touch'],
   '/changelog/': ['release', 'modes', 'opening'],
   '/guides/mobile-app-download/': ['touch', 'alternatives'],
