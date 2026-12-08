@@ -24,12 +24,13 @@ for (const item of cases) {
     await expect(link).toContainText('Crowd Control');
     await link.click();
     await expect(page).toHaveURL(`${test.info().project.use.baseURL}${item.prefix}changelog/v37/`);
-    await expect(page).toHaveTitle(/v37\.3/);
+    await expect(page).toHaveTitle(/v37\.4/);
     await expect(page).not.toHaveTitle(/…/);
     const current = page.locator('main');
     await expect(current.locator('h1')).toContainText(latestOpenFrontRelease.displayVersion);
-    await expect(current.locator('.prose p').first()).toContainText('Crowd Control');
-    await expect(current.locator('.prose p').first()).toContainText('Deluxe');
+    await expect(current.locator('.prose p').first()).toContainText(latestOpenFrontRelease.displayVersion);
+    await expect(current.locator('.prose p').nth(1)).toContainText('Crowd Control');
+    await expect(current.locator('.prose p').nth(1)).toContainText('Deluxe');
     for (const signal of ['HUD', 'FFA', '25', '150', '1000', '20', '115', '125', 'GIF', 'PNG', ...item.patch]) {
       await expect(current.locator('.prose')).toContainText(signal);
     }

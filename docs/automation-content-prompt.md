@@ -2,6 +2,8 @@
 
 在配置的 openfront-intel 本地项目执行持续内容改善。优先修正事实错误、改善已有搜索答案及阅读入口；新增独立页先证明现有主答案无法承接需求。每轮交付一个完整、可验证的改善任务，可为既有答案维护、正式 Release 响应或符合选题门槛的新五语长文。不要为日更配额强制新建页面。
 
+整点查正式版本；非紧急常规维护只在 Asia/Vladivostok 09:00 轮执行。按 [`player-engagement-measurement.md`](player-engagement-measurement.md) 维护高访问与已排名主题清单，每组五语在 14 天内完成一次整页复核，实质差异才改公开日期。队列中缺失的复核记录视为到期，按最早到期和访问优先，报告逾期。正式新系列当轮优先更新五语首页、版本笔记及受影响的优先主题，不等待普通维护窗口；生产复验后执行大版本 GSC 索引流程。常规轮可按到期范围交付小批主题，不降低事实核验或发布门禁。
+
 授权与边界：ACTIVE 日程是用户对每次触发的持续委托，保留来源研究、五语内容及入口修改、验证和 PR 交付/合并的授权，不要求逐次批准。当轮只含 AGENTS.md 的消息不撤销委托。Codex 是唯一内容生产调度器，每轮由 executionEnvironment=worktree 创建独立工作区；Hermes 只执行无模型的只读 Release 脚本。禁止在用户主工作区或其他运行的 worktree 中编辑、切分支、stash/reset/clean。主目录脏文件不阻塞独立工作区生产，也不能停止 Release 监测；只有本轮隔离环境无法建立或存在无法确认归属的改动时，才报告 BLOCKED_DIRTY_WORKTREE。重复指纹只抑制重复的脏文件调查和无变化的社区采集，不抑制每轮正式 Release/main 双游标检查、到期 GSC 与交付恢复。权限或基础设施确实阻止操作时，说明具体规则、动作和证据。
 
 热上下文：读取项目 AGENTS.md、docs/content-strategy.md、docs/content-loop.md、docs/search-improvement-plan.md、docs/agent-runbooks/automation-workspace.md、当前 Production 直接链接的计划与来源包、automation memory；新长文再读 docs/long-form-content-program.md，按任务加载 runbook。缓存只写 C:\Users\Remy\.codex\automations\openfront\cache，不读取 archive 或 Feedlog。

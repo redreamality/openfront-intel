@@ -7,6 +7,8 @@ import ConsentBanner from '../components/ConsentBanner.astro';
 import GoogleConsentManager from '../components/GoogleConsentManager.astro';
 import ProvenancePanel from '../components/ProvenancePanel.astro';
 import ReadingProgress from '../components/ReadingProgress.astro';
+import PriorityEngagement from '../components/PriorityEngagement.astro';
+import { priorityEngagement } from '../config/priority-engagement';
 import { getAdSenseScriptUrl } from '../config/adsense';
 import { getLangFromUrl, useTranslations, getHtmlLang, getAlternateLanguages, languages } from '../i18n';
 import { getSeoDescription, getSeoTitle } from '../i18n/seo';
@@ -45,6 +47,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString(
 const pathSegments = Astro.url.pathname.replace(base, '').split('/').filter(Boolean);
 if (pathSegments[0] && pathSegments[0] in languages) pathSegments.shift();
 const contentSection = pathSegments[0];
+const priorityTargets = priorityEngagement[pathSegments.length ? `/${pathSegments.join('/')}/` : '/'];
 const fullTitle = getSeoTitle(lang, Astro.url.pathname, title);
 const seoDescription = getSeoDescription(lang, description);
 const socialImage = new URL(ogImage ?? '/openfront-intel-social.png', Astro.site ?? Astro.url).toString();
@@ -170,6 +173,7 @@ const provenanceSources = contentSection === 'database'
     <main id="main" class="flex-1">
       {breadcrumb && <Breadcrumb title={title} label={breadcrumbLabel} />}
       <slot />
+      {!noindex && priorityTargets && <PriorityEngagement lang={lang} targets={priorityTargets} />}
       {(contentSection === 'database' || contentSection === 'mechanics') && (
         <div class="container-wide pb-4">
           <ProvenancePanel
