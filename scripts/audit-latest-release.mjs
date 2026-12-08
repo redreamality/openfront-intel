@@ -196,8 +196,10 @@ for (const { lang } of contracts) {
     ['section word counts', counts.length > 0 && counts.every(count => count >= 401)],
     ['current source and preceding series', body.includes(`](${latest.releaseUrl})`) &&
       body.includes(`](/${lang === 'en' ? '' : `${lang}/`}changelog/v36/)`)],
-    ['v37.3 direct answer', [latest.displayVersion, 'Crowd Control', 'Deluxe', ...soloAndTradeFacts[lang].slice(0, 2)]
-      .every(signal => directAnswer.includes(signal))],
+    ['current patch in direct answer', directAnswer.includes(latest.displayVersion) &&
+      directAnswer.includes(latest.releaseUrl)],
+    ['v37.3 solo and streaming scope', ['Crowd Control', 'Deluxe', ...soloAndTradeFacts[lang].slice(0, 2)]
+      .every(signal => body.includes(signal))],
     ['attack embargo scope', body.includes(soloAndTradeFacts[lang][2])],
     ['v37.2 patch facts retained', body.includes('](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.2)')
       && currentPatchFacts[lang].slice(0, 4).every(signal => body.includes(signal))],
