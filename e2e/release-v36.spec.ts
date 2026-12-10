@@ -36,8 +36,10 @@ for (const item of cases) {
     const current = page.locator('main');
     await expect(current.locator('h1')).toContainText(latestOpenFrontRelease.displayVersion);
     await expect(current.locator('.prose p').first()).toContainText(latestOpenFrontRelease.displayVersion);
-    await expect(current.locator('.prose p').nth(1)).toContainText('Crowd Control');
-    await expect(current.locator('.prose p').nth(1)).toContainText('Deluxe');
+    const v373Summary = current.locator('.prose p').filter({
+      has: page.locator('a[href="https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.3"]'),
+    }).filter({ hasText: 'Deluxe' });
+    await expect(v373Summary).toContainText('Crowd Control');
     for (const signal of ['HUD', 'FFA', '25', '150', '1000', '20', '115', '125', 'GIF', 'PNG', ...item.patch]) {
       await expect(current.locator('.prose')).toContainText(signal);
     }

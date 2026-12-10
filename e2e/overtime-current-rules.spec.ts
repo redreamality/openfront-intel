@@ -34,7 +34,15 @@ for (const item of cases) {
     await expect(page.locator('[data-freshness-summary]')).toContainText('v0.37.2');
     await expect(page.locator('[data-freshness-summary] time'))
       .toHaveAttribute('datetime', '2026-12-06');
-    await expect(body.locator('a[href="https://github.com/openfrontio/OpenFrontIO/blob/v0.37.2/src/server/MapPlaylist.ts"]'))
+    await expect(body.locator('a[href="https://github.com/openfrontio/OpenFrontIO/blob/v0.37.5/src/server/MapPlaylist.ts"]'))
       .toHaveCount(1);
+
+    await page.goto(`${item.prefix}/mechanics/modes/`, { waitUntil: 'domcontentloaded' });
+    const overtimeStart = page.locator('article p').filter({ hasText: '25:00' });
+    await expect(overtimeStart).toContainText('30:00');
+    const guideLink = page.locator(`article p a[href="${answer}"]`);
+    await expect(guideLink.locator('..')).toContainText(/80\s*%/);
+    await guideLink.click();
+    await expect(page).toHaveURL(new RegExp(`${answer}$`));
   });
 }

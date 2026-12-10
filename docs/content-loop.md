@@ -33,6 +33,8 @@
 
 ## 最新来源锚点
 
+- Overtime 现有答案维护：五语模式页和 `winning-overtime` 统一普通公开 FFA 25:00、启用加时的私人/单人局默认 30:00，以及标准 80% 门槛，每 30 秒下降 1 个百分点且必须严格超过门槛。以 v0.37.5 tag 的轮换、配置及胜利检查为证据；模式页的其他历史段落不改核验范围。合并并验证部署后转 Monitoring；相关正式变化、确认错误或部署后第一个完整 GSC final 窗口才重开。
+
 - 正式 v37.5 响应：[`v0.37.5`](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.5) 于 `2026-12-08T16:24:26Z` 发布，tag commit 为 `fdcc0a3e211fad86077a029a2d6a5346aa038615`。五语唯一答案 `/changelog/v37/` 已推进到 v37.5：1,024+ 玩家对局地图视图修复（渲染容量修复，不改大厅规则/档位公式/玩家上限）与场景编辑器 Terrain/Scenario 标签页拆分。站点版本 pin、五语首页与 FreshnessSummary 由 `src/config/openfront-release.ts` 派生，已同步 v0.37.5；release:audit 5/5、content:audit 95/95、check 0 errors、build 1235 页、check:links 59641 零断链通过。不从渲染修复推断任何大厅或玩法变化。本 PR 合并即完成并转 Monitoring；仅新正式 Release、事实错误或部署日 T 后 T+1 至 T+28 完整 GSC final 窗口触发复核。
 - 正式 v37 响应：[`v0.37.3`](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.3) 于 `2026-12-06T15:45:04Z` 发布，tag commit 为 `d796769165dae977114777e5797c955fd79c7cb4`；独立查询的上游 `main` 本轮恰与 tag 同点。沿用现有五语唯一答案 `/changelog/v37/`，补齐单人自定义地图资格、主播 Crowd Control、场景编辑、攻击禁运与账号提示。由首页 Hero、优先卡、What's New 和历史索引发现。不从单人入口推断公开多人或 Steam Workshop 支持，也不将攻击禁运修复泛化到其他禁运。保留 v37.2 历史补丁、v36.12 历史来源及 v35 数据快照。
 - 固定词簇：OpenFront v37.3 / patch notes / Solo custom maps / Crowd Control / alliance trade 及各语等价词。玩家任务是判断自己的地图游玩资格、主播连接入口和结盟后贸易恢复条件；上一版主答案缺少这些正式变化。GSC 2026-11-04 至 2026-12-01（Web final，schema 2，词级用 byProperty，页面诊断用 byPage）早于发布，不估算新版收益。五语版本、内容、类型、生产构建、链接、SEO 差异和首页导航验收后，合并即完成并转 Monitoring；仅新正式变化、事实错误或部署日 T 后 T+1 至 T+28 完整 GSC final 窗口触发复核，国家和设备固定或分列。
