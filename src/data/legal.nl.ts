@@ -30,6 +30,7 @@ export const nlLegalDocuments: LegalDocuments = {
         bullets: [
           'Hosting- en aflevergegevens: GitHub Pages en netwerkproviders kunnen een IP-adres, aangevraagde URL, datum en tijd, browser- of User-Agent-gegevens, verwijzende pagina en beveiligingslogboeken verwerken om de site af te leveren en te beveiligen.',
           'Google Analytics: de site laadt de Google-tag met metings-ID G-7R6FVF17YG pas nadat u “Analytics toestaan” kiest. Google kan dan bezochte URL’s, verwijzers, browser- en apparaatkenmerken, taal, een globale locatie en interactie- of prestatiegebeurtenissen ontvangen. Wij sturen niet bewust namen, e-mailadressen, OpenFront-accounts of berichtinhoud naar Analytics.',
+          'PVUV-analytics: dezelfde keuze “Analytics toestaan” schakelt het optionele PVUV-metscript (pvuv.ai) in, dat pageviews en bezoeken aan deze site registreert en first-party-cookies met het prefix _pv_ kan plaatsen. Wij sturen geen namen, e-mailadressen, OpenFront-accounts of berichtinhoud naar PVUV.',
           'Informatie die u op GitHub plaatst: wanneer u een issue, reactie of bijdrage publiceert, verwerkt GitHub die informatie en is de inhoud doorgaans openbaar.',
         ],
       },

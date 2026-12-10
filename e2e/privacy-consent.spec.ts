@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { ADSENSE_PUBLISHER_ID, getAdSenseScriptUrl, getGoogleCmpScriptUrl } from '../src/config/adsense';
+import { PVUV_SCRIPT_SRC, PVUV_SITE_ID, PVUV_API } from '../src/config/pvuv';
 
 const adsTxt = readFileSync(new URL('../public/ads.txt', import.meta.url), 'utf8');
 const adSenseScriptUrl = getAdSenseScriptUrl();
@@ -18,17 +19,51 @@ for (const path of ['/', '/zh/', '/fr/', '/de/', '/nl/']) {
   });
 }
 
+for (const path of ['/', '/zh/', '/fr/', '/de/', '/nl/']) {
+  test(`${path} includes the deferred PVUV analytics loader`, async ({ page }) => {
+    // PVUV is fetched from a third-party host; keep the test offline like the
+    // AdSense and CMP specs and assert only the rendered markup.
+    await page.route('**://www.pvuv.ai/**', route => route.abort());
+    await page.route('**://in.pvuv.ai/**', route => route.abort());
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+
+    const pvuvScript = page.locator('head > script[src="https://www.pvuv.ai/f.js"]');
+    await expect(pvuvScript).toHaveCount(1);
+    await expect(pvuvScript).toHaveAttribute('defer', '');
+    await expect(pvuvScript).toHaveAttribute('data-site', PVUV_SITE_ID);
+    await expect(pvuvScript).toHaveAttribute('data-api', PVUV_API);
+    expect(PVUV_SCRIPT_SRC).toBe('https://www.pvuv.ai/f.js');
+  });
+}
+
 test('analytics stays disabled until the visitor opts in', async ({ page }) => {
+  // Stub the PVUV queue so the test can observe consent calls without network.
+  await page.addInitScript(() => {
+    const calls: string[] = [];
+    (window as unknown as { __pvuvConsentCalls: string[] }).__pvuvConsentCalls = calls;
+    const originalPvuv = (window as unknown as { pvuv?: (...args: unknown[]) => void }).pvuv;
+    (window as unknown as { pvuv: (...args: unknown[]) => void }).pvuv = (...args: unknown[]) => {
+      if (args[0] === 'consent') calls.push(String(args[1]));
+      originalPvuv?.(...args);
+    };
+  });
+  await page.route('**://www.pvuv.ai/**', route => route.abort());
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   const banner = page.getByTestId('consent-banner');
   await expect(banner).toBeVisible();
   await expect(page.locator('script[data-openfront-analytics]')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => (
+    (window as unknown as { __pvuvConsentCalls: string[] }).__pvuvConsentCalls
+  ))).toEqual([]);
 
   await banner.getByRole('button', { name: 'Essential only' }).click();
   await expect(banner).toBeHidden();
   await expect(page.locator('script[data-openfront-analytics]')).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => localStorage.getItem('openfront-intel-consent-v1'))).toBe('essential');
+  await expect.poll(() => page.evaluate(() => (
+    (window as unknown as { __pvuvConsentCalls: string[] }).__pvuvConsentCalls
+  ))).toEqual(['denied']);
 
   await page.getByTestId('manage-consent').click();
   await expect(banner).toBeVisible();
@@ -37,6 +72,9 @@ test('analytics stays disabled until the visitor opts in', async ({ page }) => {
   await expect(banner).toBeHidden();
   await expect(page.locator('script[data-openfront-analytics]')).toHaveCount(1);
   await expect.poll(() => page.evaluate(() => localStorage.getItem('openfront-intel-consent-v1'))).toBe('analytics');
+  await expect.poll(() => page.evaluate(() => (
+    (window as unknown as { __pvuvConsentCalls: string[] }).__pvuvConsentCalls
+  ))).toEqual(['denied', 'granted']);
 
   await page.getByTestId('manage-consent').click();
   await expect(banner).toBeVisible();
@@ -44,6 +82,9 @@ test('analytics stays disabled until the visitor opts in', async ({ page }) => {
   await expect(banner).toBeHidden();
   await expect(page.locator('script[data-openfront-analytics]')).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => localStorage.getItem('openfront-intel-consent-v1'))).toBe('essential');
+  await expect.poll(() => page.evaluate(() => (
+    (window as unknown as { __pvuvConsentCalls: string[] }).__pvuvConsentCalls
+  ))).toEqual(['denied', 'granted', 'denied']);
   await expect(page.evaluate(() => (
     window as typeof window & { 'ga-disable-G-7R6FVF17YG'?: boolean }
   )['ga-disable-G-7R6FVF17YG'])).resolves.toBe(true);
@@ -77,6 +118,39 @@ test('Google CMP loader uses the ads.txt publisher id when explicitly enabled', 
     window as typeof window & { __openfrontGoogleCmpStubLoaded?: boolean }
   ).__openfrontGoogleCmpStubLoaded)).resolves.toBe(true);
 });
+
+const pvuvDisclosureCases = [
+  {
+    path: '/privacy/',
+    phrases: ['PVUV analytics', 'pvuv.ai', '_pv_'],
+  },
+  {
+    path: '/fr/privacy/',
+    phrases: ['Statistiques PVUV', 'pvuv.ai', '_pv_'],
+  },
+  {
+    path: '/nl/privacy/',
+    phrases: ['PVUV-analytics', 'pvuv.ai', '_pv_'],
+  },
+  {
+    path: '/de/privacy/',
+    phrases: ['PVUV-Analyse', 'pvuv.ai', '_pv_'],
+  },
+  {
+    path: '/zh/privacy/',
+    phrases: ['PVUV 分析', 'pvuv.ai', '_pv_'],
+  },
+];
+
+for (const disclosureCase of pvuvDisclosureCases) {
+  test(`${disclosureCase.path} discloses the PVUV analytics provider`, async ({ page }) => {
+    await page.goto(disclosureCase.path, { waitUntil: 'domcontentloaded' });
+    const main = page.locator('main');
+    for (const phrase of disclosureCase.phrases) {
+      await expect(main).toContainText(phrase);
+    }
+  });
+}
 
 const adDisclosureCases = [
   {

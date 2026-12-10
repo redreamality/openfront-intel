@@ -30,6 +30,7 @@ export const frLegalDocuments: LegalDocuments = {
         bullets: [
           'Données d’hébergement et de livraison : GitHub Pages et les fournisseurs réseau peuvent traiter l’adresse IP, l’URL demandée, la date et l’heure, le navigateur ou User-Agent, la page référente et des journaux de sécurité nécessaires à la livraison et à la protection du site.',
           'Google Analytics : le site ne charge la balise Google associée à l’identifiant G-7R6FVF17YG qu’après votre choix « Autoriser les statistiques ». Google peut alors recevoir les URL visitées, les référents, les caractéristiques du navigateur et de l’appareil, la langue, une zone approximative et des événements d’interaction ou de performance. Nous n’envoyons pas volontairement de nom, d’adresse e-mail, de compte OpenFront ni de contenu de message à Analytics.',
+          'Statistiques PVUV : le même choix « Autoriser les statistiques » active le script de mesure optionnel PVUV (pvuv.ai), qui enregistre les pages vues et les visites de ce site et peut déposer des cookies propres au site préfixés par _pv_. Nous n’envoyons pas de nom, d’adresse e-mail, de compte OpenFront ni de contenu de message à PVUV.',
           'Informations publiées sur GitHub : lorsque vous ouvrez une issue, ajoutez un commentaire ou proposez une contribution, GitHub traite ces informations et leur contenu est normalement public.',
         ],
       },
