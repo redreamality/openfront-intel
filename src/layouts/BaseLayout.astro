@@ -10,6 +10,7 @@ import ReadingProgress from '../components/ReadingProgress.astro';
 import PriorityEngagement from '../components/PriorityEngagement.astro';
 import { priorityEngagement } from '../config/priority-engagement';
 import { getAdSenseScriptUrl } from '../config/adsense';
+import { PVUV_SCRIPT_SRC, PVUV_SITE_ID, PVUV_API } from '../config/pvuv';
 import { getLangFromUrl, useTranslations, getHtmlLang, getAlternateLanguages, languages } from '../i18n';
 import { getSeoDescription, getSeoTitle } from '../i18n/seo';
 import { buildStructuredData, serializeJsonLd, type ArticleMetadata } from '../config/structured-data';
@@ -115,6 +116,17 @@ const provenanceSources = contentSection === 'database'
     <GoogleConsentManager enabled={googleCmpEnabled} />
     <script is:inline async src={adSenseScriptSrc} crossorigin="anonymous"></script>
 
+    <!-- PVUV analytics: loads deferred; the consent gate below only calls
+         window.pvuv('consent', …) after the visitor allows analytics. PVUV
+         buffers consent calls made before it initializes and replays them. -->
+    <script
+      is:inline
+      defer
+      src={PVUV_SCRIPT_SRC}
+      data-site={PVUV_SITE_ID}
+      data-api={PVUV_API}
+    ></script>
+
     <!-- Google Analytics is loaded only after explicit consent. -->
     <script is:inline>
       (() => {
@@ -140,6 +152,10 @@ const provenanceSources = contentSection === 'database'
           script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
           script.dataset.openfrontAnalytics = 'true';
           document.head.appendChild(script);
+
+          // PVUV measures visits only after this same explicit choice: its
+          // consent queue buffers calls made before the script loads.
+          window.pvuv?.('consent', 'granted');
         };
 
         const disableAnalytics = () => {
@@ -151,6 +167,7 @@ const provenanceSources = contentSection === 'database'
             ad_personalization: 'denied',
           });
           document.querySelectorAll('script[data-openfront-analytics]').forEach((script) => script.remove());
+          window.pvuv?.('consent', 'denied');
         };
 
         try {

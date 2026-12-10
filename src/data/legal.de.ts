@@ -30,6 +30,7 @@ export const deLegalDocuments: LegalDocuments = {
         bullets: [
           'Hosting- und Auslieferungsdaten: GitHub Pages und Netzwerkanbieter können IP-Adresse, angeforderte URL, Datum und Uhrzeit, Browser- beziehungsweise User-Agent-Angaben, Referrer und Sicherheitsprotokolle verarbeiten, soweit dies zur Auslieferung und Absicherung der Website nötig ist.',
           'Google Analytics: Die Website lädt das Google-Tag mit der Mess-ID G-7R6FVF17YG erst nach Ihrer Auswahl „Analytics erlauben“. Google kann dann besuchte URLs, Referrer, Browser- und Geräteeigenschaften, Sprache, einen ungefähren Standort sowie Interaktions- oder Leistungsereignisse erhalten. Namen, E-Mail-Adressen, OpenFront-Konten oder Nachrichteninhalte werden von uns nicht absichtlich an Analytics übermittelt.',
+          'PVUV-Analyse: Dieselbe Auswahl „Analytics erlauben“ aktiviert das optionale PVUV-Messskript (pvuv.ai), das Seitenaufrufe und Besuche dieser Website erfasst und First-Party-Cookies mit dem Präfix _pv_ setzen kann. Wir übermitteln PVUV keine Namen, E-Mail-Adressen, OpenFront-Konten oder Nachrichteninhalte.',
           'Auf GitHub veröffentlichte Angaben: Wer ein Issue, einen Kommentar oder einen Beitrag einstellt, übermittelt diese Informationen an GitHub; der Inhalt ist üblicherweise öffentlich.',
         ],
       },

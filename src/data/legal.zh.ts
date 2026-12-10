@@ -30,6 +30,7 @@ export const zhLegalDocuments: LegalDocuments = {
         bullets: [
           '托管与传输数据：GitHub Pages 及网络服务商可能处理 IP 地址、请求网址、日期和时间、浏览器或 User-Agent、来源页面以及安全日志，用于传输和保护网站。',
           'Google Analytics：只有在您选择“允许统计”后，本站才会加载衡量 ID 为 G-7R6FVF17YG 的 Google 代码。此后 Google 可能接收页面网址、来源页面、浏览器与设备特征、语言、由网络连接推断的大致地区，以及互动或性能事件。我们不会有意向 Analytics 发送姓名、邮箱、OpenFront 账号或消息内容。',
+          'PVUV 分析：同样在“允许统计”后，本站才会启用可选的 PVUV 统计脚本（pvuv.ai），用于记录本站的页面浏览与访问，并可能设置以 _pv_ 开头的本站 Cookie。我们不会向 PVUV 发送姓名、邮箱、OpenFront 账号或消息内容。',
           '您在 GitHub 发布的信息：如果您创建 issue、发表评论或提交贡献，GitHub 会处理这些信息，而内容通常会公开显示。',
         ],
       },

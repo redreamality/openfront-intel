@@ -14,6 +14,8 @@
 
 ## 复发记录
 
+- **2026-12-10 PVUV 统计接入**：`www.pvuv.ai/f.js` 是第三方访问统计脚本（设置 `_pv_*` 第一方 Cookie、含机器人指纹与退出意图弹窗），必须与本站同意门槛一致：只在访客选择「允许统计」后通过 `window.pvuv('consent', 'granted' | 'denied')` 启用/撤回，与 Google Analytics 共用同一组 consent 事件；PVUV 会缓冲脚本加载前的 consent 调用并在初始化后重放。新增统计脚本时同步更新五语 privacy 的「访问网站时处理的信息」列表和五语 about 的技术栈声明，并在 `e2e/privacy-consent.spec.ts` 增加加载器与披露断言。e2e 中用 `page.route` 拦截 `www.pvuv.ai` / `in.pvuv.ai` 保持离线，用 `addInitScript` 包装 `window.pvuv` 观察 consent 调用序列。
+
 - **2026-09-08 本轮官方来源核验记录**：GitHub 与 openfront.io 的初次 HTTPS 请求出现 TLS/EOF；同一来源用 `curl.exe --ssl-no-revoke` 成功。按 Windows Schannel 吊销检查链路的瞬时故障处理，不替换官方来源或把失败误判为内容缺证。
 
 - **2026-09-01 Codex Desktop 更新通道**：MSIX 内置 CLI 执行 `codex update` 可能报“Could not detect the Codex installation method”，因为 Desktop 由 Windows Store 管理；随后 `winget ... --source msstore` 若报 `WinHttpSendRequest: 12029` / `0x80072efd`，以及 `codex doctor` 报 `desktop update and runtime CDN is unreachable`，应判定为商店/CDN 网络不可达，不能误判为仓库或 schedule 脚本失败。npm registry 仍可单独核验 CLI 版本，但全局 CLI 升级不会替换 Desktop 内置运行时。

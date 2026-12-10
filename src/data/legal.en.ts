@@ -30,6 +30,7 @@ export const enLegalDocuments: LegalDocuments = {
         bullets: [
           'Hosting and delivery data: GitHub Pages and network providers may process an IP address, requested URL, date and time, browser or user-agent data, referrer, and security logs needed to deliver and protect the site.',
           'Google Analytics: only after you choose “Allow analytics”, the site loads the Google tag for measurement ID G-7R6FVF17YG. Google may then receive page URLs, referrers, browser and device characteristics, language, approximate location derived from the connection, and interaction or performance events. We do not intentionally send names, email addresses, OpenFront accounts, or message contents to Analytics.',
+          'PVUV analytics: the same “Allow analytics” choice enables the optional PVUV measurement script (pvuv.ai), which records page views and visits for this site and may set first-party cookies with a _pv_ prefix. We do not send names, email addresses, OpenFront accounts, or message contents to PVUV.',
           'Information you publish on GitHub: if you open an issue, comment, or contribution, GitHub processes that information and the content is normally public.',
         ],
       },
