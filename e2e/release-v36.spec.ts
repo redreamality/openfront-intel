@@ -15,6 +15,13 @@ const patchFacts: Record<string, { inventory: string; dates: string; stats: stri
   '/de/': { inventory: 'Inventar', dates: '1. bis 14. Dezember 2026', stats: 'Siege, Spiele und Siegquote' },
   '/nl/': { inventory: 'inventaris', dates: '1 tot en met 14 december 2026', stats: 'overwinningen, gespeelde wedstrijden en winstpercentage' },
 };
+const v375Signals: Record<string, string> = {
+  '/': '1,024',
+  '/zh/': '1,024',
+  '/fr/': '1 024',
+  '/de/': '1.024',
+  '/nl/': '1.024',
+};
 
 for (const item of cases) {
   test(`v37 release flow ${item.prefix} preserves historical release scope`, async ({ page }) => {
@@ -24,7 +31,7 @@ for (const item of cases) {
     await expect(link).toContainText('Crowd Control');
     await link.click();
     await expect(page).toHaveURL(`${test.info().project.use.baseURL}${item.prefix}changelog/v37/`);
-    await expect(page).toHaveTitle(/v37\.4/);
+    await expect(page).toHaveTitle(/v37\.5/);
     await expect(page).not.toHaveTitle(/…/);
     const current = page.locator('main');
     await expect(current.locator('h1')).toContainText(latestOpenFrontRelease.displayVersion);
@@ -34,6 +41,7 @@ for (const item of cases) {
     for (const signal of ['HUD', 'FFA', '25', '150', '1000', '20', '115', '125', 'GIF', 'PNG', ...item.patch]) {
       await expect(current.locator('.prose')).toContainText(signal);
     }
+    await expect(current.locator('.prose')).toContainText(v375Signals[item.prefix]);
     await expect(current.locator(`[data-provenance-panel] a[href="${latestOpenFrontRelease.releaseUrl}"]`)).toBeVisible();
     await page.setViewportSize({ width: 390, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
