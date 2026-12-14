@@ -1,8 +1,8 @@
 ---
-title: 'v37.5：超大对局的稳定地图视图'
-description: 'OpenFront v37.5 修复超过 1,024 名玩家的对局中地图视图中途损坏的问题。v37 系列也带来统一大厅、单人自定义地图与 Crowd Control。'
+title: 'v37.6：自定义地图浏览与回放链接'
+description: 'OpenFront v37.6 可浏览已发布的地图和场景，回放链接可跟随指定玩家，背叛提示更清楚，并修复 Safari 缩放和部分存档加载问题。'
 pubDate: 2026-12-08
-updatedDate: 2026-12-10
+updatedDate: 2026-12-15
 version: v37
 releaseStatus: released
 tags: [changelog, balance, features]
@@ -12,6 +12,12 @@ category: 版本笔记
 import ContextLink from '../../../components/ContextLink.astro';
 
 ## 下一局有哪些变化？
+
+**[OpenFront v37.6](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.6) 新增已发布地图和场景的浏览器，改进场景编辑器，并允许通过回放链接跟随指定玩家。** 登录后即可浏览；用已发布内容开单人局或当房主需要相应权限。选图见[私人自定义局指南](/zh/guides/create-private-custom-game/)，分享视角见[回放指南](/zh/guides/seekable-replay-viewer/)。
+
+核弹与 MIRV 的背叛范围提示立即更新，并保持醒目的红色。如果你在警告出现前点击，或盟友在发射前占领目标格，发射会取消。此次也修复了较慢设备上 HUD 每秒卡顿一次、Safari 连续轻触地图导致网页缩放，以及列车部分被核弹摧毁后存档无法加载的问题。
+
+购买某款图案的第一种配色后，24 小时内单买其余配色各享六折，一次买齐享四折。本补丁还改进了统计与运行监测。
 
 **[OpenFront v37.5](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.5) 修复了超过 1,024 名玩家（部族、国家与人类合计）的对局中，地图视图在局中损坏并持续到终局的问题。** 如果你在超大型自定义对局里遇到过地图中途不再渲染名称或边界，这类故障不再发生。此修复只改变渲染容量：大厅人数规则、档位公式和玩家上限都没有变化，低于 1,024 阈值的常规对局分配与之前完全一致。
 

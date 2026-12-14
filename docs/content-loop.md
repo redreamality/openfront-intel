@@ -33,6 +33,8 @@
 
 ## 最新来源锚点
 
+- 正式 v37.6 同系列补丁响应：以 [`v0.37.6`](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.6) 与 tag `00a2aecfab738eb1268f364dc4221cad49e0e084` 为准，五语首页和 `/changelog/v37/` 同步，既有私房与可跳转回放攻略分别补充选图资格和玩家视角分享。两篇攻略只增加 v0.37.6 局部事实，不重标旧章节核验范围。`main` 游标 `7b7d5a04f9e04c030694a7ae7b936fb139022534` 单独记录，不作为正式规则；数据快照仍为 v35。合并且核对生产即完成并转 Monitoring；仅相关正式变化、确认错误，或实际部署日 T 后 T+1 至 T+28 完整 GSC final 窗口重开。固定词簇为已发布地图、私人自定义局及回放查看器/跟随玩家的五语等价词。
+
 - Overtime 现有答案维护：五语模式页和 `winning-overtime` 统一普通公开 FFA 25:00、启用加时的私人/单人局默认 30:00，以及标准 80% 门槛，每 30 秒下降 1 个百分点且必须严格超过门槛。以 v0.37.5 tag 的轮换、配置及胜利检查为证据；模式页的其他历史段落不改核验范围。合并并验证部署后转 Monitoring；相关正式变化、确认错误或部署后第一个完整 GSC final 窗口才重开。
 
 - 正式 v37.5 响应：[`v0.37.5`](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.5) 于 `2026-12-08T16:24:26Z` 发布，tag commit 为 `fdcc0a3e211fad86077a029a2d6a5346aa038615`。五语唯一答案 `/changelog/v37/` 已推进到 v37.5：1,024+ 玩家对局地图视图修复（渲染容量修复，不改大厅规则/档位公式/玩家上限）与场景编辑器 Terrain/Scenario 标签页拆分。站点版本 pin、五语首页与 FreshnessSummary 由 `src/config/openfront-release.ts` 派生，已同步 v0.37.5；release:audit 5/5、content:audit 95/95、check 0 errors、build 1235 页、check:links 59641 零断链通过。不从渲染修复推断任何大厅或玩法变化。本 PR 合并即完成并转 Monitoring；仅新正式 Release、事实错误或部署日 T 后 T+1 至 T+28 完整 GSC final 窗口触发复核。

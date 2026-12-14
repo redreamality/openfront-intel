@@ -28,14 +28,16 @@ for (const item of cases) {
     await page.goto(item.prefix, { waitUntil: 'domcontentloaded' });
     const link = page.locator('[data-home-priority-link][data-priority-id="latest"]');
     await expect(link).toContainText(latestOpenFrontRelease.displayVersion);
-    await expect(link).toContainText('Crowd Control');
+    await expect(link).toContainText('Safari');
     await link.click();
     await expect(page).toHaveURL(`${test.info().project.use.baseURL}${item.prefix}changelog/v37/`);
-    await expect(page).toHaveTitle(/v37\.5/);
+    await expect(page).toHaveTitle(new RegExp(latestOpenFrontRelease.displayVersion.replaceAll('.', '\\.')));
     await expect(page).not.toHaveTitle(/…/);
     const current = page.locator('main');
     await expect(current.locator('h1')).toContainText(latestOpenFrontRelease.displayVersion);
     await expect(current.locator('.prose p').first()).toContainText(latestOpenFrontRelease.displayVersion);
+    await expect(current.locator('.prose p').first().locator(`a[href="${latestOpenFrontRelease.releaseUrl}"]`)).toBeVisible();
+    await expect(current.locator('.prose')).toContainText('Safari');
     const v373Summary = current.locator('.prose p').filter({
       has: page.locator('a[href="https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.3"]'),
     }).filter({ hasText: 'Deluxe' });
@@ -83,5 +85,10 @@ for (const item of cases) {
     await expect(guide.locator('a[href="https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.36.3"]')).toBeVisible();
     await expect(guide.locator('a[href="' + item.prefix + 'changelog/v36/"]')).toBeVisible();
     await expect(guide).toContainText('2026');
+    await expect(guide).toContainText('Steam Deluxe');
+    await expect(guide).toContainText(latestOpenFrontRelease.tag);
+
+    await page.goto(`${item.prefix}guides/seekable-replay-viewer/`, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('main .prose code').filter({ hasText: '?player=PUBLIC_ID' })).toBeVisible();
   });
 }
