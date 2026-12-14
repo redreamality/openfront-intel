@@ -198,6 +198,10 @@ for (const { lang } of contracts) {
       body.includes(`](/${lang === 'en' ? '' : `${lang}/`}changelog/v36/)`)],
     ['current patch in direct answer', directAnswer.includes(latest.displayVersion) &&
       directAnswer.includes(latest.releaseUrl)],
+    ['v37.6 patch facts and contextual answers', ['Safari', 'MIRV', 'HUD', '24',
+      `](/${lang === 'en' ? '' : `${lang}/`}guides/create-private-custom-game/)`,
+      `](/${lang === 'en' ? '' : `${lang}/`}guides/seekable-replay-viewer/)`,
+    ].every(signal => body.includes(signal))],
     ['v37.5 map-view fix scope', ['1,024', '1.024', '1 024'].some(signal => body.includes(signal))
       && /scenario editor|场景编辑器|éditeur de scénarios|Szenario-Editor|scenario-editor/i.test(body)],
     ['v37.3 solo and streaming scope', ['Crowd Control', 'Deluxe', ...soloAndTradeFacts[lang].slice(0, 2)]
