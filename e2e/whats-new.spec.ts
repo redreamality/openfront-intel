@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { latestOpenFrontRelease } from '../src/config/openfront-release';
 
 const cases = [
@@ -10,6 +11,15 @@ const cases = [
 ];
 
 for (const item of cases) {
+  const prefix = item.path.replace(/\/whats-new\/$/, '');
+  const article = readFileSync(new URL(
+    `../src/content/changelog/${prefix.slice(1) || 'en'}/${latestOpenFrontRelease.series}.mdx`,
+    import.meta.url,
+  ), 'utf8');
+  const articleDate = /^(?:updatedDate): (\d{4}-\d\d-\d\d)/m.exec(article)?.[1]
+    ?? /^pubDate: (\d{4}-\d\d-\d\d)/m.exec(article)?.[1];
+  if (!articleDate) throw new Error(`Missing release article date: ${item.path}`);
+
   test(`${item.path} exposes version articles without internal sources`, async ({ page }) => {
     await page.goto(item.path, { waitUntil: 'domcontentloaded' });
 
@@ -22,6 +32,7 @@ for (const item of cases) {
     await expect(page.locator('[data-whats-new-status="released"]').first()).toBeVisible();
     const current = page.locator(`[data-whats-new-article="${latestOpenFrontRelease.series}"]`);
     await expect(current).toBeVisible();
+    await expect(current.locator('time')).toHaveAttribute('datetime', articleDate);
     await expect(current.getByRole('link', { name: item.read })).toHaveAttribute('href', new RegExp(`changelog/${latestOpenFrontRelease.series}/$`));
     await expect(page.locator('a[href*="/issues/"], a[href*="/pull/"]')).toHaveCount(0);
 
@@ -33,6 +44,13 @@ for (const item of cases) {
     await expect(nav).toHaveCount(1);
     await expect(nav.getByRole('link', { name: item.nav, exact: true })).toHaveAttribute('href', /whats-new\/$/);
     await expect(page.getByRole('link', { name: /Full version history|Historique complet|Volledige versiegeschiedenis|Vollständige Versionshistorie|完整版本历史/ })).toHaveAttribute('href', /changelog\/$/);
+  });
+
+  test(`${item.path} and its homepage use the same current article date`, async ({ page }) => {
+    await page.goto(`${prefix}/`, { waitUntil: 'domcontentloaded' });
+    const current = page.locator(`[data-home-whats-new] a[href="${prefix}/changelog/${latestOpenFrontRelease.series}/"]`);
+    await expect(current.locator('time')).toHaveAttribute('datetime', articleDate);
+    await expect(current.locator('time')).toBeVisible();
   });
 }
 

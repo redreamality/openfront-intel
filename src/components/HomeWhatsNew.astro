@@ -15,7 +15,7 @@ const entries = (await getCollection('changelog'))
   .filter(byLang(lang))
   .sort((a, b) => statusRank[a.data.releaseStatus] - statusRank[b.data.releaseStatus] || b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
-const formatDate = (date: Date) => new Intl.DateTimeFormat(getIntlLocale(lang), { dateStyle: 'medium' }).format(date);
+const formatDate = (date: Date) => new Intl.DateTimeFormat(getIntlLocale(lang), { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
 ---
 
 <section class="border-b border-iron-800 bg-iron-950/30" data-home-whats-new aria-labelledby="home-whats-new-title">
@@ -28,6 +28,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(getIntlLocale(lang), 
     <ul class="mt-6 grid gap-3 lg:grid-cols-3">
       {entries.map((entry) => {
         const status = entry.data.releaseStatus;
+        const date = entry.data.updatedDate ?? entry.data.pubDate;
         return (
           <li>
             <a href={`${base}${langPrefix}changelog/${stripLangPrefix(entry.slug)}/`} class="group block h-full rounded-lg border border-iron-800 bg-iron-900/40 p-4 hover:border-cannon-700">
@@ -35,7 +36,10 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(getIntlLocale(lang), 
                 <span class="text-cannon-400">{status === 'not-released' ? t('whatsNew.status.not-released') : t('whatsNew.status.released')}</span>
                 <span class="text-iron-600">·</span>
                 <span class="tag-chip">{entry.data.version}</span>
-                <span class="text-iron-500">{formatDate(entry.data.pubDate)}</span>
+                <span class="text-iron-500">
+                  {t(entry.data.updatedDate ? 'whatsNew.article.updated' : 'whatsNew.article.published')}{' '}
+                  <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+                </span>
               </div>
               <h3 class="mt-3 text-base font-semibold leading-snug text-iron-100 group-hover:text-cannon-300">{entry.data.title}</h3>
               <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-iron-400">{entry.data.description}</p>
