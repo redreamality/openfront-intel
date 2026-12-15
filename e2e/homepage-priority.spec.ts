@@ -94,6 +94,13 @@ for (const homepageCase of homepageCases) {
     }
 
     await expect(main.locator('[data-home-reference]')).toBeVisible();
+    const sources = main.locator('[data-home-reference] [data-provenance-panel]');
+    await expect(sources.getByRole('link', { name: /^Config\.ts/ })).toHaveAttribute(
+      'href', /^https:\/\/github\.com\/openfrontio\/OpenFrontIO\/blob\/[^/]+\/packages\/engine-lib\/src\/configuration\/Config\.ts$/,
+    );
+    await expect(sources.getByRole('link', { name: /^Game\.ts/ })).toHaveAttribute(
+      'href', /^https:\/\/github\.com\/openfrontio\/OpenFrontIO\/blob\/[^/]+\/packages\/engine\/src\/game\/Game\.ts$/,
+    );
 
     await links.first().click();
     await page.waitForLoadState('domcontentloaded');

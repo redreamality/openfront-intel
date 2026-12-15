@@ -32,7 +32,7 @@ const seoCopy: Record<Lang, SeoCopy> = {
       contact: 'Contact OpenFront Intel: Corrections & Contributions',
       privacy: 'OpenFront Intel Privacy: Analytics & Cookie Choices',
       'editorial-policy': 'OpenFront Intel Editorial Policy: Sources & Verification',
-      'whats-new': "OpenFront.io What's New: Releases, Merged Changes & Development",
+      'whats-new': "OpenFront.io What's New: Latest Patch Notes",
     },
     specialPaths: {
       'guides/mobile-app-download': 'OpenFront Mobile App, Download & APK: Official Browser Guide',
@@ -69,7 +69,7 @@ const seoCopy: Record<Lang, SeoCopy> = {
       contact: 'Contacter OpenFront Intel : corrections et contributions',
       privacy: 'Confidentialité OpenFront Intel : analytics et cookies',
       'editorial-policy': 'Politique éditoriale : sources et vérification OpenFront.io',
-      'whats-new': 'Nouveautés OpenFront.io : releases, changements et développement',
+      'whats-new': 'Nouveautés OpenFront.io : notes de mise à jour',
     },
     specialPaths: {
       'guides/mobile-app-download': 'OpenFront mobile : application, téléchargement et APK',
@@ -113,7 +113,7 @@ const seoCopy: Record<Lang, SeoCopy> = {
       contact: 'Contact OpenFront Intel: correcties en bijdragen',
       privacy: 'Privacy OpenFront Intel: analytics en cookiekeuzes',
       'editorial-policy': 'Redactioneel beleid: OpenFront.io-bronnen en controle',
-      'whats-new': 'OpenFront.io Wat is er nieuw: releases, wijzigingen en ontwikkeling',
+      'whats-new': 'OpenFront.io Wat is er nieuw: patchnotes',
     },
     specialPaths: {
       'guides/mobile-app-download': 'OpenFront mobiele app, download en APK: officiële browsergame',
@@ -147,7 +147,7 @@ const seoCopy: Record<Lang, SeoCopy> = {
       contact: 'OpenFront Intel kontaktieren: Korrekturen und Beiträge',
       privacy: 'OpenFront Intel Datenschutz: Analytics und Cookie-Auswahl',
       'editorial-policy': 'Redaktionsrichtlinie: OpenFront.io Quellen und Prüfung',
-      'whats-new': 'OpenFront.io Neuigkeiten: Releases, Änderungen und Entwicklung',
+      'whats-new': 'OpenFront.io Neuigkeiten: Aktuelle Patchnotes',
     },
     specialPaths: {
       'guides/mobile-app-download': 'OpenFront Mobile-App, Download & APK: offizielles Browserspiel',
@@ -185,7 +185,7 @@ const seoCopy: Record<Lang, SeoCopy> = {
       contact: '联系 OpenFront 情报站：纠错、建议与内容贡献',
       privacy: 'OpenFront 情报站隐私说明：统计与 Cookie 选择',
       'editorial-policy': 'OpenFront 情报站编辑规范：来源、验证与更正',
-      'whats-new': 'OpenFront.io 最新动态：已上线、已合并与开发中',
+      'whats-new': 'OpenFront.io 最新动态：最新补丁说明',
     },
     specialPaths: {
       'guides/mobile-app-download': 'OpenFront 手机版 App、下载与 APK：官方浏览器入口',
