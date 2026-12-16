@@ -1,5 +1,9 @@
 # 内容、数据与多语 runbook
 
+- **2026-12-17 复核恢复**：五语段落定位漏计标题段，前置断言在写入前中止，按 Safari 和 Android 实际段落核对后生成。Apple iPad 帮助首次 HTTP 429，单次重试 200 并确认 Web App 选项。SEO 非零按完整基线比对。
+
+- **2026-12-17 手机入口复核**：独立 worktree 的相邻目录没有 `gsc-cli`，默认路径查找失败。确认实际 `gsc_cli.py` 存在后，在当次进程指定 `GSC_CLI_DIR`，取回 schema 2 Web final。官网首屏 HTML 未命中商店 URL 不能证明商店不可用；直接核对 Steam 商品页，浏览器选项分别以 Apple 和 Chrome 帮助为准。
+
 - **2026-12-16 版本卡片维护**：首个多文件补丁把实际不相邻的翻译键当作相邻上下文，原子拒绝且未写入；读出完整键顺序、拆分锚点后恢复。系列文章的 `pubDate` 不是当前补丁日期；列表保留系列排序，用有明确标签的 `updatedDate ?? pubDate` 表示文章日期，并以 UTC 渲染日期字段。
 - **2026-12-16 首页来源复核**：五语首页的旧 `src/core` 路径在提交快照与实际生产 checkout 均已迁移，查询旧路径返回 404。用两个 checkout 的递归树确认 `packages/engine-lib/src/configuration/Config.ts` 和 `packages/engine/src/game/Game.ts` 后修正链接，不改生成快照或重标数据的核验范围。
 
