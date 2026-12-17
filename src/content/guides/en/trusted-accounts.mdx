@@ -2,7 +2,7 @@
 title: "Trusted Accounts: What the Locked Ranked Button Means and How to Unlock It"
 description: "What a trusted account is in OpenFront after v0.35, why the Ranked button shows a lock, how to earn trust by playing public games or with any purchase, the difference between the trust lock and the free-match limit, and what trust gates beyond ranked play."
 pubDate: 2026-10-22
-updatedDate: 2026-10-22
+updatedDate: 2026-12-18
 version: v0.35.2
 releaseStatus: released
 category: "Guides"
@@ -16,17 +16,19 @@ sitemap: true
 freshnessSummary: "Verified on the stable v0.35.2 release (tag commit 08b63c054897c030e6516e0731ab7cc62b2998b7, published 2026-10-17). The v0.35.0 release body states 'Ranked now needs a trusted account', 'Ranked is limited to trusted accounts, with lock icons on the Ranked button and modal', and 'Level Plutonium is held until your account is trusted'. The v0.35.2 tag source, resources/lang/en.json matchmaking_modal block, carries the exact player-facing copy: not_trusted 'Ranked is limited to trusted accounts.', not_trusted_info 'Your account becomes trusted after you play more public games, or right away with any purchase.', not_trusted_info_crazygames 'Your account becomes trusted after you play more public games.', limit_reached 'You're out of free ranked matches.' with limit_reached_info 'Free matches refill daily. Subscribe for unlimited ranked play.' CloseCodes.ts defines NotTrusted: 4103; tests/client/Matchmaking.test.ts confirms the client queues regardless of tier and the 4103 server close drives the not-trusted modal, which stops reconnecting."
 ---
 
+**[v38.0](/changelog/v38/)** Ranked no longer offers Clan Wars or Play Again for that mode. Your games, ratings and stats remain. The queue instructions below describe the old rules.
+
 **Direct answer.** A trusted account is a normal account the game has judged not disposable: since v0.35, every ranked queue (1v1, 2v2, FFA, and Clan Wars) requires trust, and the level Plutonium reward track is held until you have it. Earn trust by playing more public games — no public number — or instantly on the website build by making any purchase. The lock icon is neither a ban nor a bug.
 
 The ranked ladder changed shape in v0.35, and with the new queues came a new gate most players hit within their first week: the Ranked button shows a small lock, and the matchmaking modal tells you that ranked play is limited to trusted accounts. If you have ever seen that line, this guide is the primary answer. It covers what "trusted" actually means, exactly what the gate blocks (and what it does not), the two ways to earn trust and why the game never publishes a number for the first one, how to read every line the modal can show you so you fix the right problem, how the lock is enforced under the hood, two concrete scenarios with a decision framework, the failure modes that waste real time and the counterplay for each, and how to adapt the plan to your platform, your mode, and your map. Every rule and number here is anchored to the stable `v0.35.2` release and its tag source; if a value in your client differs, the newer official release is the thing to re-check. For the ladder rules the four ranked queues share — ELO, the daily free-match budget, rating protection — see [Ranked Mode & Rating System](/guides/ranked-mode-rating-system/).
 
-## What a trusted account is, and why v0.35 added the gate
+## Historical example: What a trusted account is, and why v0.35 added the gate
 
 A trusted account is not a premium tier, not a rank, and not a badge you display. It is a server-side judgement about your account: the game's backend has decided that this account is a persistent human presence rather than a disposable one, and it records that judgement in a field the client can read. Everything visible to you follows from that single internal flag. Before v0.35 you could jump straight into ranked 1v1 and 2v2 the moment the queues existed; v0.35 changed the contract. The v0.35.0 release states it plainly — "Ranked now needs a trusted account" — and the same release adds the lock icons to the Ranked button and the matchmaking modal so that the restriction is visible before you queue, not only after you are refused. The v0.35 line is also the line that introduced the two newest ranked queues, ranked FFA and Ranked Clan Wars, so the trust requirement now fronts the entire ranked surface: 1v1, 2v2, FFA, and Clan Wars, without exception.
 
 Why does the gate exist at all? Ranked ladders are the part of a game where disposable accounts hurt other players most. A ranked queue is a promise that the person across the map is a persistent player with a reputation and a ladder position; an unlimited supply of throwaway accounts would let people queue with no skin in the game, dodge consequences, and skew the ELO pool. A trust flag is the cheapest honest filter available: instead of judging every single match, the game asks for evidence of persistence first — a history of public games, or the simple fact that the account spent real money. That is the whole design intent behind the line you see in the modal. It is an anti-abuse gate, applied at the door of competitive play, not a quality judgement on your skill. A brand-new account and a five-year account look identical until one of them has public-game history or a purchase; the gate does not care about your rank, your win rate, or your map knowledge. It cares about persistence. The practical consequence of that framing is that the lock is not something you argue with or appeal on skill grounds; it is a condition that resolves by accumulating the evidence the game asks for, which is exactly what the next sections turn into a plan. The lock is temporary by design, and the two ways to clear it are both fully within your control.
 
-## What the gate blocks, and what it leaves open
+## Historical example: What the gate blocks, and what it leaves open
 
 The trust gate blocks one thing and one thing only at the door: **entering a ranked queue.** All four ranked queues sit behind it — ranked 1v1, ranked 2v2, ranked FFA, and Ranked Clan Wars — because the requirement is written against "ranked" as a whole, not against the two new queues. On the v0.35.2 client the Ranked button and the matchmaking modal carry the lock icons, and the modal's headline line reads "Ranked is limited to trusted accounts." Every queue, from the single 1v1 duel to a twenty-player Clan Wars match between four clans, checks the same flag. If the flag is not set, no queue you choose will accept you, and choosing a different queue is not a workaround — switching from FFA to 2v2 does not relax the check, because it is the same check.
 
@@ -34,7 +36,7 @@ The gate also touches one reward path. The v0.35.0 release notes that level Plut
 
 Everything else stays open. Public lobbies, unlisted private lobbies, custom games, and the non-ranked modes you already play are not behind the trust gate; the restriction is scoped to the ranked matchmaking surface and to the one Plutonium reward track noted above. Two clarifications prevent the most common misreads. First, the trust gate is not the daily free-match budget: a *trusted* account can still see "You're out of free ranked matches" when it has used up the day's free ranked allocation, and that line has a completely different fix (wait for the daily refill, or subscribe for unlimited ranked play). Second, Ranked Clan Wars has a second, independent gate on top of trust: you must also be in a clan, with a valid clan whose membership verifies. Trust gets you past the first door; clan membership gets you through the second. If you are locked out of Clan Wars specifically, the two conditions need to be checked separately, because a trusted account with no clan is just as locked out as an untrusted account with one.
 
-## How to earn trust: the two paths and the unpublished number
+## Historical example: How to earn trust: the two paths and the unpublished number
 
 The modal gives you the entire rule in one sentence: "Your account becomes trusted after you play more public games, or right away with any purchase." Read carefully, that sentence contains two complete paths with very different time profiles, and there is nothing else. There is no application, no verification email, no support ticket, no in-game test you must pass, and no reputation score you can watch tick up. The flag is assigned by the server on its own schedule, and the client only shows the consequence: the lock while it is unset, the open ladder once it is.
 
@@ -44,7 +46,7 @@ The modal gives you the entire rule in one sentence: "Your account becomes trust
 
 A decision rule that covers both paths: if you need ranked access *today* and are on the website build, the purchase path is the only one that can deliver it today; if you have no purchase planned, the public-game path is free, needs no spending decision, and clears on a timescale of days rather than a fixed number. Either way the outcome is identical: the same flag, the same unlocked queues, the same released Plutonium rewards.
 
-## Reading the modal: every line and the fix it points to
+## Historical example: Reading the modal: every line and the fix it points to
 
 The matchmaking modal is the diagnostic panel for this whole system, and it can show several lines that players routinely conflate. The table below lists the lines as they ship in the v0.35.2 client, what each one means, and the correct next action. The single most important skill this guide teaches is the first column: read the exact line before you decide anything, because two visually similar popups have completely different fixes.
 
@@ -60,7 +62,7 @@ The matchmaking modal is the diagnostic panel for this whole system, and it can 
 
 Two reading rules make the table pay off. First, the trust lock and the free-match limit never appear as the same line: the trust lock is a statement about *your account* ("limited to trusted accounts"), while the budget limit is a statement about *today's quota* ("out of free ranked matches"). If you have ever queued, been refused, and then assumed you needed to "wait it out" like a ban cooldown, check which of those two lines you actually saw — the wait-for-daily-refill answer is only correct for the second one. Second, the Clan Wars lines tell you that you already passed the trust gate; when a Clan Wars modal asks for a clan tag or reports a verification failure, your account is trusted and the remaining problem is clan-side. That ordering is worth internalizing because it inverts the usual instinct: in Clan Wars, the trust question is the *first* door and the clan question is the *second*, and the modal text tells you exactly which door you are standing in front of.
 
-## What happens under the hood when you queue untrusted
+## Historical example: What happens under the hood when you queue untrusted
 
 Knowing the enforcement path removes the last bit of mystery about the lock, and it matters because it tells you why certain things the client does (or refuses to do) are correct behaviour rather than bugs. The design of the trust gate splits work between the client and the server in a deliberate way. The client is told to *always queue*. Its unit tests make the contract explicit: an account whose trust tier reads untrusted, trusted, or not set at all is still sent into the queue — the client does not pre-filter you out based on what it can see, because the trust decision belongs to the server, not to the client. The client's job is only to present the lock icon as a pre-queue signal and to be ready to handle the refusal if it comes.
 
@@ -68,7 +70,7 @@ The server is the one that refuses. When an untrusted account's queue attempt re
 
 Three practical consequences follow. One: if you see the not-trusted modal, the queue attempt already completed the full round trip, so the lock you see is the server's current decision, not a stale client-side state — restarting the client or clearing cache will not flip it. Two: the lock icon on the Ranked button is the *predictive* signal (the client showing what it expects based on its view of your account), while the modal is the *authoritative* signal (the server having actually checked); when the two disagree, the modal has just won, because it carries the server's answer. Three: because the refusal is a specific close code rather than a crash, the "Matchmaking is unavailable right now. Please try again later" line is a *different* failure — a service-side unavailability — and its fix (retry later) is unrelated to trust. If your client is refusing ranked with the service-unavailable line, that is infrastructure, not an account state, and playing public games will not change it. The trust system, the service availability system, and the daily budget system are three separate subsystems that happen to live in the same modal, and the modal text is the only thing that tells you which one you are talking to.
 
-## Scenario: new website account that wants ranked this week
+## Historical example: Scenario: new website account that wants ranked this week
 
 Put the pieces together in a concrete situation. You just created an account on the OpenFront website, you have played a handful of public lobbies, and the Ranked button carries the lock. You want ranked play this week, and you are weighing the purchase path against the public-game path. Here is the decision framework with the numbers you actually have.
 
@@ -78,7 +80,7 @@ If you need ranked *now* and money is not an obstacle: the purchase path is the 
 
 If you would rather not spend: the public-game path is the plan, and its numbers are the ones you *can* control. Play steady public lobbies on your normal schedule; the community experience around the v0.35 launch is that the lock clears over a stretch of days of casual play, so expect a few days, not hours, and not a fixed count. Do not try to optimise the path with edge behaviour — the flag is a persistence signal, so the plan that matches its design is simply being a persistent, normal player. While you wait, the held level Plutonium is accruing for the future, so nothing about your progression is at risk during the waiting window. A third, hybrid option exists for the common case: use public-game play as the default, keep the purchase path in your back pocket for the day you actually need ranked access on a hard deadline (a tournament, a clan's Clan Wars slot), and spend nothing unless the deadline forces it. The framework's core is that the two paths end at the identical state; the only real choice is when, and what it costs you to get there sooner.
 
-## Scenario: the CrazyGames build, where the fast lane does not exist
+## Historical example: Scenario: the CrazyGames build, where the fast lane does not exist
 
 The second scenario is the same question on a different platform. You play OpenFront through the CrazyGames portal, you hit the locked Ranked button, and you are reading the modal to figure out your options. The first thing to notice is that your modal text is different from the website build's. Where the website build says "Your account becomes trusted after you play more public games, or right away with any purchase," the CrazyGames build says only "Your account becomes trusted after you play more public games." The purchase clause is absent, and that absence is load-bearing: it is not a typo or a translation gap, it is the build telling you that its fast lane does not exist. CrazyGames hosts the game without a purchase flow of its own, so there is no purchase event the server can use to set the flag, and the client's copy reflects exactly that.
 
@@ -86,7 +88,7 @@ What this means for the plan. On the CrazyGames build there is exactly one path 
 
 Two mistakes to avoid on this build. First, do not assume the website build's "any purchase" promise applies to you by virtue of buying something *elsewhere* — the copy the CrazyGames build ships is the copy that governs what that build can observe, and it names one mechanism only. Second, do not read the missing purchase clause as the build devaluing your account or restricting your future: the end state is identical, every queue opens, and the held level Plutonium releases the moment the flag sets. The only permanent difference between the two scenarios in this guide is the *timing* of clearance on a no-spending budget; everything the flag unlocks afterwards is the same on every platform.
 
-## Failure modes, and the counterplay for each
+## Historical example: Failure modes, and the counterplay for each
 
 The trust gate is simple, which means the failures around it are mostly misdiagnosis rather than broken mechanics. The five below are the ones that actually cost players time after v0.35, each with the check that ends the confusion.
 
@@ -100,7 +102,7 @@ The trust gate is simple, which means the failures around it are mostly misdiagn
 
 **Mistake five: retrying the queue in a loop expecting the flag to mature mid-queue.** The client is deliberately built to stop on the `NotTrusted` close and not reconnect, because re-queueing seconds later asks the server the same question it just answered. Counterplay: the unit of retry is *time plus public games*, not a refresh button. Queue, get the refusal, play public games for the rest of the session, and try again tomorrow — that loop, not a hammering of the queue button, is the path the system is designed around.
 
-## How to check your state, adapt by mode and map, and what to re-verify
+## Historical example: How to check your state, adapt by mode and map, and what to re-verify
 
 The system gives you three state indicators, and together they answer "where am I?" without any guessing. First, the **lock icon** on the Ranked button: present means the client expects your account untrusted; absent means it expects you clear. Second, the **modal line** after a queue attempt: the authoritative server answer, and the one to read first in any dispute. Third, the **held vs. released Plutonium** on your progression reward track: a concrete, money-shaped signal of whether the flag has flipped — if rewards that should have paid out are sitting held, the flag is still unset; once it sets, they release. Check in that order whenever something looks wrong: icon, modal, rewards.
 
