@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { latestOpenFrontRelease, v36OpenFrontRelease } from '../src/config/openfront-release';
+import { latestOpenFrontRelease, v36OpenFrontRelease, v37OpenFrontRelease } from '../src/config/openfront-release';
 
 const cases = [
   { prefix: '/', warning: 'solid red', guest: 'Guests can play shared saves', renewal: 'renewal prompt', patch: ['Reduce motion', 'Notifications size', 'Jingle Jam'] },
@@ -24,19 +24,24 @@ const v375Signals: Record<string, string> = {
 };
 
 for (const item of cases) {
-  test(`v37 release flow ${item.prefix} preserves historical release scope`, async ({ page }) => {
+  test(`v38 release flow ${item.prefix} preserves historical release scope`, async ({ page }) => {
     await page.goto(item.prefix, { waitUntil: 'domcontentloaded' });
     const link = page.locator('[data-home-priority-link][data-priority-id="latest"]');
     await expect(link).toContainText(latestOpenFrontRelease.displayVersion);
-    await expect(link).toContainText('Safari');
+    await expect(link).toContainText('2v2');
     await link.click();
-    await expect(page).toHaveURL(`${test.info().project.use.baseURL}${item.prefix}changelog/v37/`);
+    await expect(page).toHaveURL(`${test.info().project.use.baseURL}${item.prefix}changelog/v38/`);
     await expect(page).toHaveTitle(new RegExp(latestOpenFrontRelease.displayVersion.replaceAll('.', '\\.')));
     await expect(page).not.toHaveTitle(/…/);
     const current = page.locator('main');
     await expect(current.locator('h1')).toContainText(latestOpenFrontRelease.displayVersion);
     await expect(current.locator('.prose p').first()).toContainText(latestOpenFrontRelease.displayVersion);
     await expect(current.locator('.prose p').first().locator(`a[href="${latestOpenFrontRelease.releaseUrl}"]`)).toBeVisible();
+    await expect(current.locator(`[data-provenance-panel] a[href="${latestOpenFrontRelease.releaseUrl}"]`)).toBeVisible();
+    await expect(current.locator('.prose')).toContainText('Clan Wars');
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await current.locator(`.prose a[href="${item.prefix}changelog/v37/"]`).click();
     await expect(current.locator('.prose')).toContainText('Safari');
     const v373Summary = current.locator('.prose p').filter({
       has: page.locator('a[href="https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.37.3"]'),
@@ -46,7 +51,7 @@ for (const item of cases) {
       await expect(current.locator('.prose')).toContainText(signal);
     }
     await expect(current.locator('.prose')).toContainText(v375Signals[item.prefix]);
-    await expect(current.locator(`[data-provenance-panel] a[href="${latestOpenFrontRelease.releaseUrl}"]`)).toBeVisible();
+    await expect(current.locator(`[data-provenance-panel] a[href="${v37OpenFrontRelease.releaseUrl}"]`)).toBeVisible();
     await page.setViewportSize({ width: 390, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await current.locator(`.prose a[href="${item.prefix}changelog/v36/"]`).click();
@@ -86,7 +91,7 @@ for (const item of cases) {
     await expect(guide.locator('a[href="' + item.prefix + 'changelog/v36/"]')).toBeVisible();
     await expect(guide).toContainText('2026');
     await expect(guide).toContainText('Steam Deluxe');
-    await expect(guide).toContainText(latestOpenFrontRelease.tag);
+    await expect(guide).toContainText(v37OpenFrontRelease.tag);
 
     await page.goto(`${item.prefix}guides/seekable-replay-viewer/`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('main .prose code').filter({ hasText: '?player=PUBLIC_ID' })).toBeVisible();

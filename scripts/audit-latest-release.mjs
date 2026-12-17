@@ -11,7 +11,7 @@ async function loadModule(path) {
   return import(`data:text/javascript;base64,${Buffer.from(output.outputText).toString('base64')}`);
 }
 
-const { latestOpenFrontRelease: latest, v36OpenFrontRelease: release } = await loadModule('src/config/openfront-release.ts');
+const { latestOpenFrontRelease, v37OpenFrontRelease, v36OpenFrontRelease: release } = await loadModule('src/config/openfront-release.ts');
 const { ui } = await loadModule('src/i18n/ui.ts');
 const contracts = [
   { lang: 'en', headings: [/^Direct answer/, /^What should/, /^Which fixes/],
@@ -163,7 +163,6 @@ for (const contract of contracts) {
   }
 }
 console.log(`${contracts.length - failed}/${contracts.length} historical contracts pass for ${release.tag}`);
-const historicalFailures = failed;
 const localizedScopes = {
   en: ['public FFA', 'weighted allied tiles', 'allied structure', 'anonymous mode', 'White Sea'],
   zh: ['公开 FFA', '加权格', '盟友建筑', '匿名模式', '白海'],
@@ -171,6 +170,9 @@ const localizedScopes = {
   de: ['öffentlichen FFA', 'gewichtete Felder', 'verbündetes Bauwerk', 'anonymen Teamlobbys', 'Weißes Meer'],
   nl: ['openbare FFA', 'gewogen tegels', 'geallieerd gebouw', 'anonieme modus', 'Witte Zee'],
 };
+for (const latest of [v37OpenFrontRelease, latestOpenFrontRelease]) {
+const before = failed;
+const is38 = latest.series === 'v38';
 for (const { lang } of contracts) {
   const path = `src/content/changelog/${lang}/${latest.series}.mdx`;
   const source = (await readFile(resolve(ROOT, path), 'utf8')).replaceAll('\r\n', '\n');
@@ -195,9 +197,13 @@ for (const { lang } of contracts) {
       fields.some(line => line.startsWith(`${key}:`) && line.includes(latest.displayVersion)))],
     ['section word counts', counts.length > 0 && counts.every(count => count >= 401)],
     ['current source and preceding series', body.includes(`](${latest.releaseUrl})`) &&
-      body.includes(`](/${lang === 'en' ? '' : `${lang}/`}changelog/v36/)`)],
+      body.includes(`](/${lang === 'en' ? '' : `${lang}/`}changelog/${is38 ? 'v37' : 'v36'}/)`)],
     ['current patch in direct answer', directAnswer.includes(latest.displayVersion) &&
       directAnswer.includes(latest.releaseUrl)],
+    ...(is38 ? [
+      ['v38 queues and gameplay', ['1v1', '2v2', '250', 'Clan Wars', 'FFA', '30', 'MIRV', 'SAM',
+        'Torngat', '85', 'XP', 'Caps', 'Steam'].every(signal => body.includes(signal))],
+    ] : [
     ['v37.6 patch facts and contextual answers', ['Safari', 'MIRV', 'HUD', '24',
       `](/${lang === 'en' ? '' : `${lang}/`}guides/create-private-custom-game/)`,
       `](/${lang === 'en' ? '' : `${lang}/`}guides/seekable-replay-viewer/)`,
@@ -211,10 +217,12 @@ for (const { lang } of contracts) {
       && currentPatchFacts[lang].slice(0, 4).every(signal => body.includes(signal))],
     ['released scope', [...localizedScopes[lang], 'HUD', '25', '150', '1000', '27', '43', '115', '125', 'MIRV', 'GIF', 'PNG']
       .every(signal => body.includes(signal)) && !/Steam Workshop/i.test(body)],
+    ]),
   ];
   const errors = checks.filter(([, pass]) => !pass).map(([label]) => label);
   if (errors.length) failed++;
   console[errors.length ? 'error' : 'log'](`${errors.length ? 'FAIL' : 'PASS'} ${path}: ${counts.join('/')} words ${errors.join('; ')}`);
 }
-console.log(`${contracts.length - failed + historicalFailures}/${contracts.length} latest-release contracts pass for ${latest.tag}`);
+console.log(`${contracts.length - failed + before}/${contracts.length} contracts pass for ${latest.tag}`);
+}
 if (failed) process.exitCode = 1;

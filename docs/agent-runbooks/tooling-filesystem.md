@@ -1,5 +1,7 @@
 # 工具、路径与文件系统 runbook
 
+- 2026-12-18：误查不存在的 `src/content/mechanics/en`、`public/robots.txt`；机制路由在 `src/pages`，站点地图由 Astro 生成。Windows 日志行尾可能保留 CR，汇总数字用 `:\s+\d+\s*$` 匹配。
+
 - **2026-11-20 联盟续期维护读取复发**：首次全量 memory 和合并多份 runbook 的输出再次被截断；改为只读 memory 最新热状态、按文件和所需行段读取上下文。没有把截断当成文件缺失或网络故障，没有读取 archive 或修改 AGENTS.md。
 - 同轮猜测 `e2e/replay-discovery.spec.ts` 不存在，读取退出 1；按实际枚举结果读取 `e2e/release-v36.spec.ts`，为新增本语版本入口单独添加五语回归。失败发生在只读路径探测，不是内容或构建失败。
 - 读取 Playwright 错误上下文时再次猜测带 `*` 的路径，`Get-Content` 未命中并退出 1；使用失败日志里的精确目录或独立浏览器测量脚本继续诊断。溢出复现脚本退出 1 是已确认的 392px/390px 红灯，不是脚本异常。

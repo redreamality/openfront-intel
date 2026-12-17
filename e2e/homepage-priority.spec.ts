@@ -68,7 +68,7 @@ for (const homepageCase of homepageCases) {
       await expect(links.nth(index)).toHaveAttribute('href', expectedHrefs[index]);
     }
     await expect(links.first()).toContainText(latestOpenFrontRelease.displayVersion);
-    await expect(links.first()).toContainText('Safari');
+    await expect(links.first()).toContainText('2v2');
 
     const contentOrder = await main.evaluate((element) =>
       [...element.querySelectorAll('[data-home-priority], [data-home-browse], [data-home-reference]')].map((section) => {
