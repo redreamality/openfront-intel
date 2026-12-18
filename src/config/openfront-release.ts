@@ -22,4 +22,4 @@ function defineOpenFrontRelease(
 
 export const v36OpenFrontRelease = defineOpenFrontRelease('v0.36.12');
 export const v37OpenFrontRelease = defineOpenFrontRelease('v0.37.6');
-export const latestOpenFrontRelease = defineOpenFrontRelease('v0.38.1');
+export const latestOpenFrontRelease = defineOpenFrontRelease('v0.38.3');
