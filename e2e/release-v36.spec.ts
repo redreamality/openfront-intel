@@ -39,6 +39,10 @@ for (const item of cases) {
     await expect(current.locator('.prose p').first().locator(`a[href="${latestOpenFrontRelease.releaseUrl}"]`)).toBeVisible();
     await expect(current.locator(`[data-provenance-panel] a[href="${latestOpenFrontRelease.releaseUrl}"]`)).toBeVisible();
     await expect(current.locator('.prose')).toContainText('Clan Wars');
+    await expect(current.locator('.prose')).toContainText('Deluxe');
+    for (const slug of ['ofstats-read-your-stats', 'nuke-flight-trajectory']) {
+      await expect(current.locator(`.prose a[href="${item.prefix}guides/${slug}/"]`)).toBeVisible();
+    }
     await page.setViewportSize({ width: 390, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await current.locator(`.prose a[href="${item.prefix}changelog/v37/"]`).click();

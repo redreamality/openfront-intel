@@ -1,5 +1,7 @@
 # PowerShell 与 Windows runbook
 
+- 2026-12-19 复发：`rg` 参数里的 Bash 花括号列表触发 PowerShell 解析错误，直接传 `e2e/release*.*` 也触发 Windows 123。改用实际目录和 `-g` 文件过滤。
+
 - **2026-12-15 复发**：`docs/search-console*` 和 `src/components/Home*` 作为 `rg` 路径参数触发 OS error 123。改用已确认的具体文件，或目录加 `--glob`，成功定位 GSC 脚本和首页版本卡。
 
 - **2026-12-04 首页组件定位**：`rg` 路径参数 `src/components/Home*` 或 `e2e/whats-new*` 返回 OS error 123；改从真实目录搜索并用 `--glob` 后核验五语首页和页面用例。否定匹配的 `rg` 退出 1 仅代表没有匹配项，不是读取失败。文档补丁若因长段或标题上下文不匹配被拒绝，改用已核实的短标题定位并拆分，避免误伤其他文件。
