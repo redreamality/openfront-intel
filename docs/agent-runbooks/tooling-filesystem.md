@@ -1,5 +1,7 @@
 # 工具、路径与文件系统 runbook
 
+- 2026-12-20：`runs` 内还包含值为 null 的旧快照，读取状态前区分 manifest 与旁证。`whatsNew` 的记录直接位于集合根目录，不按 `en` 分目录；本机没有 Unix `cut`，截取长行改用 `rg --max-columns-preview --max-columns 150`。
+
 - 2026-12-18：误查不存在的 `src/content/mechanics/en`、`public/robots.txt`；机制路由在 `src/pages`，站点地图由 Astro 生成。Windows 日志行尾可能保留 CR，汇总数字用 `:\s+\d+\s*$` 匹配。
 
 - **2026-11-20 联盟续期维护读取复发**：首次全量 memory 和合并多份 runbook 的输出再次被截断；改为只读 memory 最新热状态、按文件和所需行段读取上下文。没有把截断当成文件缺失或网络故障，没有读取 archive 或修改 AGENTS.md。
