@@ -1,5 +1,19 @@
 # OpenFront beginner / how-to-play — community & official source pack
 
+## 2026-12-22 — opening decisions, v0.38.3
+
+The current tutorial supersedes the historical claims below. For a human
+without infinite troops, [Config](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.3/packages/engine-lib/src/configuration/Config.ts)
+counts territory plus completed City levels. At 1,000 tiles the two caps
+round to 226,191 and 476,191. Holding 100,000 fixed gives 44.2% and 21.0%.
+The growth expression peaks near 42% at this scale; it does not choose an
+attack size. Tutorial nonhuman players have a separate cap adjustment.
+[PlayerExecution](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.3/packages/engine/src/execution/PlayerExecution.ts)
+applies growth and income on ticks. [EngineConfig](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.3/packages/engine/src/configuration/EngineConfig.ts)
+sets the 30-tile distance; [SpawnExecution](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.3/packages/engine/src/execution/SpawnExecution.ts)
+uses Manhattan distance and can retain a crowded or isolated FFA pick.
+The reserve examples are arithmetic exercises, not combat predictions.
+
 ## Scoped alliance correction, 2026-11-01
 
 This maintenance pass supersedes the alliance timing and traitor-speed

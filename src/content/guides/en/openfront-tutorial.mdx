@@ -14,8 +14,8 @@ tags:
   - first-match
 author: OpenFront Intel
 pubDate: 2026-11-01
-updatedDate: 2026-12-18
-version: v0.35.9
+updatedDate: 2026-12-22
+version: v0.38.3
 freshnessSummary: "Core economic and terrain constants verified against the project's v34-validated data files (formulas.json, structures.json, units.json) and cross-checked against the v0.35.x release series; if a future patch re-tunes the troop-regen curve, city troop ceiling, or terrain costs, refresh."
 related:
   - guides/first-match/
@@ -27,7 +27,7 @@ related:
 
 ## Quick answer
 
-**Direct answer (40–80 words):** OpenFront is a free, browser-based, turn-based grand-strategy war game. You spawn as one nation on a shared world map, build cities to raise the ceiling on how many troops you can keep, let those troops regenerate, and conquer neighbouring territories to grow. The single most important mechanic for a new player is that troop regeneration is not linear: it peaks at roughly 42% of your troop ceiling, so keeping your army near that level is faster than hoarding at full capacity.
+**Direct answer (40–80 words):** OpenFront is a free, browser-based, real-time grand-strategy war game. You spawn as one nation on a shared world map, build cities to raise the ceiling on how many troops you can keep, let those troops regenerate, and conquer neighbouring territories to grow. The single most important mechanic for a new player is that troop regeneration is not linear: it peaks at roughly 42% of your troop ceiling, so keeping your army near that level is faster than hoarding at full capacity.
 
 That one mechanic is the difference between a player who understands the game and a player who just clicks. Everything else in OpenFront — the economy, the combat, the diplomacy — hangs off two systems: how fast your army grows and how fast you spend it. If you internalise the growth curve and the fact that every city you build raises your maximum army size, you have the mental model needed to play a real match rather than a random one. The rest of this guide walks you through the full loop from spawn to victory, then gives you a decision framework for your first move, the specific ways new players lose their first few games, and how the plan changes between the different game modes and map sizes. It is written to be read once from top to bottom before you queue your first serious match, and then returned to as a reference when a particular decision feels unclear.
 
@@ -39,7 +39,7 @@ The whole game reduces to a loop you run a few hundred times, and understanding 
 
 The ceiling is the part that trips up new players. Your maximum army is not fixed by a global number; it is set by the cities you own. Each City structure you build raises your troop ceiling by 250,000 per level, so a single fresh city at level one immediately doubles the size of the army you can field. That is why the opening priority is almost always to build a city on one of your home tiles as fast as possible: you are not building an army, you are raising the ceiling that lets an army exist. A player who has two cities can hold an army twice as large as a player with one, and that is the difference between a defensive buffer and an offensive threat. When your army suddenly "stops growing" it is almost never a bug — it has hit the ceiling, and the cure is one more city.
 
-**When the loop breaks.** The loop only breaks when a tile of it is removed: no city means no ceiling, no gold means no city, no troops means no conquest, and a broken front means an exposed city. The remainder of this guide is about keeping each tile of the loop intact under pressure, and about recognising early which tile is about to break so you can shore it up before the damage compounds. A healthy loop also has a visible signature: your gold is never sitting still for long, your army is oscillating around the 42% band rather than parked at one extreme, and your captured territory is always one tile wider than your last defensive line. When any of those three signatures disappears — the gold goes idle, the army stops oscillating and pins at a number, or your front stops advancing — you have a specific tile of the loop failing, and the fix is almost always to restore that one tile before touching anything else.
+**When the loop breaks.** The loop breaks when a tile of it is removed: territory already provides a troop ceiling; each completed City level adds 250,000 more, no gold means no city, no troops means no conquest, and a broken front means an exposed city. The remainder of this guide is about keeping each tile of the loop intact under pressure, and about recognising early which tile is about to break so you can shore it up before the damage compounds. A healthy loop also has a visible signature: your gold is never sitting still for long, your army is oscillating around the 42% band rather than parked at one extreme, and your captured territory is always one tile wider than your last defensive line. When any of those three signatures disappears — the gold goes idle, the army stops oscillating and pins at a number, or your front stops advancing — you have a specific tile of the loop failing, and the fix is almost always to restore that one tile before touching anything else.
 
 ## The 42% regen rule: the mechanic that decides everything
 

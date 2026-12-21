@@ -1,5 +1,8 @@
 # 工具、路径与文件系统 runbook
 
+- 2026-12-22：遍历 runs 时旧快照可为 JSON `null`，先验证对象与 intent，再读 status；不能将空快照视为待恢复任务。PowerShell 检索脚本改用目录和 `-g`，补丁以实际 UTF-8 标题定位。v38.3 的 Config.ts 从 `packages/engine-lib/src` 定位，从 `packages/engine/src` 只回退一级会 404。SEO 退出 1 以同一基线构建的完整诊断集比较。
+- 2026-12-22：SEO 审计可能在读取既有诊断清单时引用已不在当前 `dist` 的路径（本轮 `dist/zh/guides/nuke-cut-territory-annexation/index.html`）；先保留完整构建与错误路径证据，不为通过而放宽或改写审计器。
+
 - 2026-12-20：`runs` 内还包含值为 null 的旧快照，读取状态前区分 manifest 与旁证。`whatsNew` 的记录直接位于集合根目录，不按 `en` 分目录；本机没有 Unix `cut`，截取长行改用 `rg --max-columns-preview --max-columns 150`。
 
 - 2026-12-18：误查不存在的 `src/content/mechanics/en`、`public/robots.txt`；机制路由在 `src/pages`，站点地图由 Astro 生成。Windows 日志行尾可能保留 CR，汇总数字用 `:\s+\d+\s*$` 匹配。
