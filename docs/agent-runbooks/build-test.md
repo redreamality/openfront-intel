@@ -1,5 +1,7 @@
 # 构建、Astro 与 Playwright runbook
 
+- 2026-12-23 复核：待生产构建完全结束再读 dist；本轮完整 SEO 诊断与既有 235 项逐行一致。无上游目录时 v35 内嵌清单为 119 项，跟踪快照为 132 项，地图页测试按实际构建产物核对分类总数，勿将其当作最新大厅地图总数。
+
 - 2026-12-19 复发：对照构建生成 v35 fallback，`upstreamCommit: null` 使 `ProvenancePanel` 的 `slice` 报 TS2339。核对本轮生成差异并按 manifest 恢复跟踪快照后，类型检查为 0 错误。SEO 的 235 项需用 `--verbose` 比较全量，普通输出会截断。
 
 - **2026-12-11 新 worktree 缺少版本审计依赖**：直接运行版本审计因未安装 `typescript` 报 `ERR_MODULE_NOT_FOUND`；先在本轮隔离目录运行 `pnpm install --frozen-lockfile`，再跑 `pnpm release:audit`，历史与当前合同均通过。

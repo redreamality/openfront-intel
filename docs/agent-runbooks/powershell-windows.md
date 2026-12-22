@@ -1,5 +1,8 @@
 # PowerShell 与 Windows runbook
 
+- 2026-12-23 复发：本机没有 GNU `cut`。限制搜索行宽用 `rg --max-columns 160 --max-columns-preview`，只看路径用 `rg -l`。
+- 同轮 `rg scripts/audit*` 再次触发错误 123，改用 `rg ... scripts -g 'audit*content*.mjs'`。What's New 的内部条目是 JSON，限定 Markdown 会漏掉全部条目。
+
 - 2026-12-19 复发：`rg` 参数里的 Bash 花括号列表触发 PowerShell 解析错误，直接传 `e2e/release*.*` 也触发 Windows 123。改用实际目录和 `-g` 文件过滤。
 
 - **2026-12-15 复发**：`docs/search-console*` 和 `src/components/Home*` 作为 `rg` 路径参数触发 OS error 123。改用已确认的具体文件，或目录加 `--glob`，成功定位 GSC 脚本和首页版本卡。

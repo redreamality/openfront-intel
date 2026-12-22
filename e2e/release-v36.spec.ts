@@ -29,6 +29,7 @@ for (const item of cases) {
     const link = page.locator('[data-home-priority-link][data-priority-id="latest"]');
     await expect(link).toContainText(latestOpenFrontRelease.displayVersion);
     await expect(link).toContainText('2v2');
+    await expect(link).toContainText('MIRV');
     await link.click();
     await expect(page).toHaveURL(`${test.info().project.use.baseURL}${item.prefix}changelog/v38/`);
     await expect(page).toHaveTitle(new RegExp(latestOpenFrontRelease.displayVersion.replaceAll('.', '\\.')));
@@ -36,6 +37,8 @@ for (const item of cases) {
     const current = page.locator('main');
     await expect(current.locator('h1')).toContainText(latestOpenFrontRelease.displayVersion);
     await expect(current.locator('.prose p').first()).toContainText(latestOpenFrontRelease.displayVersion);
+    await expect(current.locator('.prose p').first()).toContainText('MIRV');
+    await expect(current.locator(`.prose a[href="${item.prefix}guides/mirv/"]`)).toBeVisible();
     await expect(current.locator('.prose p').first().locator(`a[href="${latestOpenFrontRelease.releaseUrl}"]`)).toBeVisible();
     await expect(current.locator(`[data-provenance-panel] a[href="${latestOpenFrontRelease.releaseUrl}"]`)).toBeVisible();
     await expect(current.locator('.prose')).toContainText('Clan Wars');
