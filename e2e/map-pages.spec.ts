@@ -9,7 +9,7 @@ const locales = [
     dyslexdriaAnswer: 'Direct answer: how should you play Dyslexdria?',
     spawnBoundary: 'not human spawn',
     transportBoundary: 'does not require a Port',
-    databasePurpose: 'complete map list and category reference',
+    databasePurpose: 'Compare five map categories here.',
   },
   {
     lang: 'zh',
@@ -19,7 +19,7 @@ const locales = [
     dyslexdriaAnswer: '直接答案：Dyslexdria 应该怎样打？',
     spawnBoundary: '不是人类出生点',
     transportBoundary: '不要求 Port',
-    databasePurpose: '完整地图清单与分类',
+    databasePurpose: '这里可以对比五类地图。',
   },
   {
     lang: 'fr',
@@ -29,7 +29,7 @@ const locales = [
     dyslexdriaAnswer: 'Réponse directe : comment jouer Dyslexdria ?',
     spawnBoundary: 'pas des spawns humains',
     transportBoundary: 'ne demande pas de Port',
-    databasePurpose: 'liste complète et les catégories',
+    databasePurpose: 'Comparez ici cinq catégories de cartes.',
   },
   {
     lang: 'de',
@@ -39,7 +39,7 @@ const locales = [
     dyslexdriaAnswer: 'Direkte Antwort: Wie spielt man Dyslexdria?',
     spawnBoundary: 'keine Menschen-Spawns',
     transportBoundary: 'braucht keinen Port',
-    databasePurpose: 'vollständige Kartenliste mit Kategorien',
+    databasePurpose: 'Vergleiche hier fünf Kartenkategorien.',
   },
   {
     lang: 'nl',
@@ -49,7 +49,7 @@ const locales = [
     dyslexdriaAnswer: 'Het directe antwoord: hoe speel je Dyslexdria?',
     spawnBoundary: 'geen menselijke spawn',
     transportBoundary: 'geen Port nodig',
-    databasePurpose: 'volledige kaartenlijst met categorieën',
+    databasePurpose: 'Vergelijk hier vijf kaartcategorieën.',
   },
 ] as const;
 
