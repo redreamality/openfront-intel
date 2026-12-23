@@ -1,19 +1,21 @@
 ---
-title: "Wat doen fabrieken in OpenFront: treinen, goud en verbindingen"
-description: "Fabrieken laten treinen vertrekken; goud komt bij geschikte steden en havens binnen. Begrijp verbindingen, betalingen, upgrades en de gedeelde kostenladder."
+title: "Wat doen fabrieken in OpenFront?"
+description: "Fabrieken sturen treinen op pad. Je krijgt goud bij een stop in een aangesloten stad of haven. Een stop bij een andere fabriek levert niets op."
 pubDate: 2026-10-23
-updatedDate: 2026-10-26
+updatedDate: 2026-12-22
 tags: [fabriek, trein, economie, goud, tutorial, beginner]
 category: Tutorial
 difficulty: Beginner
-version: v0.35.4
-freshnessSummary: "Op 2026-10-26 gecontroleerd met v0.35.4: stations zoeken is iets anders dan spoorlengte, betalingen volgen haltes en het prijsplafond is geen maximum van vier niveaus."
+version: v0.38.3
+freshnessSummary: "Op 2026-12-22 gecontroleerd met v0.38.3: stations zoeken is iets anders dan spoorlengte, betalingen volgen haltes en het prijsplafond is geen maximum van vier niveaus."
 ---
 
 <span id="direct-antwoord-wat-een-fabriek-eigenlijk-doet"></span>
 <span id="de-fabriek-is-een-treinfabriek-geen-geldprinter"></span>
 
 ## Wat een fabriek doet en wanneer je er een bouwt
+
+Zet op open terrein een fabriek op 40 vakjes van je stad. Zie je in het bouwvoorbeeld een spoorlijn, dan kan de eerste stop in je stad 10.000 goud opleveren. Vervang je de stad door een tweede fabriek, dan heeft de lijn geen betaalde halte meer.
 
 Een fabriek laat treinen vertrekken op een aangesloten spoornetwerk. De inkomsten komen binnen wanneer een trein een halte bij een stad of haven voltooit. Een stop bij een andere fabriek levert geen handelsbetaling op. Dat verschil verklaart waarom een losse fabriek een dure teleurstelling kan zijn: het vertrekgebouw kopen maakt nog geen bruikbare bestemming. Controleer voordat je goud uitgeeft of het plaatsingsvoorbeeld een echte verbinding toont en of het aangesloten netwerk een stad of haven bevat waarmee handel is toegestaan. Je hoeft niet elke bestemming zelf te bezitten, maar je hebt wel een bruikbare route en een handelsrelatie nodig die de reis mogelijk maken.
 
@@ -66,9 +68,9 @@ Werkt de spooreconomie niet, controleer dan achtereenvolgens het vertrekgebouw, 
 
 Fabrieken maken automatisch treinen wanneer er een geschikte bestemming bestaat. Tussen twee geslaagde vertrekken van dezelfde fabriek geldt een minimale wachttijd van tien ticks, oftewel één seconde bij de normale ticksnelheid. Zodra die tijd voorbij is, verschijnt er niet gegarandeerd meteen een trein. Het ontstaan van treinen gebruikt ook kansberekeningen, waarbij je totale aantal fabrieksniveaus en het wereldwijde aantal treinen meetellen. De wachttijd is daarom een minimale tussenruimte en geen vaste dienstregeling. Een pauze van meer dan een seconde bewijst op zichzelf niet dat de fabriek kapot is of dat een trein onderweg is onderschept.
 
-Elk fabrieksniveau geeft dat gebouw een extra kans tijdens de controle voor een vertrek. De oorspronkelijke noemer van de kansberekening hangt af van je totale aantal fabrieksniveaus en heeft vóór andere aanpassingen de vorm `(niveaus + 10) × 15`. Naarmate het totaal stijgt, wordt die noemer ook groter. Een upgrade voegt controles toe, maar verbetert de slaagkans van elke afzonderlijke controle niet alleen omdat het gebouw hoger is. Het gecombineerde resultaat en de verdeling van niveaus over je locaties bepalen de vertrekfrequentie. Tien niveaus hoeven daarom niet precies tien keer zoveel bruikbaar inkomen als één niveau op te leveren.
+Elk fabrieksniveau geeft dat gebouw een extra kans tijdens de controle voor een vertrek. De oorspronkelijke noemer van de kansberekening hangt af van je totale aantal fabrieksniveaus en heeft vóór andere aanpassingen de vorm `(niveaus + 20) × 165 / 21`. Naarmate het totaal stijgt, wordt die noemer ook groter. Een upgrade voegt controles toe, maar verbetert de slaagkans van elke afzonderlijke controle niet alleen omdat het gebouw hoger is. Het gecombineerde resultaat en de verdeling van niveaus over je locaties bepalen de vertrekfrequentie. Tien niveaus hoeven daarom niet precies tien keer zoveel bruikbaar inkomen als één niveau op te leveren.
 
-Versie 35 geeft een vertrekbonus aan de eerste paar fabrieksniveaus van een speler. Deze bonus is het sterkst bij één totaal niveau en verdwijnt geleidelijk tot zes totale niveaus. Zo kan een kleine of beschadigde economie gemakkelijker opnieuw beginnen. Het zevende niveau houdt daardoor niet op te werken en je hoeft geen nuttige fabrieken te vernietigen om de bonus vast te houden. Extra niveaus voegen in het geheel nog steeds vertrekmogelijkheden toe. De waarde van één aankoop hangt echter af van de routekwaliteit, de gedeelde bouwprijs en wat hetzelfde goud elders zou opleveren. Dezelfde versie helpt kleine haveneconomieën via hun eigen scheepssysteem.
+v0.38.3 geeft een vertrekbonus aan de eerste paar fabrieksniveaus van een speler. Deze bonus is het sterkst bij één totaal niveau en verdwijnt geleidelijk tot zes totale niveaus. Zo kan een kleine of beschadigde economie gemakkelijker opnieuw beginnen. Het zevende niveau houdt daardoor niet op te werken en je hoeft geen nuttige fabrieken te vernietigen om de bonus vast te houden. Extra niveaus voegen in het geheel nog steeds vertrekmogelijkheden toe. De waarde van één aankoop hangt echter af van de routekwaliteit, de gedeelde bouwprijs en wat hetzelfde goud elders zou opleveren. Dezelfde versie helpt kleine haveneconomieën via hun eigen scheepssysteem.
 
 Ook de wereldwijde verzadiging met treinen speelt mee. Meer treinen in het hele spel kunnen het aantal vertrekken verminderen, zelfs wanneer jouw eigen spoorindeling gelijk blijft. Die verzadiging verlaagt niet rechtstreeks de basisbetaling van een specifieke aankomst bij een station. Daarvoor gelden aparte regels voor de relatie tussen spelers, het aantal eerdere betalende haltes en de goudvermenigvuldiger. Houd minder vertrekken en kleinere betalingen dus uit elkaar: het zijn andere waarnemingen met andere mogelijke verklaringen. Willekeurig meer stations toevoegen lost wereldwijde verzadiging niet automatisch op, net zoals elke fabriek upgraden geen ontbrekende verbinding herstelt.
 

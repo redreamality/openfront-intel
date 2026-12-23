@@ -1,4 +1,5 @@
 ---
+import GuideTopics from '../../../components/GuideTopics.astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
@@ -17,6 +18,7 @@ const all = (await getCollection('guides', ({ data }) => !data.draft))
 
 <BaseLayout title="Tutoriels" description="Tutoriels OpenFront.io du débutant à l'avancé, panneau de commande, raccourcis clavier et analyse de la première partie.">
   <PageHeader eyebrow="GUIDES" title="Tutoriels" lead="De l'ouverture du jeu à votre première expansion réussie, étape par étape." />
+  <GuideTopics />
   <FirstMatchQuickStart compact />
   <SearchAnswerPaths kind="guide" />
   <CollectionIntro kind="guide" />

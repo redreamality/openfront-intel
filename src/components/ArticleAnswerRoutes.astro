@@ -10,6 +10,12 @@ const prefix = `${base}${lang === 'en' ? '' : `${lang}/`}`;
 const path = stripLangPrefix(Astro.url.pathname.slice(base.length)).replace(/\/$/, '');
 const targets: Record<string, { topic: Topic; path: string; position: Props['position'] }> = {
   'guides/factory-upgrades': { topic: 'factory', path: 'guides/what-do-factories-do/', position: 'intro' },
+  'guides/how-many-factories': { topic: 'factory', path: 'guides/what-do-factories-do/', position: 'intro' },
+  'guides/train-network': { topic: 'factory', path: 'guides/what-do-factories-do/', position: 'intro' },
+  'guides/factory-economy-commit': { topic: 'factory', path: 'guides/what-do-factories-do/', position: 'intro' },
+  'guides/frontload-port-factory-investment': { topic: 'factory', path: 'guides/what-do-factories-do/', position: 'intro' },
+  'guides/factory-spawn-curve': { topic: 'factory', path: 'guides/what-do-factories-do/', position: 'intro' },
+  'guides/v035-small-economy-spawn-boost': { topic: 'factory', path: 'guides/what-do-factories-do/', position: 'intro' },
   'guides/port-vs-factory': { topic: 'factory', path: 'guides/what-do-factories-do/', position: 'intro' },
   'guides/building-timing': { topic: 'factory', path: 'guides/what-do-factories-do/', position: 'intro' },
   'guides/mobile-alternatives': { topic: 'mobile', path: 'guides/mobile-app-download/', position: 'intro' },
@@ -68,6 +74,13 @@ const copy: Record<Lang, Record<Topic, [string, string]>> = {
   },
 };
 const target = targets[path];
+const rateUpdate = {
+  en: 'Train departures changed in v37. Use the new curve instead of older timing examples below. L counts all your factory levels.',
+  zh: 'v37 调整了发车概率。估算班次请用新曲线，不要照搬下文旧版算例。L 是你的工厂总等级。',
+  fr: 'Les départs ont changé en v37. Utilisez la nouvelle courbe plutôt que les anciens exemples de délais. L est le total de vos niveaux d’usines.',
+  de: 'Seit v37 gilt eine neue Kurve für Abfahrten. Nutze sie statt der älteren Zeitbeispiele. L zählt alle deine Fabrikstufen.',
+  nl: 'Sinds v37 geldt een nieuwe vertrekcurve. Gebruik die in plaats van de oudere tijdvoorbeelden. L telt al je fabrieksniveaus.',
+}[lang];
 const content = target && target.position === position ? copy[lang][target.topic] : null;
 const controlsLabel: Record<Lang, string> = { en: 'Mobile touch controls', zh: '手机触控教程', fr: 'Commandes tactiles mobiles', de: 'Mobile Touch-Steuerung', nl: 'Mobiele touchbediening' };
 ---
@@ -76,6 +89,9 @@ const controlsLabel: Record<Lang, string> = { en: 'Mobile touch controls', zh: '
   <aside class="my-6 rounded-lg border border-cannon-700 bg-iron-900/60 p-5" data-article-answer-route={target.topic}>
     <a class="font-semibold text-cannon-400 underline hover:text-cannon-300" href={`${prefix}${target.path}`}>{content[0]}</a>
     <p class="mt-2 text-sm leading-relaxed text-iron-300">{content[1]}</p>
+    {target.topic === 'factory' && path !== 'guides/factory-spawn-curve' && (
+      <p class="mt-3 text-sm text-iron-200">{rateUpdate} <a class="text-cannon-400 underline" href={`${prefix}guides/factory-spawn-curve/`}>v37–38 · (L + 20) × 165 / 21 →</a></p>
+    )}
     {target.topic === 'mobile' && <a class="mt-3 inline-block text-sm text-cannon-400 underline" href={`${prefix}guides/mobile-controls/`}>{controlsLabel[lang]}</a>}
   </aside>
 )}

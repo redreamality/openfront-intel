@@ -1,19 +1,21 @@
 ---
-title: "Wozu dienen Fabriken in OpenFront: Züge, Gold und Verbindungen"
-description: "Fabriken starten Züge; Gold entsteht an geeigneten Stadt- und Hafenstationen. Verstehe Verbindungen, Auszahlungen, Ausbauten und die gemeinsame Kostenleiter."
+title: "Was machen Fabriken in OpenFront?"
+description: "Fabriken schicken Züge los. Gold bekommst du beim Halt in einer angeschlossenen Stadt oder einem Hafen. Ein Halt an einer anderen Fabrik bringt kein Gold."
 pubDate: 2026-10-23
-updatedDate: 2026-10-26
+updatedDate: 2026-12-22
 tags: [fabrik, zug, wirtschaft, gold, tutorial, beginner]
 category: Tutorial
 difficulty: Beginner
-version: v0.35.4
-freshnessSummary: "Am 2026-10-26 anhand von v0.35.4 geprüft: Stationssuche und Schienenweg unterscheiden sich, Zahlungen hängen von Halten ab, und die Preisobergrenze ist keine Ausbaustufengrenze."
+version: v0.38.3
+freshnessSummary: "Am 2026-12-22 anhand von v0.38.3 geprüft: Stationssuche und Schienenweg unterscheiden sich, Zahlungen hängen von Halten ab, und die Preisobergrenze ist keine Ausbaustufengrenze."
 ---
 
 <span id="direkte-antwort-was-eine-fabrik-wirklich-tut"></span>
 <span id="die-fabrik-ist-eine-zugfabrik-kein-geldautomat"></span>
 
 ## Was eine Fabrik tut und wann du sie bauen solltest
+
+Plane auf freiem Gelände eine Fabrik 40 Felder von deiner Stadt entfernt. Zeigt die Vorschau eine Schiene, kann der erste Halt in deiner Stadt 10.000 Gold bringen. Ersetzt du die Stadt durch eine zweite Fabrik, fehlt der Strecke ein bezahlter Halt.
 
 Eine Fabrik schickt Züge in ein verbundenes Schienennetz. Einkommen entsteht, wenn ein Zug einen Halt an einer Stadt oder einem Hafen abschließt. Ein Halt an einer anderen Fabrik zahlt kein Handelsgold. Dieser Unterschied erklärt, warum eine isolierte Fabrik enttäuschen kann: Mit dem Abfahrtsgebäude kaufst du noch kein brauchbares Ziel. Prüfe deshalb vor der Ausgabe, ob die Bauvorschau eine tatsächliche Verbindung zeigt und ob das angeschlossene Netz eine Stadt oder einen Hafen enthält, mit dem Handel möglich ist. Du musst nicht jedes Ziel selbst besitzen. Du brauchst jedoch einen nutzbaren Weg und eine Beziehung, die diese Fahrt erlaubt.
 
@@ -66,9 +68,9 @@ Prüfe eine stockende Bahnwirtschaft in einer festen Reihenfolge: Abfahrtsgebäu
 
 Fabriken erzeugen Züge automatisch, wenn ein geeignetes Ziel vorhanden ist. Zwischen zwei erfolgreichen Abfahrten derselben Fabrik liegt eine Mindestpause von zehn Ticks, bei normaler Tickrate also eine Sekunde. Nach Ablauf dieser Pause ist jedoch kein sofortiger Zug garantiert. Zusätzlich werden Wahrscheinlichkeiten geprüft, deren Ergebnis von deinen gesamten Fabrikstufen und der weltweiten Zugmenge abhängt. Die Abklingzeit ist daher ein Mindestabstand und kein fester Fahrplan. Eine Pause von mehr als einer Sekunde beweist für sich genommen weder einen Defekt der Fabrik noch, dass ein gerade erzeugter Zug unterwegs abgefangen worden sein muss.
 
-Jede Stufe einer Fabrik gibt diesem Gebäude eine weitere Chance während seiner Abfahrtsprüfung. Der anfängliche Wahrscheinlichkeitsnenner verwendet deine gesamten Fabrikstufen und hat vor weiteren Anpassungen die Form `(Stufen + 10) × 15`. Wenn deine Gesamtzahl an Stufen steigt, steigt auch dieser Nenner. Ein Ausbau fügt Prüfungen hinzu, verbessert aber nicht einfach die Erfolgschance jeder einzelnen Prüfung, weil das Gebäude höher geworden ist. Das gemeinsame Ergebnis und die Verteilung der Stufen auf einzelne Standorte bestimmen die Häufigkeit der Abfahrten. Zehn Stufen versprechen deshalb nicht genau den zehnfachen nutzbaren Ertrag einer einzigen Stufe.
+Jede Stufe einer Fabrik gibt diesem Gebäude eine weitere Chance während seiner Abfahrtsprüfung. Der anfängliche Wahrscheinlichkeitsnenner verwendet deine gesamten Fabrikstufen und hat vor weiteren Anpassungen die Form `(Stufen + 20) × 165 / 21`. Wenn deine Gesamtzahl an Stufen steigt, steigt auch dieser Nenner. Ein Ausbau fügt Prüfungen hinzu, verbessert aber nicht einfach die Erfolgschance jeder einzelnen Prüfung, weil das Gebäude höher geworden ist. Das gemeinsame Ergebnis und die Verteilung der Stufen auf einzelne Standorte bestimmen die Häufigkeit der Abfahrten. Zehn Stufen versprechen deshalb nicht genau den zehnfachen nutzbaren Ertrag einer einzigen Stufe.
 
-Version 35 beschleunigt die Zugerzeugung für die ersten wenigen Fabrikstufen eines Spielers. Dieser Vorteil ist bei einer Stufe am stärksten und läuft bis zu sechs Gesamtstufen aus. Das erleichtert einer kleinen oder beschädigten Wirtschaft den Neustart. Es bedeutet weder, dass die siebte Stufe aufhört zu funktionieren, noch dass du brauchbare Fabriken zerstören solltest, um den Bonus zurückzubekommen. Mehr Stufen schaffen insgesamt weiterhin zusätzliche Abfahrtsgelegenheiten. Der Wert eines einzelnen Kaufs hängt jedoch von den Strecken, dem gemeinsamen Baupreis und davon ab, was dasselbe Gold an anderer Stelle leisten könnte. Dieselbe Versionsänderung hilft kleinen Hafenwirtschaften innerhalb ihres eigenen Schiffssystems.
+v0.38.3 beschleunigt die Zugerzeugung für die ersten wenigen Fabrikstufen eines Spielers. Dieser Vorteil ist bei einer Stufe am stärksten und läuft bis zu sechs Gesamtstufen aus. Das erleichtert einer kleinen oder beschädigten Wirtschaft den Neustart. Es bedeutet weder, dass die siebte Stufe aufhört zu funktionieren, noch dass du brauchbare Fabriken zerstören solltest, um den Bonus zurückzubekommen. Mehr Stufen schaffen insgesamt weiterhin zusätzliche Abfahrtsgelegenheiten. Der Wert eines einzelnen Kaufs hängt jedoch von den Strecken, dem gemeinsamen Baupreis und davon ab, was dasselbe Gold an anderer Stelle leisten könnte. Dieselbe Versionsänderung hilft kleinen Hafenwirtschaften innerhalb ihres eigenen Schiffssystems.
 
 Ein weiterer Einfluss ist die weltweite Sättigung durch Züge. Mehr Züge im gesamten Spiel können die Abfahrten seltener machen, selbst wenn dein lokales Netz unverändert bleibt. Diese Sättigung senkt nicht unmittelbar den Grundbetrag einer bestimmten Stationszahlung. Dafür gelten die eigenen Regeln zu Beziehung, Haltezähler und Multiplikator. Halte diese Wirkungen auseinander: Weniger Abfahrten und kleinere Zahlungen sind unterschiedliche Beobachtungen und verlangen unterschiedliche Prüfungen. Zusätzliche Ziele können eine Strecke verbessern, aber beliebige neue Stationen lösen nicht automatisch globale Sättigung. Ebenso heilt der Ausbau jeder Fabrik nicht automatisch eine fehlende Schienenverbindung.
 

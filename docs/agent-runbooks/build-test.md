@@ -1,6 +1,7 @@
 # 构建、Astro 与 Playwright runbook
 
 - 2026-12-23 复核：待生产构建完全结束再读 dist；本轮完整 SEO 诊断与既有 235 项逐行一致。无上游目录时 v35 内嵌清单为 119 项，跟踪快照为 132 项，地图页测试按实际构建产物核对分类总数，勿将其当作最新大厅地图总数。
+- **2026-12-22 攻略分类**：`GuideTopics.astro` 的语言前缀嵌套在带 `guides/` 后缀的模板内时，Astro 在 frontmatter 末尾报 TS1109，构建继而在 `<nav class>` 报 `Expected ">"`。把语言前缀先赋给独立变量后组件编译和 `pnpm check` 通过。构建过程中 `dist` 可能尚不存在，须等预览启动再检查 HTML。核对工具源码时将目录 `node_modules/astro/dist/cli` 与 `-g '*.js'` 分开传给 `rg`，不要给位置参数加 `preview*`。
 
 - 2026-12-19 复发：对照构建生成 v35 fallback，`upstreamCommit: null` 使 `ProvenancePanel` 的 `slice` 报 TS2339。核对本轮生成差异并按 manifest 恢复跟踪快照后，类型检查为 0 错误。SEO 的 235 项需用 `--verbose` 比较全量，普通输出会截断。
 

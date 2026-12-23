@@ -2,6 +2,7 @@
 
 - 2026-12-23 复发：本机没有 GNU `cut`。限制搜索行宽用 `rg --max-columns 160 --max-columns-preview`，只看路径用 `rg -l`。
 - 同轮 `rg scripts/audit*` 再次触发错误 123，改用 `rg ... scripts -g 'audit*content*.mjs'`。What's New 的内部条目是 JSON，限定 Markdown 会漏掉全部条目。
+- **2026-12-22 工厂机制核验**：`Select-Object -Index (222..278),(388..407)` 生成嵌套数组，无法转换为整数索引。用 `-Index ((222..278)+(388..407))` 合并区间。v0.38.3 的旧 `src/core` 路径无匹配时，先从 tag 树定位 `packages/engine` 与 `packages/engine-lib`。
 
 - 2026-12-19 复发：`rg` 参数里的 Bash 花括号列表触发 PowerShell 解析错误，直接传 `e2e/release*.*` 也触发 Windows 123。改用实际目录和 `-g` 文件过滤。
 

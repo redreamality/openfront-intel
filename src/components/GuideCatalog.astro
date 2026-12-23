@@ -1,4 +1,5 @@
 ---
+import { topics } from '../config/guide-topics';
 import { type CollectionEntry } from 'astro:content';
 import { getIntlLocale, stripLangPrefix, type Lang } from '../i18n';
 
@@ -22,14 +23,7 @@ const copy = {
     fallback: 'Guide',
     countLabel: 'guides',
     empty: 'No guides yet.',
-    groups: {
-      start: ['Start here', 'Learn the controls, opening decisions, and mobile options before your first serious match.'],
-      economy: ['Economy & infrastructure', 'Choose buildings, protect income, and make shared routes pay for themselves.'],
-      combat: ['Combat & expansion', 'Read borders, select targets, and turn a safe position into durable territory.'],
-      naval: ['Naval, maps & teams', 'Plan crossings, hold islands, and coordinate space across specialized maps.'],
-      endgame: ['Nukes & endgame', 'Understand nuclear tools, territory clocks, and the decisions that close a match.'],
-      other: ['More guides', 'Additional guides that do not fit the main topic groups.'],
-    },
+    other: 'More guides',
   },
   zh: {
     eyebrow: '按主题浏览',
@@ -41,14 +35,7 @@ const copy = {
     fallback: '教程',
     countLabel: '篇教程',
     empty: '暂无教程。',
-    groups: {
-      start: ['从这里开始', '先掌握操作、开局决策和手机版入口，再进入正式对局。'],
-      economy: ['经济与建设', '选择建筑、保护收入，让共享路线真正回本。'],
-      combat: ['作战与扩张', '读懂边界、选择目标，把安全局面转化为稳定领土。'],
-      naval: ['海军、地图与团队', '规划跨海行动、守住岛屿，并在特殊地图上协调空间。'],
-      endgame: ['核武与残局', '理解核武工具、领土时钟，以及结束对局前的关键决策。'],
-      other: ['其他教程', '暂不属于主要主题分组的补充教程。'],
-    },
+    other: '其他教程',
   },
   fr: {
     eyebrow: 'PARCOURIR PAR THÈME',
@@ -60,14 +47,7 @@ const copy = {
     fallback: 'Tutoriel',
     countLabel: 'tutoriels',
     empty: 'Aucun tutoriel pour le moment.',
-    groups: {
-      start: ['Commencer ici', 'Apprenez les commandes, les choix d’ouverture et les options mobiles.'],
-      economy: ['Économie et infrastructure', 'Choisissez vos bâtiments, protégez vos revenus et rentabilisez les routes partagées.'],
-      combat: ['Combat et expansion', 'Lisez les frontières, choisissez vos cibles et transformez une position sûre en territoire durable.'],
-      naval: ['Marine, cartes et équipes', 'Préparez les traversées, tenez les îles et coordonnez l’espace sur les cartes spécialisées.'],
-      endgame: ['Nucléaire et fin de partie', 'Comprenez les outils nucléaires, les horloges territoriales et les décisions de conclusion.'],
-      other: ['Autres tutoriels', 'Tutoriels complémentaires qui ne relèvent pas des thèmes principaux.'],
-    },
+    other: 'Autres tutoriels',
   },
   de: {
     eyebrow: 'NACH THEMA',
@@ -79,14 +59,7 @@ const copy = {
     fallback: 'Anleitung',
     countLabel: 'Anleitungen',
     empty: 'Noch keine Anleitungen.',
-    groups: {
-      start: ['Hier beginnen', 'Lerne Steuerung, Eröffnungsentscheidungen und mobile Optionen vor deiner ersten ernsten Partie.'],
-      economy: ['Wirtschaft und Infrastruktur', 'Wähle Gebäude, sichere Einkommen und lass gemeinsame Routen sich lohnen.'],
-      combat: ['Kampf und Expansion', 'Lies Grenzen, wähle Ziele und verwandle eine sichere Position in dauerhaftes Gebiet.'],
-      naval: ['Marine, Karten und Teams', 'Plane Überquerungen, halte Inseln und koordiniere Raum auf Spezialkarten.'],
-      endgame: ['Atomwaffen und Endspiel', 'Verstehe Atomwaffen, Gebietsuhren und Entscheidungen zum Spielabschluss.'],
-      other: ['Weitere Anleitungen', 'Ergänzende Anleitungen außerhalb der Hauptthemen.'],
-    },
+    other: 'Weitere Anleitungen',
   },
   nl: {
     eyebrow: 'BEKIJK OP THEMA',
@@ -98,39 +71,96 @@ const copy = {
     fallback: 'Gids',
     countLabel: 'gids',
     empty: 'Nog geen gidsen.',
-    groups: {
-      start: ['Begin hier', 'Leer de bediening, openingskeuzes en mobiele opties voor je eerste serieuze partij.'],
-      economy: ['Economie en infrastructuur', 'Kies gebouwen, bescherm inkomsten en laat gedeelde routes renderen.'],
-      combat: ['Gevecht en expansie', 'Lees grenzen, kies doelen en maak van een veilige positie duurzaam gebied.'],
-      naval: ['Marine, kaarten en teams', 'Plan overtochten, houd eilanden vast en coördineer ruimte op speciale kaarten.'],
-      endgame: ['Kernwapens en eindspel', 'Begrijp nucleaire middelen, gebiedsklokken en beslissingen die een partij sluiten.'],
-      other: ['Meer gidsen', 'Aanvullende gidsen buiten de hoofdthema’s.'],
-    },
+    other: 'Meer gidsen',
   },
 } as const;
 
 const groupSlugs = {
-  start: ['openfront-tutorial', 'first-match', 'hotkeys', 'v036-keybind-controls', 'mobile-app-download', 'mobile-controls', 'mobile-alternatives', 'mobile-reddit-community', 'steam-early-access', 'choose-your-spawn', 'host-cheats'],
-  economy: ['building-timing', 'population-growth', 'adaptive-build-order', 'bulk-structure-upgrades', 'what-do-factories-do', 'factory-upgrades', 'factory-spawn-curve', 'port-vs-factory', 'train-network', 'trade-vs-piracy', 'trade-route-chokepoint', 'trade-ship-destinations', 'embargo-timing-and-trade-control', 'embargo-retaliation', 'team-economy-space', 'stack-vs-spread', 'in-game-gold-rates'],
-  combat: ['land-combat', 'terrain-systems', 'annexation-enclosure', 'threat-assessment', 'conquest-gold', 'no-alliances-mode', 'defense-posts', 'structure-capture-denial', 'tall-vs-wide', 'replay-review', 'seekable-replay-viewer', 'nations-pressure', 'nation-strike-protocol', 'impossible-singleplayer', 'nation-alliance-decisions', 'team-spawn-formation', 'quick-chat-team-coordination', 'ranked-1v1', 'ranked-2v2', 'ranked-ffa', 'clan-wars', 'ffa-trapped-middle', 'multi-front-defense', 'tribes', 'first-player-push', 'beating-openfront-ai', 'singleplayer-save-share'],
-  naval: ['transport-landings', 'cross-water-commitment', 'island-defense', 'warship-veterancy', 'warship-fleet-decisions', 'shell-damage', 'four-islands-team-coordination', 'four-islands-ffa-openings', 'map-strategy', 'atlas-map-picker', 'v037-new-maps-picking', 'black-sea-ffa-openings', 'strait-of-gibraltar-openings', 'babel-mandeb-strait', 'vancouver-island-map', 'horn-of-africa-map', 'cape-of-good-hope-map', 'pulicat-lake', 'riodejaneiro-map', 'thebox-map', 'newzealand-map', 'europe-ffa-openings', 'world-map-ffa-spawns', 'ffa-midgame-strategy', 'map-size-compact-mode', 'list-lobbies', 'lobby-size-map-driven', 'lobby-pool-routing', 'live-spectator-mode', 'naval-stalemate-blockade-anti-blockade', 'ommatrypta', 'create-private-custom-game'],
-  endgame: ['mirv', 'nuke-calculator', 'nuke-flight-trajectory', 'water-nukes', 'nuke-barrage-vs-sam-wall', 'nuke-evacuation', 'nuke-alliance-threshold', 'nuke-warning-circles', 'nuke-cut-territory-annexation', 'doomsday-clock', 'doomsday-vs-overtime', 'winning-overtime', 'post-mirv-recovery', 'mirv-price-ladder', 'ffa-endgame-commit', 'ffa-runaway-leader', 'no-mans-land-fallout', 'endgame-win-from-second', 'missile-silo'],
-  other: ['crowd-control-guide'],
-} as const;
+  start: [
+    'openfront-tutorial', 'first-match', 'hotkeys', 'v036-keybind-controls',
+    'mobile-app-download', 'mobile-controls', 'mobile-alternatives', 'mobile-reddit-community',
+    'steam-early-access', 'choose-your-spawn', 'host-cheats', 'how-to-win-openfront',
+    'reading-the-board', 'early-expansion-rhythm', 'crowded-ffa-early-survival', 'early-game-behind-tempo-pivot',
+    'spawn-kill-adjacent',
+  ],
+  factories: [
+    'what-do-factories-do', 'how-many-factories', 'factory-upgrades', 'train-network',
+    'port-vs-factory', 'factory-economy-commit', 'frontload-port-factory-investment', 'factory-spawn-curve',
+    'v035-small-economy-spawn-boost',
+  ],
+  economy: [
+    'building-timing', 'population-growth', 'adaptive-build-order', 'bulk-structure-upgrades',
+    'how-many-ports-to-build', 'trade-vs-piracy', 'trade-route-chokepoint', 'trade-ship-destinations',
+    'embargo-timing-and-trade-control', 'embargo-retaliation', 'stack-vs-spread', 'in-game-gold-rates',
+  ],
+  combat: [
+    'land-combat', 'attack-ratio', 'attacker-regrow-advantage', 'terrain-systems',
+    'annexation-enclosure', 'threat-assessment', 'conquest-gold', 'defense-posts',
+    'structure-capture-denial', 'tall-vs-wide', 'nations-pressure', 'nation-strike-protocol',
+    'impossible-singleplayer', 'ffa-trapped-middle', 'multi-front-defense', 'first-player-push',
+    'beating-openfront-ai', 'costly-elimination', 'ffa-midgame-strategy', 'midgame-survival-low-threat',
+    'nation-difficulty', 'near-parity-combat', 'outgunned-defense', 'recall-or-cancel-attacks',
+    'sit-at-max-troops', 'small-probe-attrition-defense', 'sub-hundred-elimination', 'terra-nullius-capture',
+    'territory-attack-speed', 'troop-bar-attack-timing', 'v360-nation-ai-shift',
+  ],
+  naval: [
+    'transport-landings', 'cross-water-commitment', 'island-defense', 'warship-veterancy',
+    'warship-fleet-decisions', 'shell-damage', 'naval-stalemate-blockade-anti-blockade', 'boat-troop-banking',
+    'boat-vs-ground-attack', 'coastal-boat-defense', 'micro-boat-spam', 'midgame-island-comeback',
+    'nation-beachhead-doctrine', 'v35-nations-naval-doctrine',
+  ],
+  maps: [
+    'four-islands-team-coordination', 'four-islands-ffa-openings', 'map-strategy', 'atlas-map-picker',
+    'v037-new-maps-picking', 'black-sea-ffa-openings', 'strait-of-gibraltar-openings', 'babel-mandeb-strait',
+    'vancouver-island-map', 'horn-of-africa-map', 'cape-of-good-hope-map', 'pulicat-lake',
+    'riodejaneiro-map', 'thebox-map', 'newzealand-map', 'europe-ffa-openings',
+    'world-map-ffa-spawns', 'map-size-compact-mode', 'list-lobbies', 'lobby-size-map-driven',
+    'lobby-pool-routing', 'ommatrypta', 'create-private-custom-game', 'brainrot',
+    'branchingpaths', 'canaryislands-map', 'cape-cod', 'france-map',
+    'japan-map', 'korea-map', 'madagascar-water-nuke-map', 'map-layers-space-terrain',
+    'mitochondria-strategy', 'pay-queue-placement', 'public-special-lobbies', 'v035-new-maps-overview',
+    'v036-new-maps-overview', 'yangtze-river-ffa-openings', 'crowd-control-guide',
+  ],
+  teams: [
+    'team-spawn-formation', 'quick-chat-team-coordination', 'team-economy-space', 'team-trade-coordination',
+    'team-victory-threshold', 'afk-teammate-takeover', 'alliance-break-timing', 'in-match-gold-donation',
+    'reacting-to-ally-betrayal', 'no-alliances-mode', 'nation-alliance-decisions', 'v035-ai-alliance-behavior',
+    'tribes',
+  ],
+  endgame: [
+    'mirv', 'nuke-calculator', 'nuke-flight-trajectory', 'water-nukes',
+    'nuke-barrage-vs-sam-wall', 'nuke-evacuation', 'nuke-alliance-threshold', 'nuke-warning-circles',
+    'nuke-cut-territory-annexation', 'doomsday-clock', 'doomsday-vs-overtime', 'winning-overtime',
+    'post-mirv-recovery', 'mirv-price-ladder', 'ffa-endgame-commit', 'ffa-runaway-leader',
+    'no-mans-land-fallout', 'endgame-win-from-second', 'missile-silo', 'ai-nation-nuke-targeting',
+    'crown-position-mirv-defense', 'doomsday-endgame-recovery', 'doomsday-warship-drain', 'ffa-deterrence-posture',
+    'ffa-focus-crown-endgame', 'mirv-launch-timing-cold-war', 'nuclear-salvo-sizing', 'nuclear-stalemate-breaker',
+    'nuke-defense-protocol', 'nuke-to-ground-transition', 'overtime-yolo-fullsend', 'post-nuclear-port-sustain',
+    'sam-launchers', 'sam-targeting-priority', 'which-nuke-commit', 'win-conditions',
+  ],
+  ranked: [
+    'ranked-1v1', 'ranked-2v2', 'ranked-ffa', 'ranked-mode-rating-system',
+    'ffa-rating-climb', 'ffa-rating-system', 'clan-creation', 'clan-membership',
+    'clan-wars', 'clan-plutonium-payouts', 'clan-top-donors-leaderboard', 'clan-treasury-donations',
+  ],
+  profile: [
+    'openfront-public-profile-privacy', 'trusted-accounts', 'player-levels-xp-prestige', 'caps-vs-plutonium',
+    'ofstats-read-your-stats', 'replay-review', 'seekable-replay-viewer', 'replay-takeover',
+    'live-spectator-mode', 'singleplayer-save-share',
+  ],
+} satisfies Record<keyof typeof topics, string[]>;
 
 const labels = copy[lang];
 const formatDate = (date: Date) => new Intl.DateTimeFormat(getIntlLocale(lang), { dateStyle: 'medium' }).format(date);
 const bySlug = new Map(guides.map((guide) => [stripLangPrefix(guide.slug), guide]));
 const assignedSlugs = new Set<string>(Object.values(groupSlugs).flat());
 const ungroupedGuides = guides.filter((guide) => !assignedSlugs.has(stripLangPrefix(guide.slug)));
-const groups = (Object.keys(groupSlugs) as Array<keyof typeof groupSlugs>).map((key) => ({
-  key,
-  title: labels.groups[key][0],
-  description: labels.groups[key][1],
-  guides: key === 'other'
-    ? ungroupedGuides
-    : groupSlugs[key].map((slug) => bySlug.get(slug)).filter((guide): guide is CollectionEntry<'guides'> => Boolean(guide)),
+const groups = (Object.keys(topics) as Array<keyof typeof topics>).map((key) => ({
+  key: String(key),
+  title: topics[key][lang],
+  guides: groupSlugs[key].map((slug) => bySlug.get(slug)).filter((guide): guide is CollectionEntry<'guides'> => Boolean(guide)),
 })).filter((group) => group.guides.length > 0);
+if (ungroupedGuides.length) groups.push({ key: 'other', title: labels.other, guides: ungroupedGuides });
 ---
 
 <section class="container-wide py-10" aria-labelledby="guide-catalog-title" data-guide-catalog>
@@ -148,9 +178,9 @@ const groups = (Object.keys(groupSlugs) as Array<keyof typeof groupSlugs>).map((
   ) : (
     <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-guide-card-list>
       {groups.map((group) => (
-        <li class="col-span-full mt-6 first:mt-0" data-guide-group={group.key}>
+        <li id={`topic-${group.key}`} class="col-span-full scroll-mt-24 mt-6 first:mt-0" data-guide-group={group.key}>
           <h3 class="text-lg font-semibold text-cannon-400">{group.title}</h3>
-          <p class="mt-1 max-w-3xl text-sm text-iron-400">{group.description}</p>
+          <a href="#guide-topics-title" class="text-sm text-iron-400 hover:underline">↑ {labels.eyebrow}</a>
         </li>
       )).flatMap((heading, index) => {
         const group = groups[index];

@@ -1,0 +1,25 @@
+---
+import { getLangFromUrl, getIntlLocale } from '../i18n';
+import { rail } from '../i18n/rail';
+const lang = getLangFromUrl(Astro.url);
+const info = rail[lang];
+const number = new Intl.NumberFormat(getIntlLocale(lang));
+const prefix = `${import.meta.env.BASE_URL}${lang === 'en' ? '' : `${lang}/`}`;
+const { mode } = Astro.props as { mode: 'database' | 'structures' | 'economy' | 'trains' };
+---
+{mode !== 'trains' && <span>{info.lead} </span>}
+<a class="text-cannon-400 underline" data-rail-guide href={`${prefix}guides/what-do-factories-do/`}>{info.link}</a>
+{(mode === 'trains' || mode === 'structures') && <>
+  <p>{info.cost}</p>
+  <p>{info.track}</p>
+  <p>{info.fix}</p>
+</>}
+{(mode === 'trains' || mode === 'economy') && <>
+  <table>
+    <thead><tr><th scope="col">{info.stop}</th><th scope="col">{info.gold}</th></tr></thead>
+    <tbody>
+      {info.owners.map((label, i) => <tr><th scope="row">{label}</th><td>{number.format([10000, 25000, 35000, 0][i])}</td></tr>)}
+    </tbody>
+  </table>
+  <p>{info.share}</p>
+</>}

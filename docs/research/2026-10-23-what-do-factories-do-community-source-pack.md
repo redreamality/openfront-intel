@@ -7,6 +7,14 @@
 
 ## Official first-hand sources
 
+### Maintenance check · 2026-12-22
+
+The [v0.38.3 release](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.38.3) resolves to `0fa969729af9571dd620aa9e5018b37f72a46063`. This check supersedes the original spawn denominator in the research below.
+
+- [EngineConfig](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.3/packages/engine/src/configuration/EngineConfig.ts): `((L + 20) * 165) / 21` before train saturation, the small-economy boost and rounding. The first level gets a 1.5 multiplier; the boost fades to 1 at six. Factory and Port levels share the cost ladder. The 1M price ceiling does not cap levels.
+- [TrainStationExecution](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.3/packages/engine/src/execution/TrainStationExecution.ts) checks a ten-tick cooldown, cluster eligibility and per-level trials. [TrainStation](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.3/packages/engine/src/game/TrainStation.ts) credits each distinct owner on City and Port stops; the Factory handler pays nothing.
+- [Config](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.3/packages/engine-lib/src/configuration/Config.ts) sets a 110-tile search radius and normal 20/50 tick build times. [RailNetworkImpl](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.3/packages/engine/src/game/RailNetworkImpl.ts) skips direct neighbours at or below 15 tiles and requires a valid path shorter than `110 × 1.4142`. The 40-tile example assumes the preview confirms a connection.
+
 ### 1. v0.35.0 formal Release notes (official)
 - URL: https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.35.0
 - Title: v0.35.0 (Trains) release notes

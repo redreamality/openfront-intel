@@ -4,6 +4,35 @@ import { latestOpenFrontRelease } from '../src/config/openfront-release';
 for (const lang of ['en', 'zh', 'fr', 'de', 'nl']) {
   const prefix = lang === 'en' ? '' : `/${lang}`;
 
+  test(`factory topics[${lang}] lead from home to the rail guide and back from references`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${prefix}/`, { waitUntil: 'domcontentloaded' });
+    const topics = page.locator('[data-guide-topics]');
+    await expect(topics.locator('[data-featured-guide-link][data-placement="header"]')).toHaveAttribute('href', `${prefix}/guides/what-do-factories-do/`);
+    await expect(topics.locator('[data-featured-guide-link][data-placement="card"]')).toHaveCount(0);
+    await expect(topics.locator('[data-featured-guide-link][data-placement="footer"]')).toHaveCount(0);
+    const destinations = await topics.locator('a[href*="#topic-"]').evaluateAll(nodes => nodes.map(node => (node as HTMLAnchorElement).hash));
+    await topics.locator('a[href$="#topic-factories"]').click();
+    await expect(page).toHaveURL(`${prefix}/guides/#topic-factories`);
+    await expect(page.locator('#topic-factories')).toBeInViewport();
+    for (const id of destinations) await expect(page.locator(id)).toHaveCount(1);
+    const catalog = page.locator('[data-guide-card] a');
+    const urls = await catalog.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
+    expect(new Set(urls).size).toBe(urls.length);
+    const links = page.locator('[data-guide-card][data-guide-group="factories"] a');
+    for (const slug of ['what-do-factories-do', 'how-many-factories', 'factory-upgrades', 'train-network']) {
+      await expect(page.locator(`[data-guide-card][data-guide-group="factories"] a[href="${prefix}/guides/${slug}/"]`)).toHaveCount(1);
+    }
+    await links.first().click();
+    await expect(page).toHaveURL(`${prefix}/guides/what-do-factories-do/`);
+    const facts = await page.locator('[data-factory-facts] dd').allTextContents();
+    expect(facts.map(text => text.replace(/\D/g, ''))).toEqual(['125000', '110', '10000']);
+    for (const route of ['database/structures', 'mechanics/economy', 'mechanics/structures', 'mechanics/trains']) {
+      await page.goto(`${prefix}/${route}/`, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('[data-rail-guide]')).toHaveAttribute('href', `${prefix}/guides/what-do-factories-do/`);
+    }
+  });
+
   test(`factory answer[${lang}] explains the route and opens the local decision guides`, async ({ page }) => {
     await page.goto(`${prefix}/database/units/`, { waitUntil: 'domcontentloaded' });
     const entry = page.locator('#u-Factory [data-factory-answer-link]');
