@@ -1,0 +1,35 @@
+---
+import { getLangFromUrl } from '../i18n';
+import { featuredGuide, topics } from '../config/guide-topics';
+import { rail } from '../i18n/rail';
+
+const lang = getLangFromUrl(Astro.url);
+const prefix = lang === 'en' ? '' : `${lang}/`;
+const base = `${import.meta.env.BASE_URL}${prefix}guides/`;
+const title = { en: 'Guides by topic', zh: '按主题找攻略', fr: 'Guides par thème', de: 'Anleitungen nach Thema', nl: 'Gidsen per onderwerp' }[lang];
+const featuredHref = `${base}${featuredGuide.slug}/`;
+---
+<nav class="container-wide py-6" data-guide-topics aria-labelledby="guide-topics-title">
+  <div class="flex flex-wrap items-baseline justify-between gap-3">
+    <h2 id="guide-topics-title" class="text-xl font-semibold text-iron-50">{title}</h2>
+    {featuredGuide.placement === 'header' && (
+      <a data-featured-guide-link data-placement="header" href={featuredHref} class="text-cannon-400 hover:underline">{rail[lang].link} →</a>
+    )}
+  </div>
+  <ul class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+    {featuredGuide.placement === 'card' && (
+      <li class="col-span-2 sm:col-span-1">
+        <a data-featured-guide-link data-placement="card" href={featuredHref} class="flex h-full items-center justify-between gap-2 rounded-lg border border-cannon-600 bg-iron-900 px-3 py-3 text-sm text-cannon-400 hover:border-cannon-400">
+          {rail[lang].link}<span aria-hidden="true">→</span>
+        </a>
+      </li>
+    )}
+    {Object.entries(topics).map(([key, names]) => (
+      <li><a class="flex h-full items-center justify-between gap-2 rounded-lg border border-iron-700 bg-iron-900 px-3 py-3 text-sm text-iron-100 hover:border-cannon-500 hover:text-cannon-400"
+        href={`${base}#topic-${key}`}>{names[lang]}<span aria-hidden="true" class="text-cannon-400">↘</span></a></li>
+    ))}
+  </ul>
+  {featuredGuide.placement === 'footer' && (
+    <a data-featured-guide-link data-placement="footer" href={featuredHref} class="mt-4 inline-block text-cannon-400 hover:underline">{rail[lang].link} →</a>
+  )}
+</nav>

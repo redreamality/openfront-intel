@@ -4,9 +4,11 @@ const languages = ['en', 'fr', 'de', 'nl', 'zh'] as const;
 for (const lang of languages) {
   const prefix = lang === 'en' ? '' : `/${lang}`;
   test(`search recovery ${lang} links factory investment decisions to the basic answer`, async ({ page }) => {
-    for (const slug of ['factory-upgrades', 'port-vs-factory', 'building-timing']) {
+    for (const slug of ['factory-upgrades', 'port-vs-factory', 'building-timing', 'how-many-factories', 'train-network', 'factory-economy-commit', 'frontload-port-factory-investment', 'factory-spawn-curve', 'v035-small-economy-spawn-boost']) {
       await page.goto(`${prefix}/guides/${slug}/`, { waitUntil: 'domcontentloaded' });
-      await page.locator('[data-article-answer-route="factory"] a').click();
+      const routes = page.locator('[data-article-answer-route="factory"]');
+      await expect(routes.locator(`a[href="${prefix}/guides/factory-spawn-curve/"]`)).toHaveCount(slug === 'factory-spawn-curve' ? 0 : 1);
+      await routes.locator(`a[href="${prefix}/guides/what-do-factories-do/"]`).click();
       await expect(page).toHaveURL(new RegExp(`${prefix}/guides/what-do-factories-do/$`));
       await expect(page.locator('[data-factory-answer]')).toBeVisible();
     }

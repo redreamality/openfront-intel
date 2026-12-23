@@ -376,11 +376,11 @@ const UNIT_SNAPSHOT = [
     constructionDuration: 20,
     upgradable: true,
     i18n: {
-      en: { name: 'Factory', role: 'Spawns trains; combines with railways and cities to form a trade network.', costFormula: 'min(1,000,000, 2^n × 125,000) (shares n with Port)', notes: ['Train spawn rate (factories+10) × 15 ticks', 'Builds railway loops'] },
-      zh: { name: '工厂', role: '生成火车,搭配铁路与城市形成贸易网。', costFormula: 'min(1,000,000, 2^n × 125,000)(与港口共享 n)', notes: ['火车生成率 (factories+10) × 15 tick', '可建造铁路环路'] },
-      fr: { name: 'Usine', role: 'Génère des trains ; combinée aux rails et aux villes forme un réseau commercial.', costFormula: 'min(1 000 000, 2^n × 125 000) (partage n avec Port)', notes: ["Taux d'apparition des trains (usines+10) × 15 ticks", 'Construit des boucles ferroviaires'] },
-      de: { name: 'Fabrik', role: 'Erzeugt Züge; bildet mit Bahnstrecken und Städten ein Handelsnetz.', costFormula: 'min(1.000.000, 2^n × 125.000) (teilt n mit Hafen)', notes: ['Zug-Spawn-Rate (Fabriken+10) × 15 Ticks', 'Baut Eisenbahnschleifen'] },
-      nl: { name: 'Fabriek', role: 'Genereert treinen; combineert met spoorwegen en steden tot een handelsnetwerk.', costFormula: 'min(1.000.000, 2^n × 125.000) (deelt n met Haven)', notes: ['Trein-spawn-rate (fabrieken+10) × 15 ticks', 'Bouwt spoorwegcircuits'] },
+      en: { name: 'Factory', role: 'Sends trains to connected cities and ports.', costFormula: 'min(1,000,000, 2^n × 125,000) (shares n with Port)', notes: ['Each level adds a departure chance', 'Factory stops pay no gold'] },
+      zh: { name: '工厂', role: '向铁路相连的城市和港口派出火车。', costFormula: 'min(1,000,000, 2^n × 125,000)(与港口共享 n)', notes: ['每级增加一次发车机会', '停靠工厂不产生金币'] },
+      fr: { name: 'Usine', role: 'Envoie des trains vers les villes et ports reliés.', costFormula: 'min(1 000 000, 2^n × 125 000) (partage n avec Port)', notes: ['Chaque niveau ajoute une chance de départ', 'Un arrêt en usine ne rapporte rien'] },
+      de: { name: 'Fabrik', role: 'Schickt Züge zu angeschlossenen Städten und Häfen.', costFormula: 'min(1.000.000, 2^n × 125.000) (teilt n mit Hafen)', notes: ['Jede Stufe bringt eine weitere Abfahrtschance', 'Fabrikhalte bringen kein Gold'] },
+      nl: { name: 'Fabriek', role: 'Stuurt treinen naar aangesloten steden en havens.', costFormula: 'min(1.000.000, 2^n × 125.000) (deelt n met Haven)', notes: ['Elk niveau geeft een extra vertrekkans', 'Een stop bij een fabriek levert geen goud op'] },
     },
   },
   {
