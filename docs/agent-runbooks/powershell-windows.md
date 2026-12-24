@@ -1,5 +1,9 @@
 # PowerShell 与 Windows runbook
 
+- 2026-12-25 复发：`gh pr create` 的单引号正文含弯撇号时命令未执行。先查精确 head 无 PR，再把正文写入 UTF-8 文件，用 `--body-file` 创建。
+
+- 2026-12-25：向 `rg` 传入含花括号或星号的路径未展开，改用真实目录和 `-g`。隔离 worktree 默认兄弟目录也没有 `gsc-cli`，显式设置本机已有的 `GSC_CLI_DIR` 后 OAuth 拉取成功。
+
 - 2026-12-23 复发：本机没有 GNU `cut`。限制搜索行宽用 `rg --max-columns 160 --max-columns-preview`，只看路径用 `rg -l`。
 - 同轮 `rg scripts/audit*` 再次触发错误 123，改用 `rg ... scripts -g 'audit*content*.mjs'`。What's New 的内部条目是 JSON，限定 Markdown 会漏掉全部条目。
 - **2026-12-22 工厂机制核验**：`Select-Object -Index (222..278),(388..407)` 生成嵌套数组，无法转换为整数索引。用 `-Index ((222..278)+(388..407))` 合并区间。v0.38.3 的旧 `src/core` 路径无匹配时，先从 tag 树定位 `packages/engine` 与 `packages/engine-lib`。
