@@ -1,5 +1,9 @@
 # 构建、Astro 与 Playwright runbook
 
+- 2026-12-25：五语探针整页计数 `hreflang` 得到 11，包含语言选择器的 5 个锚点。只数 `<link rel="alternate" hreflang=…>`，核对五语与 x-default 共 6 个。SEO `--verbose` 与同基线对照均为 145 个截断标题、2 个多 H1、88 个重定向引用，无新增。
+
+- 2026-12-25：并行对照构建通过 junction 共享 `node_modules` 时，Astro 重命名 `.astro/data-store.json.tmp` 报 EPERM。对照目录单独执行 `pnpm install --frozen-lockfile`，让两次构建各用自己的写缓存。
+
 - 2026-12-23 复核：待生产构建完全结束再读 dist；本轮完整 SEO 诊断与既有 235 项逐行一致。无上游目录时 v35 内嵌清单为 119 项，跟踪快照为 132 项，地图页测试按实际构建产物核对分类总数，勿将其当作最新大厅地图总数。
 - **2026-12-22 攻略分类**：`GuideTopics.astro` 的语言前缀嵌套在带 `guides/` 后缀的模板内时，Astro 在 frontmatter 末尾报 TS1109，构建继而在 `<nav class>` 报 `Expected ">"`。把语言前缀先赋给独立变量后组件编译和 `pnpm check` 通过。构建过程中 `dist` 可能尚不存在，须等预览启动再检查 HTML。核对工具源码时将目录 `node_modules/astro/dist/cli` 与 `-g '*.js'` 分开传给 `rg`，不要给位置参数加 `preview*`。
 
