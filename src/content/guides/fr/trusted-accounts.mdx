@@ -1,8 +1,8 @@
 ---
 title: "Comptes de confiance : que signifie le cadenas sur le bouton Rangé et comment le débloquer"
-description: "Ce qu'est un compte de confiance dans OpenFront après la v0.35, pourquoi le bouton Rangé affiche un cadenas, comment obtenir la confiance en jouant plus de parties publiques ou par n'importe quel achat, la différence entre le cadenas de confiance et la limite de parties gratuites, et quelles récompenses le cadenas retient aussi."
+description: "Compte de confiance, salon restreint ou quota quotidien épuisé : distinguez les messages sur le site et sur CrazyGames."
 pubDate: 2026-10-22
-updatedDate: 2026-12-18
+updatedDate: 2026-12-26
 version: v0.35.2
 releaseStatus: released
 category: "Notes de version"
@@ -13,14 +13,14 @@ tags:
   - anti-abus
   - guide
 sitemap: true
-freshnessSummary: "Vérifié sur la version stable v0.35.2 (commit de tag 08b63c054897c030e6516e0731ab7cc62b2998b7, publiée le 2026-10-17). Release v0.35.0, texte original : « Ranked now needs a trusted account », « Ranked is limited to trusted accounts, with lock icons on the Ranked button and modal », « Level Plutonium is held until your account is trusted ». Sources du tag v0.35.2 : resources/lang/en.json (section matchmaking_modal) avec not_trusted « Ranked is limited to trusted accounts. », not_trusted_info « Your account becomes trusted after you play more public games, or right away with any purchase. », not_trusted_info_crazygames « Your account becomes trusted after you play more public games. », limit_reached « You're out of free ranked matches. » et limit_reached_info « Free matches refill daily. Subscribe for unlimited ranked play. » ; CloseCodes.ts définit NotTrusted : 4103 ; tests/client/Matchmaking.test.ts confirme que le client file la file quelle que soit la fiabilité affichée, et que le code de fermeture 4103 déclenche la modale non- fiable et arrête les re-tentatives."
+freshnessSummary: "v38.5 · Si seul un salon exige ce statut, changez de salon. Si vos parties classées gratuites sont épuisées, attendez le renouvellement quotidien. Actualiser un portail conserve le compte invité sans lui donner ce statut. Les guerres de clans ont quitté le mode classé. Les exemples ci-dessous datent de la v0.35.2."
 ---
 
-**[v38.0](/fr/changelog/v38/)** La file Clan Wars et le bouton pour rejouer ont disparu. Parties, cotes et statistiques restent disponibles. Les indications sur cette file décrivent les anciennes règles.
+**Mode classé verrouillé ? Connectez-vous et jouez davantage de parties publiques avec le même compte. Aucun nombre précis n’est annoncé. Sur le site, tout achat accorde aussi immédiatement le statut de confiance. CrazyGames conseille de jouer davantage.**
 
-**Réponse directe.** Un compte de confiance est simplement un compte que le jeu considère comme un joueur humain réel et persistant, plutôt qu'un compte jetable. Depuis la v0.35, toutes les files de rangement (1v1, 2v2, FFA, Clan Wars) nécessitent un statut de confiance, et le Plutonium de niveau est retenu jusqu'à ce que le compte soit fiable. La confiance s'obtient en jouant plus de parties publiques (pas de nombre publié) ou, sur la version web, immédiatement par n'importe quel achat. Le cadenas sur le bouton n'est ni une bannissement ni un bug.
+[v38.5](/fr/changelog/v38/) · Si seul un salon exige ce statut, changez de salon. Si vos parties classées gratuites sont épuisées, attendez le renouvellement quotidien. Actualiser un portail conserve le compte invité sans lui donner ce statut. Les guerres de clans ont quitté le mode classé. Les exemples ci-dessous datent de la v0.35.2.
 
-La v0.35 a redessiné la forme de l'échelle de rang, et la nouvelle file est venue avec un nouveau seuil : un petit cadenas sur le bouton Rangé, et une modale de matchmaking qui explique que le rang est réservé aux comptes de confiance. Si vous avez vu ce message, ce guide est la réponse première main. Il couvre ce que « de confiance » signifie réellement, ce que le seuil bloque exactement (et ce qu'il ne bloque pas), les deux voies pour l'obtenir, pourquoi le jeu ne publie jamais le nombre de la première voie, ce que chaque phrase de la modale signale comme solution correcte, comment le cadenas s'exécute en profondeur, deux scénarios chiffrés avec un cadre de décision, les modes d'échec qui gaspillent du temps réel et leurs parades, et comment adapter votre plan selon la plateforme, le mode et la carte. Chaque règle et chaque nombre est ancré sur la version stable `v0.35.2` et le code source de son tag ; si votre client diverge, la Release officielle plus récente est l'autorité à consulter. Les règles de ladder communes aux quatre files de rangement — ELO, parties gratuites quotidiennes, protection de classement — figurent dans [Mode de rang et système de classement](/fr/guides/ranked-mode-rating-system/).
+[Modes classés et cotes](/fr/guides/ranked-mode-rating-system/)
 
 ## Ancien exemple: Ce qu'est un compte de confiance et pourquoi la v0.35 a ajouté le seuil
 

@@ -1,8 +1,8 @@
 ---
 title: "可信账户：Ranked 按钮上的锁代表什么，以及如何解锁"
-description: "v0.35 之后 OpenFront 中可信账户的含义，Ranked 按钮出现锁的原因，如何通过多打公开比赛或任意一笔购买获得信任，信任锁与免费场次限制的区别，以及信任还锁住了哪些奖励。"
+description: "分清排位锁、大厅限制和每日免费次数用尽，按官网或 CrazyGames 的提示选择下一步。"
 pubDate: 2026-10-22
-updatedDate: 2026-12-18
+updatedDate: 2026-12-26
 version: v0.35.2
 releaseStatus: released
 category: "版本笔记"
@@ -13,14 +13,14 @@ tags:
   - 反滥用
   - 攻略
 sitemap: true
-freshnessSummary: "在稳定版 v0.35.2（tag 提交 08b63c054897c030e6516e0731ab7cc62b2998b7，发布于 2026-10-17）上核验。v0.35.0 发布说明原文：'Ranked now needs a trusted account'、'Ranked is limited to trusted accounts, with lock icons on the Ranked button and modal'、'Level Plutonium is held until your account is trusted'。v0.35.2 tag 源码 resources/lang/en.json 的 matchmaking_modal 段落给出玩家可见原文：not_trusted 'Ranked is limited to trusted accounts.'、not_trusted_info 'Your account becomes trusted after you play more public games, or right away with any purchase.'、not_trusted_info_crazygames 'Your account becomes trusted after you play more public games.'、limit_reached 'You're out of free ranked matches.' 配 limit_reached_info 'Free matches refill daily. Subscribe for unlimited ranked play.'。CloseCodes.ts 定义 NotTrusted: 4103；tests/client/Matchmaking.test.ts 确认客户端无论信任等级都会入队，4103 服务端关闭码驱动不可信弹窗且停止重连。"
+freshnessSummary: "v38.5 · 如果只是某个大厅要求可信账户，换一个大厅就能继续玩。免费排位次数用完要等每日补充。游戏平台刷新后会保留访客账户，但刷新不会获得可信状态。氏族战已退出排位，下文示例记录的是 v0.35.2 的旧规则。"
 ---
 
-**[v38.0](/zh/changelog/v38/)** 排位菜单已移除氏族战，赛后也不能直接再来一局。旧比赛、评分和统计仍在。下文涉及氏族战排队的说明仅适用于旧版。
+**排位按钮有锁？先登录，再用同一个账户多打公开局。游戏没有公布固定场次。官网也可以通过任意一笔购买立即取得可信状态，CrazyGames 则提示继续打公开局。**
 
-**直接答案。** 可信账户是游戏判定"不是弃号"的普通账户：自 v0.35 起，所有排位队列（1v1、2v2、FFA、Clan Wars）都需要可信状态，等级钚（Level Plutonium）奖励也要等可信之后才发放。多打公开比赛即可获得信任（公开数字没有），或在网页版通过任意一笔购买立刻获得。按钮上的锁既不是封禁也不是 bug。
+[v38.5](/zh/changelog/v38/) · 如果只是某个大厅要求可信账户，换一个大厅就能继续玩。免费排位次数用完要等每日补充。游戏平台刷新后会保留访客账户，但刷新不会获得可信状态。氏族战已退出排位，下文示例记录的是 v0.35.2 的旧规则。
 
-v0.35 改写了排位天梯的形状，新队列随新门槛一起到来：Ranked 按钮上出现一个小锁，匹配弹窗告诉你排位只对可信账户开放。如果你见过这句提示，这篇攻略就是它的第一手答案。它覆盖"可信"到底指什么、这个门槛具体挡住什么（以及不挡什么）、获得信任的两条路、为什么游戏从不公布第一条路的数字、弹窗里每一句提示分别指向哪个正确的解决办法、锁在底层是如何执行的、两个带明确数字与局势的场景与决策框架、浪费真实时间的失败模式及对应反制，以及如何按平台、模式与地图调整计划。这里的每条规则与数字都以稳定版 `v0.35.2` 及其 tag 源码为锚；如果你的客户端数值不同，更新的官方 Release 才是该对照的对象。四条排位队列共用的天梯规则——ELO、每日免费场次、评级保护——见 [排位模式与评级体系](/zh/guides/ranked-mode-rating-system/)。
+[排位模式与评级体系](/zh/guides/ranked-mode-rating-system/)
 
 ## 旧版示例: 可信账户是什么，以及 v0.35 为什么加这道门槛
 

@@ -1,5 +1,7 @@
 # PowerShell 与 Windows runbook
 
+- 2026-12-26 复发：PowerShell 不展开花括号路径，`cut` 也不可用。用 `rg` 搜真实目录并以 `-g` 限文件，截短用 `Substring`。`whatsNew` 是扁平 JSON 目录。GSC 默认只有 7 天，28 天报告显式传 `--days 28` 并核对起止日。
+
 - 2026-12-25 复发：`gh pr create` 的单引号正文含弯撇号时命令未执行。先查精确 head 无 PR，再把正文写入 UTF-8 文件，用 `--body-file` 创建。
 
 - 2026-12-25：向 `rg` 传入含花括号或星号的路径未展开，改用真实目录和 `-g`。隔离 worktree 默认兄弟目录也没有 `gsc-cli`，显式设置本机已有的 `GSC_CLI_DIR` 后 OAuth 拉取成功。

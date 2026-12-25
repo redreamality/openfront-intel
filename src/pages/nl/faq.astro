@@ -17,27 +17,29 @@ const faqs: Faq[] = [
   },
   {
     q: 'Kan ik spelen zonder account?',
-    a: 'Ja. Een account dient vooral om je statistieken, skins en alliantiegeschiedenis te bewaren. Anonieme spelers kunnen gewoon openbare lobbies betreden.',
+    a: "Ja, als gast. Sinds v38.5 blijft je gastaccount op spelportalen behouden als je de pagina vernieuwt. Vereist een lobby een vertrouwd account, kies dan een andere. Log eerst in voor een klassementswedstrijd.",
+    href: '/nl/guides/trusted-accounts/',
+    linkLabel: "Waarom zit er een slot op Ranked?",
   },
   {
     q: 'Waar draait de aanvals- en verdedigingsberekening eigenlijk?',
-    a: 'De kernsimulatie van het spel draait in de browser van iedere speler (Core is een deterministische TypeScript-simulatie in een Web Worker). De server verzamelt alleen Intents per tick en broadcast Turns — daarom verloopt het spel zo vloeiend, maar gebeurt er soms een desync-correctie.',
+    a: "Je browser simuleert het gevecht. De server geeft de opdrachten van de spelers per beurt door. Als je opnieuw verbinding maakt, moet je simulatie soms even bijlopen.",
   },
   {
     q: 'Waarom spawnen mijn handelsschepen niet?',
-    a: 'In v32 ligt het middelpunt van de handelsschip-onderdrukking bij 400 actieve schepen. Een grotere vloot verlaagt de spawnkans nog steeds, en veel handelsweigeringen vertragen je verder. Verbeter eerst routes en bestaande Ports.',
+    a: "Controleer eerst of je een handelspartner over zee kunt bereiken. Hoe meer handelsschepen er in het hele spel varen, hoe minder vaak er nieuwe vertrekken. Bij 330 schepen halveert de belangrijkste factor voor vertrek. Dat is geen maximum.",
   },
   {
     q: 'Kan ik een MIRV onderscheppen?',
-    a: 'Ja, na de splitsing. In v33.1 vliegt elke MIRV-kernkop als een normale nuke en kan SAM die met de gewone baan- en tijdcontrole kiezen. De drager is vóór de splitsing geen doel en de MIRV-lancering zet de Missile Silo op cooldown. Overlap SAMs, bewaar gereedstaande schoten en spreid belangrijke gebouwen.',
+    a: "Pas na de splitsing. Een SAM kan afzonderlijke kernkoppen onderscheppen als de baan en de resterende tijd dat toelaten. Houd schoten achter de hand en verspreid belangrijke gebouwen. Eén treffer stopt niet het hele salvo.",
   },
   {
     q: 'Waarom word ik meteen aangevallen na verraad?',
-    a: 'Verraad zet je in de traitor-status: verdediging ×0,5, snelheid ×0,8, gedurende 30 seconden. Daarnaast wordt automatisch een embargo tegen je vorige bondgenoot ingesteld. Als je niet binnen 30 seconden een beslissende slag kunt toebrengen, schaadt verraad jezelf doorgaans meer.',
+    a: "Verbreek je een bondgenootschap met een speler die nog verbonden is en geen verrader is, dan krijg je 30 seconden lang het verradersmerk. Vijanden veroveren je land sneller en verliezen minder troepen. Kijk eerst naar je andere grenzen.",
   },
   {
     q: 'Tot welk niveau kunnen steden worden geüpgraded?',
-    a: 'Sinds v24 ondersteunen City / Port / SAM / Silo alle 4 upgrade-niveaus. City geeft +250.000 troops-limiet per niveau, oftewel maximaal +1.000.000 over 4 niveaus.',
+    a: "Niveau 4 is niet het maximum. Elk voltooid stadsniveau verhoogt je normale troepenlimiet met 250.000. Op niveau 5 is dat in totaal 1.250.000 extra. Je krijgt die troepen niet meteen.",
   },
   {
     q: 'Kan ik de standaardinstellingen wijzigen?',
@@ -47,7 +49,7 @@ const faqs: Faq[] = [
   },
   {
     q: 'Zijn de gegevens op deze site betrouwbaar?',
-    a: 'Alle waarden worden via scripts/extract-game-data.mjs uit de OpenFrontIO-broncode (src/core/configuration/Config.ts, src/core/game/Game.ts, resources/maps) opgehaald. De "laatst bijgewerkt"-datum en het OpenFrontIO-versienummer worden onderaan de databasepagina getoond.',
+    a: "De database toont de stand van v35. Bekijk de versienotities voor latere wijzigingen en controleer de instellingen van je lobby.",
   },
 ];
 ---

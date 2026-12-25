@@ -1,8 +1,8 @@
 ---
 title: "Vertrauenswürdige Accounts: Was das Schloss am Ranked-Button bedeutet und wie man es öffnet"
-description: "Was ein vertrauenswürdiger Account in OpenFront seit v0.35 ist, warum der Ranked-Button ein Schloss zeigt, wie man Vertrauen über mehr öffentliche Spiele oder einen Kauf erhält, der Unterschied zwischen dem Vertrauens-Schloss und dem Limit kostenloser Matches, und welche Belohnungen das Schloss zusätzlich zurückhält."
+description: "Ranglistensperre, eingeschränkte Lobby oder Tageslimit? So erkennst du auf der Website und bei CrazyGames, was du tun kannst."
 pubDate: 2026-10-22
-updatedDate: 2026-12-18
+updatedDate: 2026-12-26
 version: v0.35.2
 releaseStatus: released
 category: "Versionsnotizen"
@@ -13,14 +13,14 @@ tags:
   - missbrauchsschutz
   - guide
 sitemap: true
-freshnessSummary: "Prüfversion v0.35.2 (Tag-Commit 08b63c054897c030e6516e0731ab7cc62b2998b7, veröffentlicht 2026-10-17). Release v0.35.0, Originaltext: „Ranked now needs a trusted account”, „Ranked is limited to trusted accounts, with lock icons on the Ranked button and modal”, „Level Plutonium is held until your account is trusted”. Quellen des Tags v0.35.2: resources/lang/en.json (Abschnitt matchmaking_modal) mit not_trusted „Ranked is limited to trusted accounts.”, not_trusted_info „Your account becomes trusted after you play more public games, or right away with any purchase.”, not_trusted_info_crazygames „Your account becomes trusted after you play more public games.”, limit_reached „You're out of free ranked matches.” und limit_reached_info „Free matches refill daily. Subscribe for unlimited ranked play.”; CloseCodes.ts definiert NotTrusted: 4103; tests/client/Matchmaking.test.ts bestätigt, dass der Client unabhängig vom angezeigten Vertrauensstand in die Warteschlange einreicht und dass der Abschlusscode 4103 den Nicht-Vertrauens-Popup öffnet und erneute Versuche stoppt."
+freshnessSummary: "v38.5 · Verlangt nur eine Lobby diesen Status, wechsle die Lobby. Sind deine kostenlosen Ranglistenspiele aufgebraucht, warte auf die tägliche Auffüllung. Neuladen erhält auf Portalen dein Gastkonto, gibt dir aber keinen Vertrauensstatus. Clankriege sind aus der Rangliste verschwunden. Die folgenden Beispiele zeigen v0.35.2."
 ---
 
-**[v38.0](/de/changelog/v38/)** Clan Wars fehlt im Ranglistenmenü und die Schaltfläche zum Weiterspielen entfällt. Partien, Wertungen und Statistiken bleiben. Die Hinweise zu dieser Warteschlange gelten für frühere Versionen.
+**Rangliste gesperrt? Melde dich an und spiele mit demselben Konto weitere öffentliche Partien. Eine feste Anzahl nennt das Spiel nicht. Auf der Website erhältst du den Vertrauensstatus auch sofort mit jedem Kauf. CrazyGames verweist auf weitere Spiele.**
 
-**Direkte Antwort.** Ein vertrauenswürdiger Account ist einfach ein Account, den das Spiel als anhaltenden, realen menschlichen Spieler erkennt statt als Wegwerf-Account. Seit v0.35 brauchen alle Ranglisten-Warteschlangen (1v1, 2v2, FFA, Clan Wars) den Vertrauens-Status, und das Level-Plutonium wird zurückgehalten, bis der Account vertrauenswürdig ist. Vertrauen erhält man, indem man mehr öffentliche Spiele spielt (die Zahl ist nicht öffentlich) oder auf der Web-Version sofort durch einen Kauf. Das Schloss am Button ist weder ein Ban noch ein Bug.
+[v38.5](/de/changelog/v38/) · Verlangt nur eine Lobby diesen Status, wechsle die Lobby. Sind deine kostenlosen Ranglistenspiele aufgebraucht, warte auf die tägliche Auffüllung. Neuladen erhält auf Portalen dein Gastkonto, gibt dir aber keinen Vertrauensstatus. Clankriege sind aus der Rangliste verschwunden. Die folgenden Beispiele zeigen v0.35.2.
 
-v0.35 hat die Form der Rangliste neu gezeichnet, und die neue Warteschlange kam mit einem neuen Schwellwert: ein kleines Schloss am Ranked-Button und ein Matchmaking-Popup, das erklärt, dass Ranglisten nur für vertrauenswürdige Accounts offen sind. Wenn du diese Nachricht gesehen hast, dann ist dieser Guide die Antwort aus erster Hand. Er deckt ab, was „vertrauenswürdig" tatsächlich bedeutet, was die Schwelle genau blockiert (und was nicht), die zwei Wege, um Vertrauen zu bekommen, warum das Spiel die Zahl des ersten Wegs nie veröffentlicht, was jeder Satz im Popup als richtige Lösung signalisiert, wie das Schloss unter der Haube durchgesetzt wird, zwei quantifizierte Szenarien mit einem Entscheidungsrahmen, die Fehlmuster, die echte Zeit kosten und ihre Paraden, und wie man den Plan nach Plattform, Modus und Karte anpasst. Jede Regel und Zahl ist an die stabile Version `v0.35.2` und den Quellcode ihres Tags angelehnt; wenn dein Client abweicht, ist die neuere offizielle Release die zu beratende Autorität. Die gemeinsamen Ranglistenregeln für alle vier Warteschlangen — ELO, tägliche kostenlose Matches, Schutz des Rangs — stehen in [Ranglistenmodus und Bewertungssystem](/de/guides/ranked-mode-rating-system/).
+[Ranglisten und Wertungen](/de/guides/ranked-mode-rating-system/)
 
 ## Früheres Beispiel: Was ein vertrauenswürdiger Account ist und warum v0.35 die Schwelle hinzugefügt hat
 
