@@ -17,27 +17,29 @@ const faqs: Faq[] = [
   },
   {
     q: 'Can I play without an account?',
-    a: 'Yes. Accounts are mainly for preserving stats, skins, and alliance history. Anonymous players can join public lobbies normally.',
+    a: "You can play as a guest. On game portals, reloading keeps your guest account in v38.5. If a lobby requires trust, choose another one. For ranked play, sign in first.",
+    href: '/guides/trusted-accounts/',
+    linkLabel: "Why is Ranked locked?",
   },
   {
     q: 'Where does combat calculation run?',
-    a: 'Core simulation runs in each player\'s browser (deterministic TypeScript in Web Worker). Server only collects Intents and broadcasts Turns each tick—this is why games are smooth but occasionally have desync corrections.',
+    a: "Your browser simulates the battle locally. The server sends the players’ orders in turns, so the picture you see can lag behind while you reconnect.",
   },
   {
     q: 'Why can\'t I spawn trade ships?',
-    a: 'v32 centers trade-ship spawn suppression at 400 active ships. More ships still mean lower spawn probability, and the "embargo mercy timer" also slows players who reject trades. Improve route quality and existing Ports before adding more weak routes.',
+    a: "Check for a reachable trading partner first. The more trade ships already afloat across the match, the harder it gets to spawn another. At 330 ships the main spawn factor is halved. That is not a hard limit.",
   },
   {
     q: 'Can I intercept MIRV?',
-    a: 'Yes, after separation. In v33.1, each MIRV warhead flies as a normal nuke and SAM can target it through the usual trajectory and timing check. The carrier is not targeted before it splits, and the MIRV launch puts its Missile Silo on cooldown. Overlap SAMs, preserve ready shots, and spread critical assets.',
+    a: "Only after it splits. A SAM can target individual warheads if their paths and timing allow. Keep shots ready and spread out key buildings: one interception does not stop the whole volley.",
   },
   {
     q: 'Why did I get crushed after betraying my ally?',
-    a: 'Betrayal puts you in traitor state: defense ×0.5, speed ×0.8, lasts 30 seconds. Also auto-triggers embargo from former ally. Unless you can finish the kill in 30 seconds, betrayal usually hurts you more.',
+    a: "Break an alliance with a connected ally who is not a traitor and you are marked for 30 seconds. During that time enemies lose fewer troops and take your land faster. Check your other borders before breaking the pact.",
   },
   {
     q: 'How many levels can a City have?',
-    a: 'v24: City/Port/SAM/Silo all support 4 upgrade levels. City gives +250,000 troop cap per level, max +1,000,000 at level 4.',
+    a: "Level 4 is not a cap. Each completed City level adds 250,000 to your normal troop capacity. Level 5 adds 1,250,000 in total. That is room for troops, not instant reinforcements.",
   },
   {
     q: 'Can I change default settings?',
@@ -47,7 +49,7 @@ const faqs: Faq[] = [
   },
   {
     q: 'Is this site\'s data reliable?',
-    a: 'All values extracted by scripts/extract-game-data.mjs from OpenFrontIO source (src/core/configuration/Config.ts, src/core/game/Game.ts, resources/maps). Last update time and OpenFrontIO version shown at database page footer.',
+    a: "The database shows a v35 snapshot. For changes since then, check the release notes and the settings in your lobby.",
   },
 ];
 ---

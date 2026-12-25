@@ -1,8 +1,8 @@
 ---
 title: "Trusted Accounts: What the Locked Ranked Button Means and How to Unlock It"
-description: "What a trusted account is in OpenFront after v0.35, why the Ranked button shows a lock, how to earn trust by playing public games or with any purchase, the difference between the trust lock and the free-match limit, and what trust gates beyond ranked play."
+description: "Ranked lock, restricted lobby or daily limit? Identify the message and choose the next step on the website or CrazyGames."
 pubDate: 2026-10-22
-updatedDate: 2026-12-18
+updatedDate: 2026-12-26
 version: v0.35.2
 releaseStatus: released
 category: "Guides"
@@ -13,14 +13,14 @@ tags:
   - anti-abuse
   - strategy
 sitemap: true
-freshnessSummary: "Verified on the stable v0.35.2 release (tag commit 08b63c054897c030e6516e0731ab7cc62b2998b7, published 2026-10-17). The v0.35.0 release body states 'Ranked now needs a trusted account', 'Ranked is limited to trusted accounts, with lock icons on the Ranked button and modal', and 'Level Plutonium is held until your account is trusted'. The v0.35.2 tag source, resources/lang/en.json matchmaking_modal block, carries the exact player-facing copy: not_trusted 'Ranked is limited to trusted accounts.', not_trusted_info 'Your account becomes trusted after you play more public games, or right away with any purchase.', not_trusted_info_crazygames 'Your account becomes trusted after you play more public games.', limit_reached 'You're out of free ranked matches.' with limit_reached_info 'Free matches refill daily. Subscribe for unlimited ranked play.' CloseCodes.ts defines NotTrusted: 4103; tests/client/Matchmaking.test.ts confirms the client queues regardless of tier and the 4103 server close drives the not-trusted modal, which stops reconnecting."
+freshnessSummary: "v38.5 · If only one lobby asks for trust, join another. If you have used up your free ranked matches, wait for the daily refill. Reloading a portal keeps the guest account but does not grant trust. Clan Wars is no longer in Ranked; the examples below describe v0.35.2."
 ---
 
-**[v38.0](/changelog/v38/)** Ranked no longer offers Clan Wars or Play Again for that mode. Your games, ratings and stats remain. The queue instructions below describe the old rules.
+**Ranked locked? Sign in and play more public games on the same account. The game gives no fixed match count. On the website, any purchase also grants trust immediately. CrazyGames directs you to play more games.**
 
-**Direct answer.** A trusted account is a normal account the game has judged not disposable: since v0.35, every ranked queue (1v1, 2v2, FFA, and Clan Wars) requires trust, and the level Plutonium reward track is held until you have it. Earn trust by playing more public games — no public number — or instantly on the website build by making any purchase. The lock icon is neither a ban nor a bug.
+[v38.5](/changelog/v38/) · If only one lobby asks for trust, join another. If you have used up your free ranked matches, wait for the daily refill. Reloading a portal keeps the guest account but does not grant trust. Clan Wars is no longer in Ranked; the examples below describe v0.35.2.
 
-The ranked ladder changed shape in v0.35, and with the new queues came a new gate most players hit within their first week: the Ranked button shows a small lock, and the matchmaking modal tells you that ranked play is limited to trusted accounts. If you have ever seen that line, this guide is the primary answer. It covers what "trusted" actually means, exactly what the gate blocks (and what it does not), the two ways to earn trust and why the game never publishes a number for the first one, how to read every line the modal can show you so you fix the right problem, how the lock is enforced under the hood, two concrete scenarios with a decision framework, the failure modes that waste real time and the counterplay for each, and how to adapt the plan to your platform, your mode, and your map. Every rule and number here is anchored to the stable `v0.35.2` release and its tag source; if a value in your client differs, the newer official release is the thing to re-check. For the ladder rules the four ranked queues share — ELO, the daily free-match budget, rating protection — see [Ranked Mode & Rating System](/guides/ranked-mode-rating-system/).
+[Ranked modes and ratings](/guides/ranked-mode-rating-system/)
 
 ## Historical example: What a trusted account is, and why v0.35 added the gate
 

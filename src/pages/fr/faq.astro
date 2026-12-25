@@ -17,27 +17,29 @@ const faqs: Faq[] = [
   },
   {
     q: 'Puis-je jouer sans compte ?',
-    a: "Oui. Créer un compte sert principalement à conserver vos statistiques, skins et historique d'alliances. Les joueurs anonymes peuvent rejoindre normalement les salons publics.",
+    a: "Oui, en invité. Depuis la v38.5, actualiser la page sur un portail de jeux conserve le compte invité. Si un salon exige un compte de confiance, choisissez-en un autre. Pour le classement, connectez-vous.",
+    href: '/fr/guides/trusted-accounts/',
+    linkLabel: "Pourquoi le mode classé est-il verrouillé ?",
   },
   {
     q: "Où tournent réellement les calculs d'attaque/défense ?",
-    a: "La simulation cœur du jeu s'exécute dans le navigateur de chaque joueur (Core est une simulation TypeScript déterministe tournant dans un Web Worker). Le serveur ne fait que collecter les Intents à chaque tick et diffuser les Turns — c'est pourquoi les parties sont très fluides mais subissent occasionnellement des corrections de desync.",
+    a: "Votre navigateur simule la bataille. Le serveur transmet les ordres des joueurs tour par tour. Après une reconnexion, il faut parfois attendre que la simulation rattrape la partie.",
   },
   {
     q: 'Pourquoi mes navires de commerce ne spawnent-ils pas ?',
-    a: "En v32, la suppression du spawn des navires de commerce est centrée sur 400 navires actifs. Plus la flotte grandit, plus le spawn ralentit ; le timer de pitié pénalise aussi les refus répétés. Améliorez d'abord les routes et les Port existants.",
+    a: "Vérifiez d’abord qu’un partenaire commercial est accessible par mer. Plus il y a de navires marchands en jeu, moins il en apparaît. À 330 navires, le facteur principal de génération tombe à la moitié. Ce n’est pas un plafond.",
   },
   {
     q: 'Puis-je intercepter un MIRV ?',
-    a: "Oui, après séparation. En v33.1, chaque ogive MIRV vole comme une nuke normale et le SAM peut la cibler avec son contrôle habituel de trajectoire et de temps. Le véhicule n'est pas ciblé avant la séparation, et le tir met le Missile Silo en cooldown. Superposez les SAM et dispersez les actifs clés.",
+    a: "Seulement après la séparation. Un SAM peut viser chaque ogive si sa trajectoire et le temps disponible le permettent. Gardez des tirs en réserve et dispersez vos bâtiments : une interception ne suffit pas à arrêter la salve.",
   },
   {
     q: "Pourquoi me fais-je attaquer immédiatement après avoir trahi un allié ?",
-    a: "La trahison vous fait passer en état traitor : défense ×0,5, vitesse ×0,8, pendant 30 secondes. Elle déclenche aussi un embargo automatique contre l'ex-allié. Si vous ne pouvez pas porter une frappe décisive en 30 secondes, la trahison vous coûte généralement plus qu'elle ne rapporte.",
+    a: "Si vous rompez avec un allié connecté qui n’est pas un traître, vous êtes marqué pendant 30 secondes. Vos ennemis perdent alors moins de troupes et prennent vos terres plus vite. Surveillez vos autres frontières avant de rompre.",
   },
   {
     q: "Jusqu'à quel niveau peut-on améliorer une City ?",
-    a: "Depuis v24, City / Port / SAM / Silo peuvent être améliorés sur 4 niveaux. Chaque niveau de City ajoute +250 000 au plafond de troupes, soit jusqu'à +1 000 000 cumulés sur 4 niveaux.",
+    a: "Le niveau 4 ne constitue pas une limite. Chaque niveau achevé ajoute 250 000 à la capacité normale de troupes, soit 1 250 000 au niveau 5. Les renforts ne sont pas instantanés.",
   },
   {
     q: 'Puis-je modifier les paramètres par défaut ?',
@@ -47,7 +49,7 @@ const faqs: Faq[] = [
   },
   {
     q: 'Les données du site sont-elles fiables ?',
-    a: "Toutes les valeurs sont extraites par scripts/extract-game-data.mjs depuis le code source d'OpenFrontIO (src/core/configuration/Config.ts, src/core/game/Game.ts, resources/maps). La « date de dernière mise à jour » et le numéro de version OpenFrontIO sont affichés en bas de la page base de données.",
+    a: "La base de données décrit la v35. Pour les changements ultérieurs, consultez les notes de version puis les paramètres du salon.",
   },
 ];
 ---

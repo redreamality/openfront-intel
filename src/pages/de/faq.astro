@@ -17,27 +17,29 @@ const faqs: Faq[] = [
   },
   {
     q: 'Kann ich ohne Account spielen?',
-    a: 'Ja. Ein Account ist hauptsächlich dafür da, Statistiken, Skins und Bündnishistorie zu speichern. Anonyme Spieler können öffentlichen Lobbies normal beitreten.',
+    a: "Ja, als Gast. Auf Spieleportalen bleibt das Gastkonto seit v38.5 beim Neuladen erhalten. Verlangt eine Lobby ein vertrauenswürdiges Konto, wähle eine andere. Melde dich für Ranglistenspiele zuerst an.",
+    href: '/de/guides/trusted-accounts/',
+    linkLabel: "Warum ist die Rangliste gesperrt?",
   },
   {
     q: 'Wo läuft die eigentliche Kampfberechnung?',
-    a: 'Die Kernsimulation läuft im Browser jedes Spielers (Core ist eine deterministische TypeScript-Simulation in einem Web Worker). Der Server sammelt pro tick nur Intents und broadcastet die Turns — darum ist das Spiel sehr flüssig, hat aber gelegentlich Desync-Korrekturen.',
+    a: "Dein Browser simuliert die Kämpfe. Der Server übermittelt die Befehle der Spieler Zug für Zug. Nach einem Verbindungsabbruch muss deine Simulation erst wieder aufholen.",
   },
   {
     q: 'Warum bekomme ich keine Handelsschiffe?',
-    a: 'In v32 liegt der Mittelpunkt der Handelsschiff-Spawn-Dämpfung bei 400 aktiven Schiffen. Mit wachsender Flotte sinkt die Spawn-Wahrscheinlichkeit weiter; häufige Ablehnungen werden ebenfalls bestraft. Verbessere zuerst Routen und bestehende Ports.',
+    a: "Prüfe zuerst, ob ein Handelspartner auf dem Seeweg erreichbar ist. Je mehr Handelsschiffe insgesamt unterwegs sind, desto seltener starten neue. Bei 330 Schiffen liegt der Hauptfaktor bei 50 Prozent. Das ist keine Obergrenze.",
   },
   {
     q: 'Kann ich eine MIRV abfangen?',
-    a: 'Ja, nach der Trennung. In v33.1 fliegt jeder MIRV-Sprengkopf wie eine normale Nuke und wird durch die übliche SAM-Flugbahn- und Zeitprüfung erfasst. Der Träger ist vor der Trennung kein Ziel, und der MIRV-Start setzt das Missile Silo auf Cooldown. Überlappe SAMs und verteile wichtige Anlagen.',
+    a: "Erst nach der Aufspaltung. Ein SAM kann einzelne Sprengköpfe abfangen, wenn Flugbahn und Zeitfenster passen. Halte Schüsse bereit und verteile wichtige Gebäude. Ein Treffer stoppt nicht die ganze Salve.",
   },
   {
     q: 'Warum werde ich nach einem Bündnisbruch sofort angegriffen?',
-    a: 'Vertragsbruch versetzt dich in den traitor-Status: Verteidigung ×0,5, Geschwindigkeit ×0,8, Dauer 30 Sekunden. Gleichzeitig wird automatisch ein Embargo gegen die ehemaligen Verbündeten ausgelöst. Wenn du in diesen 30 Sekunden keinen entscheidenden Schlag landest, schadet der Verrat meist dir selbst mehr.',
+    a: "Brichst du das Bündnis mit einem verbundenen Verbündeten ohne Verrätermarkierung, bist du 30 Sekunden lang als Verräter markiert. Gegner erobern dein Land schneller und verlieren weniger Truppen. Prüfe vorher deine anderen Grenzen.",
   },
   {
     q: 'Bis zu welcher Stufe kann man eine Stadt ausbauen?',
-    a: 'Seit v24 unterstützen City, Port, SAM und Silo jeweils 4 Stufen. Jede Stadt-Stufe gibt +250.000 Truppenlimit, gestapelt also bis zu +1.000.000.',
+    a: "Stufe 4 ist keine Grenze. Jede fertige Stadtstufe erhöht dein normales Truppenlimit um 250.000, Stufe 5 also insgesamt um 1.250.000. Die zusätzlichen Truppen müssen erst nachwachsen.",
   },
   {
     q: 'Kann ich die Standardeinstellungen ändern?',
@@ -47,7 +49,7 @@ const faqs: Faq[] = [
   },
   {
     q: 'Sind die Daten auf dieser Seite zuverlässig?',
-    a: 'Alle Werte werden von scripts/extract-game-data.mjs aus dem OpenFrontIO-Quellcode (src/core/configuration/Config.ts, src/core/game/Game.ts, resources/maps) extrahiert. Die letzte Aktualisierungszeit und die OpenFrontIO-Versionsnummer werden im Datenbank-Footer angezeigt.',
+    a: "Die Datenbank zeigt den Stand von v35. Prüfe spätere Änderungen in den Versionshinweisen und die aktuellen Regeln in deiner Lobby.",
   },
 ];
 ---

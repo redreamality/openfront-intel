@@ -1,5 +1,7 @@
 # 构建、Astro 与 Playwright runbook
 
+- 2026-12-26：离线快照构建后 `upstreamCommit` 为 `null`，紧接着运行 `pnpm check` 会在 ProvenancePanel 的 `commit.slice` 报 TS2339（never）。基线构建完成后先比对生成文件哈希、恢复登记的版本，再做类型检查和最终构建。
+
 - 2026-12-25：五语探针整页计数 `hreflang` 得到 11，包含语言选择器的 5 个锚点。只数 `<link rel="alternate" hreflang=…>`，核对五语与 x-default 共 6 个。SEO `--verbose` 与同基线对照均为 145 个截断标题、2 个多 H1、88 个重定向引用，无新增。
 
 - 2026-12-25：并行对照构建通过 junction 共享 `node_modules` 时，Astro 重命名 `.astro/data-store.json.tmp` 报 EPERM。对照目录单独执行 `pnpm install --frozen-lockfile`，让两次构建各用自己的写缓存。
