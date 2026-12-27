@@ -5,64 +5,25 @@ import Callout from '../../components/Callout.astro';
 ---
 
 <BaseLayout title="Basics: Spawn & Expansion" description="OpenFront.io spawn immunity, phase duration, early decisions and expansion fundamentals.">
-  <PageHeader eyebrow="MECHANICS · 01" title="Basics: Spawn & Expansion" lead="The first 30 seconds determine your mid-game tempo. Understand spawn phase rules before strategizing." />
-  <p class="mx-auto mb-6 max-w-5xl px-4"><a class="underline" href="/changelog/v38/">v38.0</a> · FFA starts human players at least 30 tiles apart. If two valleys share an exit, compare the routes to it before expanding away from it.</p>
+  <PageHeader eyebrow="MECHANICS · 01" title="Basics: Spawn & Expansion" lead="In multiplayer you normally have 20 seconds to choose a start. Look for an open route and check who can attack you first." />
+  <p class="mx-auto mb-6 max-w-5xl px-4"><a class="underline" href="/changelog/v38/">v38.5</a> · FFA aims for 30 tiles between human starts. On crowded maps and small islands you can start closer. If two valleys share an exit, compare the routes to it before expanding away from it.</p>
   <article class="container-prose py-10 prose prose-invert max-w-none">
-    <h2>Spawn Phase</h2>
-    <p>After joining a match, the map goes through a "Spawn Phase". During this time all players can reconsider and change their spawn location until the phase ends and expansion/combat officially begins.</p>
-    <ul>
-      <li><strong>Single player</strong>: 100 turns (≈10 seconds)</li>
-      <li><strong>Multiplayer · Random spawn</strong>: 150 turns (≈15 seconds)</li>
-      <li><strong>Multiplayer · Fixed spawn</strong>: 300 turns (≈30 seconds)</li>
-    </ul>
-    <p>OpenFront runs at 1 tick ≈ 0.1 seconds (10 ticks/second). Convert time using "ticks ÷ 10 = seconds".</p>
-
-    <h2>Spawn Immunity</h2>
-    <Callout type="spec" title="DEFAULT_SPAWN_IMMUNITY_TICKS">
-      <p>After the game officially starts, each player automatically receives <strong>50 ticks (5 seconds)</strong> of spawn immunity. During this time, no attacks from any source can hit you.</p>
+    <h2>Spawn countdown</h2>
+    <p>At normal speed, single player allows 100 ticks (10 seconds), random multiplayer 150 (15 seconds) and manual multiplayer 200 (20 seconds). With manual selection you can move your marker during the countdown. Random placement gives you no such choice.</p>
+    <h2>Who can attack during the first five seconds?</h2>
+    <p>Human attackers must wait for protection to expire on a human or Nation target. Humans get 50 ticks by default, adjustable by the host. Nations keep 50 ticks. Bots have no such shield, and attacks from AI players ignore it.</p>
+    <p>A Bot and a Nation are equally close. You can attack the Bot immediately after the countdown. If that would leave the pass undefended, take neutral land toward the pass first.</p>
+    <h2>Coast or inland?</h2>
+    <p>Coast gives access to Ports. Inland, a Factory connected to a City can still earn Gold. Equal territory and City levels give the same normal human cap in either location.</p>
+    <Callout type="spec" title="Nation cap relative to the same land and Cities">
+      <p>Easy ×0.5 · Medium ×0.75 · Hard ×1 · Impossible ×1.25. Ordinary Bots get one third. Expansion speed alone cannot tell you the difficulty.</p>
     </Callout>
-    <p>These 5 seconds are precious—most players use this time to expand their first ring of territory, ensuring population growth isn't interrupted. Bots and Nations have the same immunity duration, so "rushing a Bot at spawn" doesn't work.</p>
-
-    <h2>Three Opening Priorities</h2>
-    <ol>
-      <li><strong>Location</strong>: Prioritize positions with balanced coastline + inland depth. Coast enables ports + trade ships, but pure coastal positions get pinched by two neighbors; pure inland has lower population cap and no trade income.</li>
-      <li><strong>First expansion direction</strong>: Push toward resource/chokepoint zones (straits, peninsulas, river valleys). Holding geographic chokepoints means defending against multiple opponents with minimal forces.</li>
-      <li><strong>Neighbor assessment</strong>: Observe neighbor expansion speed in the first 30 seconds. Nation difficulty can be roughly estimated from expansion curves:</li>
-    </ol>
-    <Callout type="spec" title="Nation Difficulty & Population Cap Multipliers">
-      <ul>
-        <li>Easy: ×0.5</li>
-        <li>Medium: ×0.75</li>
-        <li>Hard: ×1.0 (same as Human)</li>
-        <li>Impossible: ×1.25</li>
-        <li>Bot: ÷3 (1/3 of base population cap)</li>
-      </ul>
-    </Callout>
-
-    <h2>Essential UI Numbers</h2>
-    <ul>
-      <li><strong>Troops / MaxTroops</strong> — Current troops / population cap, determines attack and defense ceiling.</li>
-      <li><strong>Gold</strong> — Universal currency for all construction, auto-generated.</li>
-      <li><strong>Attack ratio slider</strong> — Drag to set percentage of troops committed per attack.</li>
-      <li><strong>Build menu</strong> — Unified entry for City/Port/DefensePost/SAM/Silo/Factory.</li>
-      <li><strong>Radial menu</strong> (v24 redesign) — Right-click in your territory to quickly place buildings/select attack parameters.</li>
-    </ul>
-
-    <h2>First Expansion Rhythm</h2>
-    <p>Simplified early troop growth formula: <code>toAdd = (10 + troops^0.73 / 4) × (1 - troops / maxTroops)</code>. This means:</p>
-    <ul>
-      <li>The closer to population cap, the slower growth—staying idle leads to "population saturation" waste.</li>
-      <li>Continuous expansion (constantly raising maxTroops) keeps the formula producing large increments.</li>
-    </ul>
-    <Callout type="tip" title="Pro Tip">
-      <p>In the first 60 seconds, <strong>expansion speed</strong> matters more than troop reserves. Accepting brief "negative balance" (troops dropping to 30%) to grab chokepoints is fine—you'll refill within seconds.</p>
-    </Callout>
-
-    <h2>Common Beginner Mistakes</h2>
-    <ul>
-      <li><strong>Mindless spawn location</strong>: Spawning mid-continent without immediately relocating to coast means no ports or trade later.</li>
-      <li><strong>Building city too early</strong>: Spending 125k gold at 0 gold slows expansion. Wait until you have ~200-300 tiles before placing your first City.</li>
-      <li><strong>Wasting immunity window</strong>: Not fully utilizing the 5-second immunity period, missing peak expansion density.</li>
-    </ul>
+    <h2>Read the controls</h2>
+    <p>Compare troops with capacity, then check Gold. The attack slider commits a share of available troops. Use the build menu for structures and the radial menu for local actions.</p>
+    <h2>First expansion</h2>
+    <p>For a human at normal settings, growth before rounding follows <code>Growth = (10 + troops^0.73 / 4) × (1 - troops / maxTroops)</code></p>
+    <p>As you approach the cap, growth slows. Claim land to raise the cap, but keep enough troops to defend the next border.</p>
+    <h2>Before buying a City</h2>
+    <p>If your cap is still far away and a neighbor is advancing, protect the exit first. If you keep filling the bar behind a safe border, compare the City price with the cost of securing your route.</p>
   </article>
 </BaseLayout>

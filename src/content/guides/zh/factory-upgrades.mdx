@@ -2,31 +2,31 @@
 title: "OpenFront 工厂升级：等级该集中还是分散？"
 description: "说明 OpenFront Factory 等级究竟改变什么，何时升级现有节点、何时另建节点，以及冷却、路线、饱和与风险如何改变答案。"
 pubDate: 2026-10-04
-updatedDate: 2026-10-04
+updatedDate: 2026-12-28
 tags: [factory, train, upgrades, economy, railway, strategy]
 category: 策略
 difficulty: 高级
-version: v0.34.22
-freshnessSummary: "已于 2026-10-04 按正式 v0.34.22 tag 核验：Factory 总等级决定共用生成概率分母，每级增加一次生成检查，每个物理 Factory 拥有独立的 10 tick 冷却，只有连通的 City 或 Port 才能成为付费目的地。"
+version: v0.38.5
+freshnessSummary: "v0.38.5 · 工厂向连通的城市或港口发车。总等级为 1 时加成为 1.5 倍，到 6 级时加成消失。"
 ---
 
 ## 直接回答：等级增加尝试，新节点增加选择
 
-升级 Factory 确实有效：每一级都会让这座物理 Factory 在符合条件的 tick 多做一次 Train 生成检查。但一座 level 5 Factory 并不等同于五座 level 1 Factory。两种布局都会给玩家总公式贡献五级，五个节点却有五套独立的 10 tick 冷却、五个可能的发车位置，也带来更多必须保持连通与防守的资产。
+工厂向连通的城市或港口发车。总等级为 1 时加成为 1.5 倍，到 6 级时加成消失。 升级 Factory 确实有效：每一级都会让这座物理 Factory 在符合条件的 tick 多做一次 Train 生成检查。但一座 level 5 Factory 并不等同于五座 level 1 Factory。两种布局都会给玩家总公式贡献五级，五个节点却有五套独立的 10 tick 冷却、五个可能的发车位置，也带来更多必须保持连通与防守的资产。
 
 因此，购买前先判断自己买的究竟是什么。现有铁路 cluster 已能稳定到达 City 或 Port、Factory 本身安全，而且真正短缺的是发车量，就升级旧节点。新位置能够启动第二个有收益的 cluster、缩短危险首段、接入原本够不到的站点，或避免一次占领关闭所有发车点，就另建 Factory。若 cluster 没有合格的 City 或 Port，问题发生在到站而非发车，或下一档 Port/Factory 共用价格会吃掉守线储备，就两者都不买。
 
 本页的边界比其他铁路文章更窄。[铁路网络攻略](/zh/guides/train-network/)负责站点几何、断线修复、枢纽、分支和停站顺序；[建筑批量升级攻略](/zh/guides/bulk-structure-upgrades/)负责 x1、x5、x10 与 xMax 的执行和累计价格；[Factory 经济投入攻略](/zh/guides/factory-economy-commit/)负责判断整套火车经济是否值得投入。本页从下一步开始：铁路已经可用，你要决定下一档 Factory 等级应该落在哪个物理节点。
 
-本文适用边界是 2026 年 10 月 4 日核验的正式 `v0.34.22` tag。源码计算的是 Factory **总等级**，不是地图图标数量；随后每个物理节点按自己的等级逐次掷骰，同一节点一旦成功便停止本 tick 的后续检查。成功发车后，该节点至少等待 10 ticks。标准配置每 tick 为 100 毫秒，所以这是每个物理节点独立的一秒下限。全局 Train units 还会进入饱和曲线，因此任何固定的“每分钟几列”都不能覆盖所有房间。
+源码计算的是 Factory **总等级**，不是地图图标数量；随后每个物理节点按自己的等级逐次掷骰，同一节点一旦成功便停止本 tick 的后续检查。成功发车后，该节点至少等待 10 ticks。标准配置每 tick 为 100 毫秒，所以这是每个物理节点独立的一秒下限。全局 Train units 还会进入饱和曲线，因此任何固定的“每分钟几列”都不能覆盖所有房间。
 
-最终差异是边际差异，不是宗派选择。在总等级较低时，两次检查同 tick 同时成功的概率很小，集中与分散的原始期望发车量可能几乎相同。等级密度变高，或全局列车很少、早期加成提高成功率后，单节点更容易把多次潜在成功压缩成“一列”，随后整组等级共用一秒冷却。分散能解除一部分本地上限，但前提是每个新节点都处在真正能交易的 cluster。断线的第二座 Factory 不是冗余，只是昂贵图标。
+最终差异是边际差异，不是宗派选择。在总等级较低时，两次检查同 tick 同时成功的概率很小，集中与分散的原始期望发车量可能几乎相同。等级密度变高，单节点更容易把多次潜在成功压缩成“一列”，随后整组等级共用一秒冷却。分散能解除一部分本地上限，但前提是每个新节点都处在真正能交易的 cluster。断线的第二座 Factory 不是冗余，只是昂贵图标。
 
 把决定压缩成一句话：**给已证明的路线购买更多生成尝试时集中升级；给另一个有效发车点购买独立任务时分散建造。** 如果两句话都描述不了当前地图，就保留 Gold，先修复真正变红的前提。
 
-## v0.34.22 的生成循环到底计算什么
+## v0.38.5 的生成循环到底计算什么
 
-把你拥有的所有 Factory 等级之和记作 `F`。一座 level 4 加两座 level 1，`F = 6`；六座 level 1 同样是 `F = 6`。`PlayerImpl.unitCount(Factory)` 明确把每个单位的 level 相加，`TrainStationExecution` 再把这个总数交给生成公式。忽略饱和修正时，基础项是 `(F + 10) × 15`；游戏用它除以 `trainSaturation(全局 Train units)`，向下取整，并保证最小为一。把结果称为 `R`，每个已就绪节点的每一级都有 `1 / R` 的随机成功概率。
+把你拥有的所有 Factory 等级之和记作 `F`。一座 level 4 加两座 level 1，`F = 6`；六座 level 1 同样是 `F = 6`。每次有效检查的成功概率为 1/R。先用你的工厂总等级 F 计算基础值，除以全局饱和系数 S 与个人加成 B 的乘积，向下取整，最低为 1。 `R = max(1, floor(((F + 20) × 165 / 21) / (S × B)))` · `B = 1 + 0.5 × max(0, (6 − F) / 5) / F` (F ≥ 1).
 
 这里有两层，混在一起就会误读升级。玩家层使用 `F`，所以增加一级会让你所有 Factory 共用的 `R` 同时变化。节点层使用本地 level，所以被升级的节点会多做检查。代码在某次检查成功后立即返回，因此 level 5 Factory 在一个 tick 仍最多生成一列 Train。发车后，这个具体节点进入至少 10 ticks 的冷却；另一座物理 Factory 有自己的 `lastSpawnTick`，第一座冷却时仍可独立成功。
 
@@ -43,7 +43,7 @@ freshnessSummary: "已于 2026-10-04 按正式 v0.34.22 tag 核验：Factory 总
 | 10 | 一座 level 10 | 10 | 1 | 资本高度集中，冷却与被占风险最突出 |
 | 10 | 五座 level 2 | 10 | 5 | 不必维护十处，也能获得五套冷却 |
 
-饱和输入让静态班次表失效。全局 Train 很少时，当前曲线会提高早期尝试；接近约 560 Train units 的软中点后开始压低；更远处趋向较低平台，最后才进入遥远的硬尾部。一列画面中的火车由多个 Train units 组成，公式里的数量并不是肉眼数到的车头数。因此，空白练习房间的一段录像不能证明公开大厅的固定速率，本页只在相同饱和假设下比较布局。
+F = 1 时，基础值为 165，B 为 1.5。F = 2 时，无论是升级原厂还是另建一座，B 都是 1.2。F 达到 6 后，B 固定为 1。即使已到后期，丢失工厂导致总等级下降，也能重新获得加成。全场车少时 S 接近 1；列车单位达到约 560 个时，S 降至约一半。计数包括车厢，不能只数车头。如果全图发车都慢了，先看线路负荷，再决定要不要投资。已经发出的列车也要抵达付费站点才有收益。
 
 游戏会在随机检查前先验证资格。Factory 所属 rail cluster 至少要有一个当前可交易的 City 或 Port。目的地从合格贸易站随机选取，不按距离或利润排序。Factory 是生成站，却不是付费停靠点；经过另一座 Factory 不会增加 Gold。前十个付费 City 或 Port 停站不受路线递减影响，之后每站减 5,000，最低 5,000。关系决定基础值：自己的站点 10,000，队友或其他可交易玩家 25,000，盟友 35,000，之后才应用倍率与停站递减。
 
@@ -67,7 +67,7 @@ freshnessSummary: "已于 2026-10-04 按正式 v0.34.22 tag 核验：Factory 总
 
 ## 场景一：一个枢纽升两级，还是两座一级节点
 
-假设这是 `v0.34.22` 的正常速度对局。你有一座受保护 City 和一座 level 1 Factory，两者在同一有效 cluster，铁路路径相距 40 tiles。第一档 Factory 已完成三次自己的站点结算，每次 10,000 Gold，所以网络已得到证明。你还没有 Port，因此下一档共用等级成本是 250,000 Gold。比较期间假定全局 Train 饱和不变，也没有任何站点易主。
+假设这是 `v0.38.5` 的正常速度对局。你有一座受保护 City 和一座 level 1 Factory，两者在同一有效 cluster，铁路路径相距 40 tiles。第一档 Factory 已完成三次自己的站点结算，每次 10,000 Gold，所以网络已得到证明。你还没有 Port，因此下一档共用等级成本是 250,000 Gold。比较期间假定全局 Train 饱和不变，也没有任何站点易主。
 
 方案 A 把原 Factory 升到 level 2；方案 B 在距离 City 35 tiles 且满足结构间隔的位置再建一座 level 1。两种方案都会让总量变成 `F = 2`，因此使用相同的玩家级生成 rate，并在就绪时共做两次 level 检查。此时概率密度很低，一座节点做两次检查与两座节点各做一次检查的原始期望几乎相同，因为同 tick 同时成功非常少见。方案 B 有两套冷却，但当平均成功间隔远大于一秒时，10 tick 本地下限不会制造夸张优势。
 
@@ -81,13 +81,13 @@ freshnessSummary: "已于 2026-10-04 按正式 v0.34.22 tag 核验：Factory 总
 
 ## 场景二：拥挤团队铁路中的十个总等级
 
-假设进入团队对局后期，你已有十个 Factory 总等级，购买后仍保留至少 3,000,000 Gold，而且全局 Train 数量接近 `v0.34.22` 的阻尼区域。队伍控制两个内陆 City 群和一个沿海 Port 群。三组都已形成有效 rail cluster，也各有自己的备用停靠；两个内陆群相距很远，若只靠首都 Factory 连接，就必须铺设容易被切断的中继。比较时固定总等级、全局饱和、Gold multiplier 和目的地关系。
+假设进入团队对局后期，你已有十个 Factory 总等级，购买后仍保留至少 3,000,000 Gold，而且全局 Train 数量接近 `v0.38.5` 的阻尼区域。队伍控制两个内陆 City 群和一个沿海 Port 群。三组都已形成有效 rail cluster，也各有自己的备用停靠；两个内陆群相距很远，若只靠首都 Factory 连接，就必须铺设容易被切断的中继。比较时固定总等级、全局饱和、Gold multiplier 和目的地关系。
 
 布局 A 把十级全压在最安全的内陆 Factory。节点就绪时最多做十次检查，却会在第一次成功后停止，并进入自己的一秒冷却。它容易防守，也容易观察。代价是所有发车都从一个 tile 出发：该节点被占，或所属 cluster 失去合格停靠，十级资本一起失效，整笔投资还共用一套本地冷却。只有这个枢纽极其安全、其余 cluster 不值得设 Factory 时，这种布局才合理。
 
 布局 B 使用五座 level 2 Factory：两座服务安全内陆群，两座服务第二内陆群，一座服务沿海 Port 群。玩家总公式仍读取 `F = 10`，就绪节点合计仍提供十次检查，但现在有五套独立冷却。更重要的是，五个起点服务三个真实任务。占领一个节点只拿走两级；一个 cluster 断线仍留下两条收入路径；Train 可以从更靠近付费停靠的位置出发，不必穿越全图后才第一次结算。这个路线收益往往比纯冷却差异更大。
 
-不要从布局推导保证收入。仓库内正式固定地图测试正好说明原因。在一个 3,000 ticks 的固定种子场景里，一座 Factory 加一座 City 约为每分钟 46,000 Gold；一座 Factory 加四座 City 约为 42,000；两座 Factory 加两座 City 约为 58,000。外部 City 场景中，Train 所有者约为每分钟 76,000，对方在测试期收到 250,000。这些快照证明真实执行会结算和共享付款，却不是通用产量表。随机目的地、种子、路径、关系与饱和都会让更多站点在短窗口里反而看起来更差。
+**以下是发车公式不同的 v0.34.22 历史样例：** 不要从布局推导保证收入。仓库内正式固定地图测试正好说明原因。在一个 3,000 ticks 的固定种子场景里，一座 Factory 加一座 City 约为每分钟 46,000 Gold；一座 Factory 加四座 City 约为 42,000；两座 Factory 加两座 City 约为 58,000。外部 City 场景中，Train 所有者约为每分钟 76,000，对方在测试期收到 250,000。这些快照证明真实执行会结算和共享付款，却不是通用产量表。随机目的地、种子、路径、关系与饱和都会让更多站点在短窗口里反而看起来更差。
 
 记录必须匹配决定。分别统计每个节点的发车、每个 cluster 的完成付费停靠、关系金额，以及路线不可用的时间。若 level 10 枢纽仍经常就绪空等，说明本地冷却没有成为约束，只为冷却分散的理由很弱。若它不断发车、冷却、再发车，而其他安全 cluster 没有生成点，布局 B 才能把闲置地理变成容量。若沿海群正受海军威胁，第二内陆群也即将失守，那么两个等等级方案都不诚实，应集中在唯一预期继续有效的 cluster。
 
@@ -135,7 +135,9 @@ No Alliances 会移除临时联盟支持，却不会抹掉固定队友或所有�
 
 还有三条正向停止线。第一，当一个节点反复触及本地冷却，而另一耐久区域还没有 Factory 时，停止继续集中。第二，当每个重要区域已有受保护起点，下一座建筑只会复制同一故障路径时，停止继续分散。第三，当剩余时间短于按当前真实到站速度推导的合理回本周期时，停止全部 Factory 支出。它们是状态变化，不是固定等级上限。断线分支上的 level 2 已可能过量，长期稳定团队经济里的 level 10 堡垒却可能合理。
 
-这些规则的核验边界是正式 [OpenFront v0.34.22 Release](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.34.22)。tag 中的 [TrainStationExecution](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.22/src/core/execution/TrainStationExecution.ts) 展示按等级循环、玩家总 Factory 计数、目的地门槛、成功后立即返回，以及 10 tick 节点冷却。[Config](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.22/src/core/configuration/Config.ts) 定义生成率、饱和、共用价格、关系收入、停站递减与 15 到 110 tiles 范围。[TrainStation](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.22/src/core/game/TrainStation.ts) 证明 City 与 Port 付款而 Factory 不付款，且合格目的地随机抽取。[官方场景测试](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.22/tests/TradeTrainScenarios.test.ts) 提供边界明确的端到端对比，而非通用预测。
+假设沿海工厂失守，你只剩一座一级内陆工厂。这时剩下的工厂又能享受完整的小规模加成。别急着在海边重建，先看下一列火车开往哪里。如果线路上唯一能到达的城市也快被攻下，先守城市。即使发车概率提高，没有可用的目的地也赚不到钱。
+
+[发车概率 · v0.38.5](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.5/packages/engine/src/configuration/EngineConfig.ts) · [10 ticks](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.5/packages/engine/src/execution/TrainStationExecution.ts) · [City / Port](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.5/packages/engine/src/game/TrainStation.ts) · [历史对比 · v0.34.22](https://github.com/openfrontio/OpenFrontIO/blob/v0.34.22/tests/TradeTrainScenarios.test.ts)
 
 选好节点布局后，按顺序进入相邻页面。用[铁路网络](/zh/guides/train-network/)修复连通与停站顺序，用[建筑批量升级](/zh/guides/bulk-structure-upgrades/)计算精确的 x1 或批次价格；若新水路开始竞争同一阶梯，再用[Port 与 Factory 比较](/zh/guides/port-vs-factory/)重开资本选择。若铁路已获利、只缺下一个位置，就返回 LEVEL。
 
