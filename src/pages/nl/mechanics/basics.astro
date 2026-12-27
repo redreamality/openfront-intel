@@ -5,64 +5,25 @@ import Callout from '../../../components/Callout.astro';
 ---
 
 <BaseLayout title="Basis: spawn en expansie" description="Spawn-immuniteit, faseduur, beginbeslissingen en kernpunten van vroege expansie in OpenFront.io.">
-  <PageHeader eyebrow="MECHANIEK · 01" title="Basis: spawn en expansie" lead="De eerste 30 seconden bepalen het ritme van het mid-game. Begrijp eerst de regels van de spawnfase, daarna pas strategie." />
-  <p class="mx-auto mb-6 max-w-5xl px-4"><a class="underline" href="/nl/changelog/v38/">v38.0</a> · In FFA beginnen menselijke spelers minstens 30 tegels uit elkaar. Delen twee valleien een bergpas? Vergelijk de routes voordat je de andere kant op gaat.</p>
+  <PageHeader eyebrow="MECHANIEK · 01" title="Basis: spawn en expansie" lead="Bij handmatige plaatsing in multiplayer heb je meestal 20 seconden. Zoek een vrije doorgang en kijk wie jou als eerste kan aanvallen." />
+  <p class="mx-auto mb-6 max-w-5xl px-4"><a class="underline" href="/nl/changelog/v38/">v38.5</a> · In FFA streeft het spel naar minstens 30 tegels tussen menselijke startplekken. Op drukke kaarten en kleine eilanden kun je dichter bij elkaar beginnen. Delen twee valleien een bergpas? Vergelijk de routes voordat je de andere kant op gaat.</p>
   <article class="container-prose py-10 prose prose-invert max-w-none">
-    <h2>Spawnfase</h2>
-    <p>Na het betreden van een partij doorloopt de kaart een "Spawnfase". In deze periode kunnen alle spelers hun spawnpositie heroverwegen en wijzigen, totdat de fase eindigt en de expansie en het gevecht officieel beginnen.</p>
-    <ul>
-      <li><strong>Solo</strong>: 100 turns (≈10 seconden)</li>
-      <li><strong>Multiplayer · willekeurige spawn</strong>: 150 turns (≈15 seconden)</li>
-      <li><strong>Multiplayer · vaste spawn</strong>: 300 turns (≈30 seconden)</li>
-    </ul>
-    <p>OpenFront draait op 1 tick ≈ 0,1 seconde (10 ticks/seconde). Reken tijden om met "ticks ÷ 10 = seconden".</p>
-
-    <h2>Spawn-immuniteit</h2>
-    <Callout type="spec" title="DEFAULT_SPAWN_IMMUNITY_TICKS">
-      <p>Na het officiële begin van het spel krijgt elke speler automatisch <strong>50 ticks (5 seconden)</strong> spawn-immuniteit. Tijdens deze periode kan geen enkele aanval je raken.</p>
+    <h2>Aftellen</h2>
+    <p>Op normale snelheid duurt de startfase solo 100 ticks (10 seconden), bij willekeurige plaatsing in multiplayer 150 (15 seconden) en bij handmatige keuze 200 (20 seconden). Alleen bij handmatige keuze kun je tijdens het aftellen je markering verplaatsen.</p>
+    <h2>Wie kan in de eerste vijf seconden aanvallen?</h2>
+    <p>Menselijke aanvallers moeten wachten tot de bescherming van hun doel afloopt. Voor mensen is de standaard 50 ticks, instelbaar door de host. Voor naties blijft het 50 ticks. Bots zijn niet beschermd en aanvallen van de computer negeren deze bescherming.</p>
+    <p>Een bot en een natie liggen even ver weg. Je kunt de bot meteen na het aftellen aanvallen. Blijft de bergpas dan onbewaakt, neem eerst het neutrale land richting de pas.</p>
+    <h2>Kust of binnenland?</h2>
+    <p>Aan de kust kun je havens bouwen. In het binnenland verdient een fabriek met een spoorlijn naar een stad ook goud. Bij gelijk oppervlak en gelijke stadsniveaus is de normale troepenlimiet voor mensen gelijk.</p>
+    <Callout type="spec" title="Limiet van naties bij gelijk land en gelijke steden">
+      <p>Makkelijk ×0,5 · Gemiddeld ×0,75 · Moeilijk ×1 · Onmogelijk ×1,25. Gewone bots hebben een derde van de limiet. Uitbreidingssnelheid alleen verraadt de moeilijkheid niet.</p>
     </Callout>
-    <p>Deze 5 seconden zijn kostbaar — de meeste spelers gebruiken ze om hun eerste territoriumring uit te breiden, zodat hun bevolkingsgroei niet onderbroken wordt. Bots en Nations hebben dezelfde immuniteitsduur, dus "een Bot rushen bij de spawn" werkt niet.</p>
-
-    <h2>Drie openingsprioriteiten</h2>
-    <ol>
-      <li><strong>Locatie</strong>: kies bij voorkeur posities met een balans tussen kust en binnenlandse diepte. De kust laat havens + handelsschepen toe, maar puur kustposities worden ingesloten door twee buren; puur binnenland heeft een lager bevolkingsplafond en geen handelsinkomsten.</li>
-      <li><strong>Eerste expansierichting</strong>: duw richting bronzones en knooppunten (zeestraten, schiereilanden, valleien). Geografische knooppunten vasthouden betekent dat je meerdere tegenstanders kunt opvangen met minimale strijdkrachten.</li>
-      <li><strong>Buren inschatten</strong>: observeer de expansiesnelheid van de buren in de eerste 30 seconden. De moeilijkheid van Nations kun je grofweg afleiden uit de expansiecurve:</li>
-    </ol>
-    <Callout type="spec" title="Nation-moeilijkheid en plafondmultipliers">
-      <ul>
-        <li>Easy: ×0,5</li>
-        <li>Medium: ×0,75</li>
-        <li>Hard: ×1,0 (identiek aan Human)</li>
-        <li>Impossible: ×1,25</li>
-        <li>Bot: ÷3 (1/3 van het basisplafond)</li>
-      </ul>
-    </Callout>
-
-    <h2>Essentiële cijfers in de interface</h2>
-    <ul>
-      <li><strong>Troops / MaxTroops</strong> — huidige troepen / bevolkingsplafond, bepaalt het aanvals- en verdedigingsplafond.</li>
-      <li><strong>Gold</strong> — universele valuta voor alle constructies, wordt automatisch geproduceerd.</li>
-      <li><strong>Attack ratio-schuif</strong> — sleep om het percentage troepen per aanval in te stellen.</li>
-      <li><strong>Build-menu</strong> — gecombineerd toegangspunt voor City/Port/DefensePost/SAM/Silo/Factory.</li>
-      <li><strong>Radiaal menu</strong> (herwerkt in v24) — rechtsklik op je eigen territorium om snel gebouwen te plaatsen of aanvalsparameters te kiezen.</li>
-    </ul>
-
-    <h2>Ritme van de eerste expansie</h2>
-    <p>Vereenvoudigde groeiformule voor troepen: <code>toAdd = (10 + troops^0.73 / 4) × (1 - troops / maxTroops)</code>. Dit betekent:</p>
-    <ul>
-      <li>Hoe dichter je bij het plafond, hoe trager de groei — niets doen leidt tot verspilling door "bevolkingsverzadiging".</li>
-      <li>Voortdurend uitbreiden (en zo maxTroops verhogen) houdt de formule productief.</li>
-    </ul>
-    <Callout type="tip" title="Pro-tip">
-      <p>In de eerste 60 seconden telt <strong>expansiesnelheid</strong> meer dan troepenreserves. Een kort "negatief saldo" accepteren (troepen tot 30%) om een knooppunt te grijpen is prima — je vult binnen enkele seconden weer aan.</p>
-    </Callout>
-
-    <h2>Veelvoorkomende beginnersfouten</h2>
-    <ul>
-      <li><strong>Onbezonnen spawnen</strong>: midden op het continent verschijnen zonder snel naar de kust te verplaatsen betekent later geen haven en geen handel.</li>
-      <li><strong>Te vroeg een stad bouwen</strong>: 125k goud uitgeven met 0 goud op zak vertraagt je expansie. Wacht tot ~200-300 tiles voordat je de eerste City plaatst.</li>
-      <li><strong>De immuniteitsvenster verkwisten</strong>: de volle 5 seconden immuniteit niet benutten en zo de piek-expansiedichtheid missen.</li>
-    </ul>
+    <h2>Bediening en cijfers</h2>
+    <p>Vergelijk je troepen met de limiet en controleer je goud. De schuif bepaalt welk deel aanvalt. Gebruik het bouwmenu voor gebouwen en het cirkelmenu voor lokale acties.</p>
+    <h2>Eerste uitbreiding</h2>
+    <p>Voor mensen geldt bij normale instellingen vóór afronding <code>Growth = (10 + troops^0.73 / 4) × (1 - troops / maxTroops)</code></p>
+    <p>Dicht bij de limiet vertraagt de groei. Met land verhoog je de limiet, maar houd genoeg troepen achter voor de volgende grens.</p>
+    <h2>Wanneer koop je een stad?</h2>
+    <p>Zit je ver onder de limiet en rukt een buur op, beveilig dan eerst de doorgang. Bereik je achter een veilige grens steeds de limiet, vergelijk dan de prijs van een stad met de kosten om je route te beschermen.</p>
   </article>
 </BaseLayout>

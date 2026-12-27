@@ -5,64 +5,25 @@ import Callout from '../../../components/Callout.astro';
 ---
 
 <BaseLayout title="Les bases : Spawn et Expansion" description="Immunité de spawn, durée des phases, décisions initiales et fondamentaux de l'expansion dans OpenFront.io.">
-  <PageHeader eyebrow="MÉCANIQUES · 01" title="Les bases : Spawn et Expansion" lead="Les 30 premières secondes déterminent le rythme du mid-game. Comprenez les règles de la phase de spawn avant de parler stratégie." />
-  <p class="mx-auto mb-6 max-w-5xl px-4"><a class="underline" href="/fr/changelog/v38/">v38.0</a> · En FFA, les joueurs humains démarrent à au moins 30 cases les uns des autres. Si deux vallées partagent un col, comparez les chemins avant de vous en éloigner.</p>
+  <PageHeader eyebrow="MÉCANIQUES · 01" title="Les bases : Spawn et Expansion" lead="En multijoueur, vous avez normalement 20 secondes pour choisir votre départ. Repérez une sortie et identifiez qui peut déjà vous attaquer." />
+  <p class="mx-auto mb-6 max-w-5xl px-4"><a class="underline" href="/fr/changelog/v38/">v38.5</a> · En FFA, le jeu vise au moins 30 cases entre les départs humains. Sur une carte chargée ou une petite île, vous pouvez vous retrouver plus près. Si deux vallées partagent un col, comparez les chemins avant de vous en éloigner.</p>
   <article class="container-prose py-10 prose prose-invert max-w-none">
-    <h2>Phase de Spawn</h2>
-    <p>Après avoir rejoint une partie, la carte passe par une « Phase de Spawn ». Pendant ce temps, tous les joueurs peuvent reconsidérer et changer leur position de spawn jusqu'à la fin de la phase, moment où l'expansion et le combat commencent officiellement.</p>
-    <ul>
-      <li><strong>Solo</strong> : 100 tours (≈10 secondes)</li>
-      <li><strong>Multijoueur · Spawn aléatoire</strong> : 150 tours (≈15 secondes)</li>
-      <li><strong>Multijoueur · Spawn fixe</strong> : 300 tours (≈30 secondes)</li>
-    </ul>
-    <p>OpenFront fonctionne à 1 tick ≈ 0,1 seconde (10 ticks/seconde). Convertissez le temps avec « ticks ÷ 10 = secondes ».</p>
-
-    <h2>Immunité de Spawn</h2>
-    <Callout type="spec" title="DEFAULT_SPAWN_IMMUNITY_TICKS">
-      <p>Après le début officiel du jeu, chaque joueur reçoit automatiquement <strong>50 ticks (5 secondes)</strong> d'immunité de spawn. Pendant ce temps, aucune attaque ne peut vous toucher.</p>
+    <h2>Compte à rebours</h2>
+    <p>À vitesse normale : solo 100 ticks (10 secondes), multijoueur aléatoire 150 (15 secondes), multijoueur manuel 200 (20 secondes). Vous pouvez déplacer votre marqueur avant la fin du décompte uniquement si le choix est manuel.</p>
+    <h2>Qui peut attaquer pendant les cinq premières secondes ?</h2>
+    <p>Un humain doit attendre la fin de la protection de sa cible. Pour un humain, elle dure par défaut 50 ticks, réglables par l’hôte. Pour une Nation, elle reste à 50 ticks. Les Bots ne sont pas protégés et les attaques de l’IA ignorent cette protection.</p>
+    <p>Un Bot et une Nation sont à égale distance. Vous pouvez attaquer le Bot dès la fin du décompte. Si cela expose le col, prenez d’abord les terres neutres qui y mènent.</p>
+    <h2>Côte ou intérieur ?</h2>
+    <p>La côte donne accès aux ports. À l’intérieur, une usine reliée à une ville peut rapporter de l’or. À surface et niveaux de villes identiques, le plafond normal d’un humain reste le même.</p>
+    <Callout type="spec" title="Plafond des Nations à terres et villes égales">
+      <p>Facile ×0,5 · Moyen ×0,75 · Difficile ×1 · Impossible ×1,25. Les Bots ordinaires ont un tiers du plafond. La vitesse d’expansion seule ne révèle pas la difficulté.</p>
     </Callout>
-    <p>Ces 5 secondes sont précieuses — la plupart des joueurs les utilisent pour étendre leur premier cercle de territoire, assurant que la croissance de population n'est pas interrompue. Les Bots et Nations ont la même durée d'immunité, donc « rusher un Bot au spawn » ne fonctionne pas.</p>
-
-    <h2>Trois Priorités d'Ouverture</h2>
-    <ol>
-      <li><strong>Emplacement</strong> : Privilégiez les positions avec un équilibre côte + profondeur intérieure. La côte permet ports + navires de commerce, mais les positions purement côtières se font coincer par deux voisins ; l'intérieur pur a un plafond de population plus bas et pas de revenus commerciaux.</li>
-      <li><strong>Direction de première expansion</strong> : Poussez vers les zones de ressources/goulets (détroits, péninsules, vallées). Tenir les goulets géographiques signifie défendre contre plusieurs adversaires avec des forces minimales.</li>
-      <li><strong>Évaluation des voisins</strong> : Observez la vitesse d'expansion des voisins dans les 30 premières secondes. La difficulté des Nations peut être estimée par les courbes d'expansion :</li>
-    </ol>
-    <Callout type="spec" title="Difficulté des Nations et Multiplicateurs de Plafond">
-      <ul>
-        <li>Easy : ×0,5</li>
-        <li>Medium : ×0,75</li>
-        <li>Hard : ×1,0 (identique à Human)</li>
-        <li>Impossible : ×1,25</li>
-        <li>Bot : ÷3 (1/3 du plafond de base)</li>
-      </ul>
-    </Callout>
-
-    <h2>Chiffres Essentiels de l'Interface</h2>
-    <ul>
-      <li><strong>Troops / MaxTroops</strong> — Troupes actuelles / plafond de population, détermine le plafond d'attaque et de défense.</li>
-      <li><strong>Gold</strong> — Monnaie universelle pour toutes les constructions, générée automatiquement.</li>
-      <li><strong>Curseur Attack ratio</strong> — Glissez pour définir le pourcentage de troupes engagées par attaque.</li>
-      <li><strong>Menu Build</strong> — Entrée unifiée pour City/Port/DefensePost/SAM/Silo/Factory.</li>
-      <li><strong>Menu radial</strong> (refonte v24) — Clic droit sur votre territoire pour placer rapidement des bâtiments/sélectionner les paramètres d'attaque.</li>
-    </ul>
-
-    <h2>Rythme de Première Expansion</h2>
-    <p>Formule simplifiée de croissance des troupes : <code>toAdd = (10 + troops^0.73 / 4) × (1 - troops / maxTroops)</code>. Cela signifie :</p>
-    <ul>
-      <li>Plus on approche du plafond, plus la croissance ralentit — rester inactif mène au gaspillage par « saturation de population ».</li>
-      <li>L'expansion continue (augmenter constamment maxTroops) maintient la formule productive.</li>
-    </ul>
-    <Callout type="tip" title="Conseil Pro">
-      <p>Dans les 60 premières secondes, la <strong>vitesse d'expansion</strong> compte plus que les réserves de troupes. Accepter un bref « solde négatif » (troupes à 30%) pour saisir des goulets est acceptable — vous vous remplirez en quelques secondes.</p>
-    </Callout>
-
-    <h2>Erreurs Courantes de Débutant</h2>
-    <ul>
-      <li><strong>Spawn irréfléchi</strong> : Apparaître au milieu du continent sans se relocaliser immédiatement vers la côte signifie pas de ports ni de commerce plus tard.</li>
-      <li><strong>Construire une ville trop tôt</strong> : Dépenser 125k gold à 0 gold ralentit l'expansion. Attendez d'avoir ~200-300 tiles avant de placer votre première City.</li>
-      <li><strong>Gaspiller la fenêtre d'immunité</strong> : Ne pas utiliser pleinement les 5 secondes d'immunité, manquant le pic de densité d'expansion.</li>
-    </ul>
+    <h2>Lire les commandes</h2>
+    <p>Comparez les troupes au plafond puis vérifiez votre or. Le curseur règle la part engagée. Utilisez le menu de construction pour les bâtiments et le menu radial pour les actions locales.</p>
+    <h2>Première expansion</h2>
+    <p>Pour un humain en partie standard, la croissance avant arrondi suit la formule <code>Growth = (10 + troops^0.73 / 4) × (1 - troops / maxTroops)</code></p>
+    <p>La croissance ralentit près du plafond. Prenez des terres pour le relever tout en gardant de quoi défendre la prochaine frontière.</p>
+    <h2>Quand acheter une ville ?</h2>
+    <p>Si le plafond est loin et qu’un voisin avance, sécurisez la sortie. Si vous atteignez souvent le plafond derrière une frontière stable, comparez le prix de la ville au coût de protection de la route.</p>
   </article>
 </BaseLayout>
