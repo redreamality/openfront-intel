@@ -13,26 +13,21 @@ const base = import.meta.env.BASE_URL;
     <p>This site compiles resources for the open-source RTS game <a href="https://openfront.io/" target="_blank" rel="noopener">OpenFront.io</a>, covering:</p>
     <ul>
       <li>Systematic core mechanics guides (spawn, economy, military, nukes, alliances, trains...).</li>
-      <li>Unit / structure database (auto-synced from source code).</li>
-      <li>{maps.meta.total} maps listed and categorized.</li>
+      <li>Unit and structure prices are a snapshot.</li>
+      <li>{maps.meta.total} ({meta.upstreamVersion}) maps listed and categorized.</li>
       <li>Strategy guides and beginner tutorials.</li>
       <li>Version changelog analysis.</li>
     </ul>
     <p>For all players who want to take OpenFront.io seriously—especially those who want to <strong>turn intuition into numbers</strong>.</p>
 
     <h2>Data Sources</h2>
-    <p>All values (costs, damage, radii, cooldowns, map lists) are extracted by <code>scripts/extract-game-data.mjs</code> from the official repo <a href="https://github.com/openfrontio/OpenFrontIO" target="_blank" rel="noopener">openfrontio/OpenFrontIO</a>:</p>
-    <ul>
-      <li><code>src/core/configuration/Config.ts</code> — Unit costs and formulas.</li>
-      <li><code>src/core/game/Game.ts</code> — UnitType enum and groupings.</li>
-      <li><code>resources/maps/</code> — Map directory listing.</li>
-      <li><code>resources/changelog.md</code> — Version changes.</li>
-    </ul>
+    <p>The database uses a saved set of values. Its version below can differ from the game. For example, a Port listed at 125,000 can cost 250,000 after you build a Factory. Check the price in your match.</p>
+    <p><a href="https://github.com/openfrontio/OpenFrontIO/releases">Official game releases</a> · <a href="/mechanics/structures/#build-cost-compare">Compare building costs</a></p>
     <p>Current data snapshot:</p>
     <ul>
       <li><strong>OpenFrontIO version</strong>: {meta.upstreamVersion}</li>
       <li><strong>Last extraction</strong>: <code>{meta.generatedAt}</code></li>
-      <li><strong>Extraction mode</strong>: <code>{meta.source.includes('snapshot') ? 'embedded snapshot' : 'live source'}</code></li>
+      <li><a href="/changelog/v38/">OpenFront v38</a></li>
     </ul>
 
     <h2>Tech Stack</h2>

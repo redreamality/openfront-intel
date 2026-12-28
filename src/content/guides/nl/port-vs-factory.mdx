@@ -2,17 +2,19 @@
 title: "Port of Factory OpenFront: terugverdientijd en routes vergelijken"
 description: "Vergelijk de terugverdientijd van Port en Factory: gedeelde kosten, routes, Trade Ship- en Train-opbrengst, risico's en omslagpunten."
 pubDate: 2026-08-22
-updatedDate: 2026-08-22
+updatedDate: 2026-12-29
 tags: [port, factory, handel, trains, economie]
 category: Handleiding
 difficulty: Gemiddeld
-version: v33
-freshnessSummary: "Gecontroleerd tegen de officiële v0.33.7-tag: Port en Factory delen één kostenladder, Port-level verhoogt de betaling per schip niet, pity staat los van embargo en lobby-instellingen bepalen of Factory beschikbaar is."
+version: v0.38.5
+freshnessSummary: "v0.38.5 · Haven en fabriek delen de prijsladder, maar de vertrekbonussen tellen apart. Met één niveau van elk houden beide de factor 1,5."
 ---
 
 ## Direct antwoord: Port of Factory?
 
 **Vergelijk terugverdientijd, niet het gebouwicoon:** kies het netwerk waarvan voltooide Trade Ship- of Train-betalingen het volgende gedeelde level betalen voordat de route onveilig wordt.
+
+Haven en fabriek delen de prijsladder, maar de vertrekbonussen tellen apart. Met één niveau van elk houden beide de factor 1,5. [Vergelijk de volgende twee aankopen](/nl/mechanics/structures/#build-cost-compare).
 
 Deze pagina vergelijkt opbrengst; bouwtiming bepaalt wanneer je moet bouwen.
 
@@ -39,7 +41,7 @@ Koop je een van beide voor 125.000, dan kost het eerste level van het andere typ
 | Geen buitenlandse Port in verbonden water | Factory, als haltes bestaan | Port heeft geen bestemming |
 | Troops bereiken vaak hun maximum | Eerst City | Capaciteit is het knelpunt |
 
-## De gedeelde kostenladder
+### De gedeelde kostenladder
 
 Beide typen gebruiken het effectieve totaal van alle Port- en Factory-levels:
 
@@ -68,7 +70,7 @@ Veroverde gebouwen worden begrensd door de telling van zelf gebouwde levels. Een
 
 City heeft een aparte ladder. Een City kopen maakt Port of Factory niet duurder.
 
-## Wat een Port werkelijk koopt
+#### Wat een Port werkelijk koopt
 
 Een voltooide Port controleert elke tien ticks op een Trade Ship, ongeveer eenmaal per seconde.
 
@@ -78,7 +80,7 @@ Een schip heeft nog steeds een geldige bestemming nodig. Die Port moet van een a
 
 Een alliance is niet nodig. Elke andere speler is geldig zolang geen van beide partijen de ander een embargo oplegt.
 
-### Betaling van een Trade Ship
+**Betaling van een Trade Ship**
 
 Bij aankomst telt de werkelijk afgelegde afstand over watertiles:
 
@@ -105,32 +107,19 @@ De laatste kolom telt alleen de opbrengst van de broneigenaar. Beide betalingen 
 
 Lange routes duren langer en stellen het schip langer bloot. De tabel is alleen nuttig als de reis overleeft.
 
-### Wereldwijde onderdrukking en pity
+**Wereldwijde onderdrukking en pity**
 
-Het systeem leest het aantal actieve Trade Ships in de hele match:
+Een mislukte worp verbetert de volgende poging van die haven.
 
-```text
-base = 1 - sigmoid(globalShips, ln(2)/50, 400)
-odds = floor((100 / (rejections + 1)) / base)
-```
+Een embargo sluit een partner uit en telt niet als mislukte worp.
 
-Een poging slaagt met kans `1 / odds`. Het middenpunt van de wereldwijde sigmoid is 400 actieve schepen.
+Rond 330 actieve schepen halveert de verkeersfactor.
 
-De druk wordt dus merkbaarder wanneer de totale vloot die zone nadert en overschrijdt.
+Na een geslaagde worp is nog een bestemming nodig.
 
-`rejections` telt opeenvolgende mislukte willekeurige pogingen van deze Port. Elke mislukking verbetert de volgende kans.
+Het niveau telt mee.
 
-Het is een pity-timer, geen embargostraf en geen aantal spelers dat handel afwijst.
-
-Met een geldige bestemming en vast aantal schepen wacht een level-1 Port afgeleid ongeveer 12 seconden bij nul actieve schepen.
-
-Rond 400 is dat ongeveer 17 seconden en rond 600 ongeveer 51 seconden, inclusief pity.
-
-Dit zijn schattingen, geen timers. Het wereldwijde aantal verandert, levels voegen pogingen toe en een geslaagde controle kan nog steeds geen bestemming vinden.
-
-### Wat een Port-upgrade verandert
-
-Elk level voegt een poging per controle toe. Als bestemming verschijnt de Port bovendien eenmaal per level in de gewogen kandidatenlijst.
+Vanaf 300 tegels op beide assen samen kunnen afstandsrang en vriendschap het gewicht verhogen.
 
 Het Port-level staat **niet** in de Goldformule van het schip.
 
@@ -138,7 +127,7 @@ Upgraden verhoogt verwachte doorvoer en bestemmingsgewicht, niet de betaling van
 
 Upgrade als het water en de partners al bruikbaar zijn. Bouw elders als een andere kust of watermassa een werkelijk nieuwe route opent.
 
-## Wat een Factory werkelijk koopt
+#### Wat een Factory werkelijk koopt
 
 Een voltooide Factory wordt een Train station en trekt nabije Cities, Ports en Factories in een spoornetwerk.
 
@@ -153,33 +142,21 @@ De huidige grenzen zijn:
 
 Een visueel korte afstand kan mislukken als de pathfinder geen geldige route onder de padlimiet vindt.
 
-### Trains genereren
+**Trains genereren**
 
-Laat `F` het totale aantal Factory-levels van de eigenaar zijn. De noemer van de kans is:
+Tel je fabrieksniveaus apart.
 
-```text
-R(F) = (F + 10) * 15
-```
+De factor daalt van 1,5 bij één niveau tot 1,2 per niveau bij twee en verdwijnt vanaf zes.
 
-Elk Factory-level doet in zijn gebouw per tick één poging met kans `1 / R(F)`.
+Elke geschikte tick probeert elk niveau het tot het eerste succes.
 
-Eén fysiek gebouw maakt per tick maximaal één Train. Na succes begint voor dat gebouw ook een minimale cooldown van tien ticks.
+Die fabriek wacht daarna minstens 10 ticks.
 
-Als alle Factories level 1 zijn, is het verwachte netwerktotaal bij lage dichtheid ongeveer `F / R(F)`:
+Bij ongeveer 560 treineenheden op de kaart, inclusief wagons, halveert de vertrekkans ongeveer.
 
-| Totaal aantal Factory-levels F | Geschat gemiddeld interval |
-| ---: | ---: |
-| 1 | 16,5 seconden |
-| 2 | 9,0 seconden |
-| 3 | 6,5 seconden |
-| 5 | 4,5 seconden |
-| 10 | 3,0 seconden |
+[Factory](/nl/guides/factory-upgrades/) · `F = 1 → 1.5× | F = 2 → 1.2× | F ≥ 6 → 1×`
 
-Levels concentreren in één Factory geeft iets minder dan deze benadering.
-
-Meerdere geslaagde pogingen in dezelfde tick leveren daar nog steeds maar één Train op.
-
-### Bestemming en betaling per halte
+**Bestemming en betaling per halte**
 
 De Factory kiest willekeurig een geschikte City of Port in haar cluster. Geschikte stations worden gelijkmatig bemonsterd.
 
@@ -204,7 +181,7 @@ Train-inkomen heeft geen directe afstandsbonus. Meer afstand betekent alleen mee
 
 Een langere route verdient meer als zij extra nuttige haltes passeert, maar de haltestraf verlaagt later de marginale waarde.
 
-### Wat een Factory-upgrade verandert
+**Wat een Factory-upgrade verandert**
 
 Een upgrade verhoogt het totale aantal levels en voegt in die Factory een poging toe. Zij maakt geen tweede stationlocatie.
 
@@ -212,39 +189,33 @@ Upgrade wanneer de topologie goed is en alleen doorvoer knelt.
 
 Bouw een ander gebouw wanneer die locatie een nieuw beschermd cluster verbindt of het risico van één enkel punt verlaagt.
 
-## Beschikbaarheid in huidige matches
+#### Beschikbaarheid in huidige matches
 
-Factory is instelbaar. Een lobby kan haar in `disabledUnits` zetten; de engine voert dan ook geen spoorclusters uit.
-
-De officiële openbare playlists van v0.33.7 gebruiken standaard een lege lijst.
-
-De oude bewering dat Trains alleen in singleplayer en privélobby's bestaan, is daarom niet meer juist.
-
-Controleer nog steeds de modifiers van de match. Beschikbaar in openbare defaults betekent niet actief in elke aangepaste lobby.
+Ook openbare partijen kunnen treinen hebben. Kijk of de lobby fabrieken toestaat.
 
 ## Vier realistische investeringsvergelijkingen
 
-### 1. Eerste Port met route van 100 tiles
+**1. Eerste Port met route van 100 tiles**
 
 De Port kost 125.000. Een normale aankomst levert haar eigenaar ongeveer 5.185 op, dus er zijn 25 aankomsten nodig voor de statische kosten.
 
 Dit is een zwakke route, tenzij zij uitzonderlijk veilig is of extra strategische marinewaarde heeft.
 
-### 2. Eerste Port met route van 400 tiles
+**2. Eerste Port met route van 400 tiles**
 
 Elke aankomst levert ongeveer 91.443 op. Twee voltooide reizen passeren de statische kosten van de Port.
 
 De werkelijke keuze hangt af van overleving, vaartijd en een partner die geen embargo instelt.
 
-### 3. Eerste Factory met bestaande eigen City
+**3. Eerste Factory met bestaande eigen City**
 
 De Factory kost 125.000. Een Train met één self-halte betaalt 10.000; de dertiende voltooide Train passeert dus de kosten.
 
-De benadering voor level 1 geeft één Train per 16,5 seconden. Dertien lanceringen duren ongeveer 214,5 seconden vóór de reistijd.
+Komen de eerste twee betalingen van je eigen stad? Dan ontbreken er nog elf. Start geen stopwatch zodra de bouw klaar is.
 
 Trains kunnen overlappen. Reistijd verschuift de aankomsten, maar maakt niet noodzakelijk het hele netwerk serieel.
 
-### 4. Eerste Factory met een geallieerde halte
+**4. Eerste Factory met een geallieerde halte**
 
 Een ally-halte betaalt 35.000 aan de Train-eigenaar en 35.000 aan de stationeigenaar.
 
@@ -252,37 +223,37 @@ Vier voltooide Trains passeren de investering van 125.000 door de Factory-eigena
 
 Dit is gedeelde groei, geen privé-arbitrage. De bondgenoot groeit ook, en relatie of embargo kan latere betalingen veranderen.
 
-## Beslisvolgorde voor Port of Factory
+### Beslisvolgorde voor Port of Factory
 
-### 1. Controleer of het netwerk Gold kan afrekenen
+**1. Controleer of het netwerk Gold kan afrekenen**
 
 Voor Port heb je een buitenlandse Port zonder embargo in verbonden water nodig. Voor Factory heb je een beschermde City of Port in het spoorcluster nodig.
 
 Is het antwoord nee, wacht dan met de aankoop.
 
-### 2. Bereken de volgende gedeelde prijs
+**2. Bereken de volgende gedeelde prijs**
 
 Tel Port- en Factory-levels samen. Begroot niet met de basisrij van 125.000 als je een van beide al bezit of hebt geüpgraded.
 
-### 3. Schat één voltooide betaling
+**3. Schat één voltooide betaling**
 
 Voor Port gebruik je de echte waterafstand en alleen jouw ontvangst. Voor Factory gebruik je de stationsrelatie en eerdere handelshaltes.
 
-### 4. Voeg tijd en overleving toe
+**4. Voeg tijd en overleving toe**
 
 Een statisch aantal aankomsten is geen tijdsgarantie. Voeg wachten, afstand, veroveringsrisico, routewijzigingen en Gold-multiplier toe.
 
-### 5. Vergelijk beschermingskosten
+**5. Vergelijk beschermingskosten**
 
 Zeehandel kan Warships of een veiligere Port vereisen. Spoorhandel kan een diepere kern of alternatieve route nodig hebben.
 
 De beste brutoformule kan na bescherming en vervanging verliezen.
 
-### 6. Kies upgrade of uitbreiding
+**6. Kies upgrade of uitbreiding**
 
 Upgrade een bewezen netwerk voor doorvoer. Bouw nieuw als de locatie een route, verbinding of redundantie creëert.
 
-## Wanneer City eerst moet komen
+#### Wanneer City eerst moet komen
 
 Port en Factory lossen een Goldstroomprobleem op. City lost een probleem met de troepenlimiet op.
 
@@ -292,71 +263,67 @@ Zijn Troops ver onder de limiet, dan is inkomen of overleving waarschijnlijk de 
 
 Lees de [gids voor troepengroei](/nl/guides/population-growth/) voordat je elk saldo van 125.000 als handelsbudget behandelt.
 
-## Counters en mislukte keuzes
+#### Counters en mislukte keuzes
 
-### Veel Ports op een korte route
+**Veel Ports op een korte route**
 
 De inkomens-sigmoid straft afstanden onder 300 hard. Extra Ports schuiven ook de gedeelde kostenladder door.
 
-### Pity als embargostraf uitleggen
+**Pity als embargostraf uitleggen**
 
 Embargo verwijdert bestemmingen. Mislukte willekeurige pogingen verhogen pity. Het zijn aparte mechanismen.
 
-### Meer betaling verwachten van Port-level
+**Meer betaling verwachten van Port-level**
 
 Dezelfde reis betaalt naar afstand, niet naar level. Upgrade voor meer pogingen, niet voor een hoger enkel bedrag.
 
-### Factory zonder handelshalt bouwen
+**Factory zonder handelshalt bouwen**
 
 Een Factory kan rails tekenen, maar Gold ontstaat alleen bij Cities en Ports. Controleer het cluster vóór aankoop.
 
-### Spoor alleen voor afstand verlengen
+**Spoor alleen voor afstand verlengen**
 
 Train-Gold heeft geen afstandsterm. Extra pad is een kostenpost wanneer het geen nuttige haltes bereikt.
 
-### Het inkomen van beide partijen als eigen tellen
+**Het inkomen van beide partijen als eigen tellen**
 
 Zeehandel en externe spoorhandel maken Gold voor beide eigenaren. Jouw ROI gebruikt alleen het bedrag dat jouw speler krijgt.
 
-### Alle knooppunten concentreren
+**Alle knooppunten concentreren**
 
 Een compacte kern is normaal makkelijk te beschermen, maar blijft gevoelig voor verovering en nucleaire schade.
 
 Breng route-efficiëntie en redundantie in balans.
 
-### Een verouderde spelmodusbeperking herhalen
+#### Veelgestelde vragen
 
-Factory kan worden uitgeschakeld, maar de openbare v0.33.7-defaults doen dat niet. Lees de lobbyinstellingen in plaats van de modusnaam.
-
-## Veelgestelde vragen
-
-### Kost de eerste Factory altijd 125.000?
+**Kost de eerste Factory altijd 125.000?**
 
 Nee. Bezit je al één Port- of Factory-level, dan kost het volgende gedeelde level normaal 250.000.
 
-### Verhoogt een Port-upgrade de schipbetaling?
+**Verhoogt een Port-upgrade de schipbetaling?**
 
 Nee. Zij voegt pogingen en bestemmingsgewicht toe. De betaling leest afgelegde afstand en Gold-multiplier.
 
-### Verhoogt een embargo de pity?
+**Verhoogt een embargo de pity?**
 
 Nee. Pity telt mislukte willekeurige pogingen. Embargo verandert of een bestemming geldig is.
 
-### Kunnen Trains in openbare matches rijden?
+**Kunnen Trains in openbare matches rijden?**
 
-Ja onder de openbare v0.33.7-defaults. Een aangepaste lobby kan Factory nog steeds uitschakelen.
+Ook openbare partijen kunnen treinen hebben. Kijk of de lobby fabrieken toestaat.
 
-### Zijn langere Train-routes winstgevender?
+**Zijn langere Train-routes winstgevender?**
 
 Niet direct. De betaling hangt af van relatie en aantal haltes, niet van afstand.
 
-### Wat is veiliger, Port of Factory?
+**Wat is veiliger, Port of Factory?**
 
 Dat hangt van de kaart af. Warships vallen zeeverkeer aan; landstations kunnen worden veroverd of geraakt door nukes.
 
 Kies het netwerk dat je huidige positie kan beschermen.
 
-### Tweede knooppunt of upgrade?
+**Tweede knooppunt of upgrade?**
 
 Upgrade als de route werkt en alleen doorvoer mist. Bouw nieuw als de locatie nieuw water, een cluster of redundantie opent.
 
@@ -368,30 +335,11 @@ Kies je een Factory, lees dan de [gids voor treinnetwerken](/nl/guides/train-net
 
 Lees vóór de eerste Port of Factory in Team de [gids voor Team-economieruimte](/nl/guides/team-economy-space/) om kust en spoorcorridor te reserveren, de betaler te benoemen en een stopsignaal vast te leggen.
 
-## Officiële bronnen en versiegrens
+#### Officiële bronnen en versiegrens
 
-Deze gids gebruikt de officiële [v0.33.7 Release](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.33.7) en tag als gedragsgrens.
-
-Kosten, schipbetalingen, wereldwijde onderdrukking, Train-Gold en spoorlimieten staan in [Config.ts](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.7/src/core/configuration/Config.ts).
-
-Port-pogingen en bestemmingsgewicht staan in [PortExecution.ts](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.7/src/core/execution/PortExecution.ts).
-
-Beweging en afrekening staan in [TradeShipExecution.ts](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.7/src/core/execution/TradeShipExecution.ts).
-
-Verbinding staat in [FactoryExecution.ts](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.7/src/core/execution/FactoryExecution.ts).
-
-Train-generatie staat in [TrainStationExecution.ts](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.7/src/core/execution/TrainStationExecution.ts).
-
-Bestemmingskeuze en haltebetaling staan in [TrainStation.ts](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.7/src/core/game/TrainStation.ts).
-
-Routelimieten staan in [RailNetworkImpl.ts](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.7/src/core/game/RailNetworkImpl.ts).
-
-De sitegegevens registreren extract-checkout `0668045fa926eaa6d6995561a8e13fd8126895b6` en redactiereeks `v33` apart.
-
-Die checkout is metadata voor reproduceerbaarheid en niet de v0.33.7-tag.
+[OpenFront v0.38.5](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.38.5) · [EngineConfig](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.5/packages/engine/src/configuration/EngineConfig.ts) · [PortExecution](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.5/packages/engine/src/execution/PortExecution.ts) · [TrainStationExecution](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.5/packages/engine/src/execution/TrainStationExecution.ts) · [TrainStation](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.5/packages/engine/src/game/TrainStation.ts)
 
 Lees voor het totale budget de [economische basis](/nl/strategies/economy-fundamentals/). Gebruik voor capaciteit de [gids voor troepengroei](/nl/guides/population-growth/).
-
 
 Voor versiespecifiek timing na de spawn-kurveverandering in v0.34.12, lees de [Port- en Fabriek-timinggids](/nl/guides/frontload-port-factory-investment/).
 

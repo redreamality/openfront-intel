@@ -2,17 +2,19 @@
 title: "OpenFront op mobiel: tikken, aanvallen, bouwen en vloten sturen"
 description: "Speel OpenFront op je telefoon zonder onbedoelde aanvallen: leer tikken, slepen, knijpen, het radiale menu, aanvalsratio, bouwen, kernwapens en Warship-selectie."
 pubDate: 2026-09-07
-updatedDate: 2026-11-13
+updatedDate: 2026-12-29
 tags: [mobile, controls, touch, radial-menu, warships]
 category: Gids
 difficulty: Beginner
-version: v36
-freshnessSummary: "De mobiele bouwbalk van v36 is op 2026-11-13 gecontroleerd aan de formele v0.36.2 Release. Gebaardrempels en vlootdetails behouden hun v0.33.14-controlegrens; dit is geen volledige hercontrole van alle bediening."
+version: v0.38.5
+freshnessSummary: "v0.38.5 · In de staande stand staat de eenhedenbalk rechts. Verschuif de kaart als de balk je doel bedekt. Controleer voor je weer tikt of er nog een raketvoorbeeld actief is."
 ---
 
 ## Direct antwoord: maak van ieder mobiel commando drie bewuste stappen
 
-Voor gebouwen, Warships en raketten heeft v36 op telefoons en tablets een permanente bouwbalk. Kies een item, tik op de kaart voor een voorbeeld, tik elders om dat te verplaatsen en tik opnieuw op het voorbeeld om te bouwen of lanceren. Voor deze aankopen is het radiale menu niet meer nodig. Controleer het doel vóór de laatste tik, zeker bij een raket die niet terug kan.
+In de staande stand staat de eenhedenbalk rechts. Verschuif de kaart als de balk je doel bedekt. Controleer voor je weer tikt of er nog een raketvoorbeeld actief is.
+
+Voor gebouwen, Warships en raketten heeft v0.38.5 op telefoons en tablets een permanente bouwbalk. Kies een item, tik op de kaart voor een voorbeeld, tik elders om dat te verplaatsen en tik opnieuw op het voorbeeld om te bouwen of lanceren. Voor deze aankopen is het radiale menu niet meer nodig. Controleer het doel vóór de laatste tik, zeker bij een raket die niet terug kan.
 
 Tik op land of water om het radiale menu te openen, sleep met een vinger om de kaart te verschuiven, knijp met twee vingers om te zoomen en houd 800 ms vast voordat je sleept om Warships in een vak te selecteren. Gebruik voor elke aanval **TAP**: controleer het **Target**, stel de **Amount** in en **Pause** bij het voorbeeld. Zo voorkom je fouten die op een klein scherm je reserve kosten.
 
@@ -20,7 +22,7 @@ OpenFront werkt in een moderne mobiele browser zonder aparte download; de pagina
 
 Zie een gewone tik als een verzoek om beschikbare acties, niet als een universele aanvalsknop. Buiten de spawnfase stuurt de getagde client een tik op land naar het contextmenu van die tile. Op water gebeurt hetzelfde zolang geen Warship is geselecteerd; met een geselecteerd Warship wordt water een mogelijke bestemming. Tijdens een niet-willekeurige spawn stuurt alleen een geldige tik op vrij, onbewerkt land een spawnintentie. De betekenis hangt dus af van fase, terrein, eigenaar en huidige selectie. Lees die toestand voordat je je vinger optilt.
 
-Verplaats de camera met een duidelijke sleepbeweging. De handler van v0.33.14 gebruikt een Manhattan-drempel van 10 client-pixels: horizontale plus verticale beweging onder 10 wordt nog als tik behandeld. Dit is een implementatiegrens, geen afstand die je tijdens een gevecht moet afmeten. De praktische regel is eenvoudiger: sleep beslist wanneer je verkent en tik schoon wanneer je kiest. Een aarzelende miniswipe kan aan de verkeerde kant van de drempel eindigen, vooral bij een drukke grens.
+Verplaats de camera met een duidelijke sleepbeweging. De handler van v0.38.5 gebruikt een Manhattan-drempel van 10 client-pixels: horizontale plus verticale beweging onder 10 wordt nog als tik behandeld. Dit is een implementatiegrens, geen afstand die je tijdens een gevecht moet afmeten. De praktische regel is eenvoudiger: sleep beslist wanneer je verkent en tik schoon wanneer je kiest. Een aarzelende miniswipe kan aan de verkeerde kant van de drempel eindigen, vooral bij een drukke grens.
 
 Zoom met twee vingers. Zodra de tweede touch begint, annuleert de client een wachtende long press, zodat knijpen niet onverwacht in vlootselectie overgaat. Zoom in voordat je een klein gebouw, een smalle kust, een compacte vloot of een grens van een tile kiest. Zoom pas uit nadat het commando is afgerond. Een doel dat onder je duim of naast een bijna identieke tile verdwijnt, is nog niet klaar voor een onomkeerbare actie.
 
@@ -38,7 +40,7 @@ Een schone tik doet het tegenovergestelde. Stop de camera, plaats je vingertop o
 
 Knijpzoom is een toestand met twee pointers. De getagde handler volgt afstand en middelpunt tussen beide touches, zet een betekenisvolle afstandsverandering om in zoom en voorkomt dat de tweede vinger een wachtende long press voltooit. Zet de vingers rond het gebied dat in beeld moet blijven, knijp tot kust, grens of groep los van de omgeving staat en til beide vingers op. Laat niet een vinger liggen terwijl de andere al een actie kiest. Rond eerst de camera-ingreep af, laat de kaart stabiliseren en begin daarna een nieuw commando.
 
-Long press is voor het vakselecteren van Warships. De officiele v0.33.14-code start deze modus na 800 ms. Er verschijnt een kruisdraad en een daaropvolgende sleep tekent het vak. Beweeg je voor het aflopen van de timer minstens 10 client-pixels, dan vervalt de wachtende hold en verschuift de kaart. Alleen vasthouden zonder vak onderdrukt de volgende tik, zodat niet alsnog een radiaal menu verschijnt. Deze beveiligingen helpen, maar kiezen niet de juiste schepen. Teken zo dat de wacht aan de andere kust buiten het vak blijft.
+Long press is voor het vakselecteren van Warships. De officiele v0.38.5-code start deze modus na 800 ms. Er verschijnt een kruisdraad en een daaropvolgende sleep tekent het vak. Beweeg je voor het aflopen van de timer minstens 10 client-pixels, dan vervalt de wachtende hold en verschuift de kaart. Alleen vasthouden zonder vak onderdrukt de volgende tik, zodat niet alsnog een radiaal menu verschijnt. Deze beveiligingen helpen, maar kiezen niet de juiste schepen. Teken zo dat de wacht aan de andere kust buiten het vak blijft.
 
 <div class="my-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Touch-toestanden van OpenFront op mobiel">
   <div class="border border-iron-700 bg-iron-900 p-4"><strong class="text-cannon-400">Tik</strong><p class="mt-2 text-sm text-iron-300">Kies geldig vrij land tijdens handmatige spawn; vraag daarna acties voor de aangeraakte tile.</p></div>
@@ -134,7 +136,7 @@ Vertel in Team naar welk water je beweegt, niet alleen dat de vloot geselecteerd
 
 ## Scenario een: een grensaanval van 20% op een telefoon van 390 px
 
-Neem een publieke FFA onder v0.33.14 aan op een telefoon met een CSS-viewport van 390 pixels. Je land heeft 600.000 huidige Troops, de zichtbare aanvalsratio staat op 20% en een westelijke Bot grenst via een smalle vlakte. Een tweede menselijke speler raakt je zuidoostrand. Je wilt 120.000 Troops naar het westen sturen en de rest als herstel en afschrikking bewaren. Viewport, spelers, terrein, ratio en aantallen zijn onderwijsveronderstellingen, geen belofte over een benoemde kaart of jouw opgeslagen instelling.
+Neem een publieke FFA onder v0.38.5 aan op een telefoon met een CSS-viewport van 390 pixels. Je land heeft 600.000 huidige Troops, de zichtbare aanvalsratio staat op 20% en een westelijke Bot grenst via een smalle vlakte. Een tweede menselijke speler raakt je zuidoostrand. Je wilt 120.000 Troops naar het westen sturen en de rest als herstel en afschrikking bewaren. Viewport, spelers, terrein, ratio en aantallen zijn onderwijsveronderstellingen, geen belofte over een benoemde kaart of jouw opgeslagen instelling.
 
 Begin met Target. Zoek in overzicht de westelijke Bot, de zuidoostelijke mens en de vorm van beide grenzen. Val nog niet aan. Pan met een besliste sleep die in je veilige kern begint en duidelijk verder reist dan de 10 client-pixels van de tikdrempel. Pinch rond het westelijke contact totdat de Bot-tile en een naburige menselijke tile visueel losstaan. Til beide vingers op. Een target dat onder de duim verdwijnt is niet voldoende gescheiden.
 
@@ -184,6 +186,6 @@ De modus verandert de kosten van fouten. Publieke FFA beloont aandacht voor derd
 
 Ook apparaatindeling verandert de workflow zonder de spelregels te wijzigen. De getagde iOS-tekst vraagt spelers OpenFront aan het Home Screen toe te voegen voor fullscreen wanneer de browser zelf dat niet ondersteunt. Extra verticale ruimte vermindert paneeloverlap, maar maakt een afgedekt doel niet geldig. Een tablet toont meer kaart met dezelfde touchsemantiek. Verberg op een telefoon alleen panelen wanneer je weet hoe je hun informatie terughaalt; een schoon beeld zonder events is geen beter overzicht.
 
-De v0.33.14-grens is precies. De formele [v0.33.14 Release](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.33.14) wijzigt scrollen in modals, niet de spelregels. Touchgedrag komt uit de getagde [InputHandler.ts](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.14/src/client/InputHandler.ts), context voor land, water en schepen uit [WarshipSelectionController.ts](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.14/src/client/controllers/WarshipSelectionController.ts), uitleg voor mobiel radiaal menu en events uit de [Engelse interfaceteksten](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.14/resources/lang/en.json), en drempelgedrag uit de [invoertests](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.14/tests/InputHandler.test.ts). Onuitgebrachte wijzigingen op `main` worden hier niet als beschikbare controls gepresenteerd.
+[v38.4](/nl/changelog/v38/) · [OpenFront v0.38.5](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.5/src/client/InputHandler.ts) · 800 ms / 10 px
 
 Lees verder op basis van intentie. Gebruik [Sneltoetsen](/nl/guides/hotkeys/) wanneer je naar desktop gaat, [Landgevecht](/nl/guides/land-combat/) voordat je kracht kiest, [Defense Posts](/nl/guides/defense-posts/) voordat je een vaste lijn plaatst, [Warship-ervaring](/nl/guides/warship-veterancy/) voor je een beschadigde vloot riskeert en [Nucleaire afschrikking](/nl/strategies/nuclear-deterrence/) voordat je een wapen activeert. De mobiele gids is voltooid wanneer een speler kan kijken, selecteren, bevestigen, controleren en resetten zonder dat een gebaar in het volgende lekt.
