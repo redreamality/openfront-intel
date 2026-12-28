@@ -13,23 +13,22 @@ import structures from '../../../data/structures.json';
   <article class="container-prose py-10 prose prose-invert max-w-none">
     <BuildCostComparison />
     <h2>全部 6 种建筑</h2>
+    <p><a href="/zh/about/">v35</a> · <a href="https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.38.5">v0.38.5</a> — 单位与建筑标价来自数据快照。</p>
     <UnitTable units={structures} showCategory={false} />
 
     <h2>City — 人口工厂</h2>
     <ul>
-      <li>每级 +250,000 部队上限，叠加 4 级最高 +1,000,000。</li>
-      <li>v24 起<strong>不再需要先建港口</strong>，可直接放任意领土（含内陆）。</li>
-      <li>同时是火车站点，决定铁路网拓扑。</li>
+      <li>城市每建成一级，常规兵力上限增加 250,000。五级共增加 1,250,000，并非四级封顶。</li>
+      <li>内陆也能建城市。选在安全的铁路沿线，还能让列车停靠结算。</li>
     </ul>
     <Callout type="tip" title="买城节奏">
-      <p>优先级：<strong>第 1 城 &gt; 港口 &gt; 第 2 城 &gt; 防御工事 &gt; 第 3 城 &gt; 导弹井</strong>。第 4 城开始性价比下降，转去升级旧城。</p>
+      <p>兵力经常顶满就升级城市。如果还有余量却缺金币，先确认商船或列车能否跑完一趟。 <a href="/zh/guides/port-vs-factory/">比较建筑成本: Port / Factory</a></p>
     </Callout>
 
     <h2>Port — 海上枢纽</h2>
     <ul>
-      <li>提供贸易船、运输船、战舰生成。</li>
-      <li>等级越高，贸易船刷新概率与单船收益越高。</li>
-      <li>与 Factory 共享 <code>2^n × 125k</code> 计数；先排 Port 还是 Factory 决定第 4 座 6 位数的归属。</li>
+      <li>港口需要同一连通水域内另一名可贸易玩家的港口。升级增加发船机会，同一航程的单船收益不变。</li>
+      <li>港口与工厂共用价格阶梯。各建一座，第二座需 250,000。</li>
     </ul>
 
     <h2>Factory — 火车工厂</h2>
@@ -37,24 +36,20 @@ import structures from '../../../data/structures.json';
 
     <h2>DefensePost — 瓶颈守门员</h2>
     <ul>
-      <li>30 tiles 范围内 mag ×5 / speed ×3。</li>
+      <li>守住 30 格内的狭窄通道，预留 50 tick 施工时间。</li>
       <li>成本 <code>min(250k, (n+1)×50k)</code>：第 1~4 座 50k → 100k → 150k → 200k，第 5 座起封顶 250k。</li>
-      <li>建造时长 50 ticks（5 秒），可临时填补防线。</li>
     </ul>
 
     <h2>SAM Launcher — 核盾</h2>
     <ul>
       <li>使用同一套弹道与时间判定拦截 AtomBomb、HydrogenBomb 和<strong>飞行中的 MIRV 弹头</strong>；分裂前的载体不是目标。</li>
-      <li>射程 <code>150 − 480/(level+5)</code>：默认 70 → 五级约 140，逼近上限 150。</li>
+      <li>射程: <code>150 − 480/(L + 5)</code> · L1 → 70 · L5 → 102.</li>
       <li>建造时长 300 ticks（30 秒），冷却 90 ticks。</li>
-      <li>v24：AI 核弹会主动避开 SAM 覆盖区，因此首座 SAM 就有威慑作用。</li>
     </ul>
 
     <h2>Missile Silo — 进攻火药库</h2>
     <ul>
-      <li>核弹发射台，建造时长 100 ticks。</li>
-      <li>升级提升装填速度（缩短可连发间隔）。</li>
-      <li>多 Silo 是「同时齐射」的硬性前提。</li>
+      <li>导弹井建造需要 100 tick。升级会占用发射位，同一井的两次出弹至少间隔 1 tick。</li>
     </ul>
 
     <Callout type="warn" title="不同建筑的占领规则不同">

@@ -1,5 +1,7 @@
 # 工具、路径与文件系统 runbook
 
+- 2026-12-29：五语首页为独立路径，先 `rg --files src/pages` 定位；Windows 用 `rg -g 'audit*.mjs' scripts`，不传未展开的通配路径。`Get-Content -Head` 只接一个整数，截断文本用 `Select-Object` 或按实际长度截取，不使用不存在的 `cut-string`。防御倍率在 EngineConfig，非 Config。移除来源段后德语末节曾降至 392 词，补操作例后复审；核心版本白名单与单篇小节、全篇标题数和 240 字符段落限制须分别核对。
+
 - 2026-12-28：v0.38.5 不再沿用旧文章中的 `src/core` 路径，先用 `rg --files` 定位 `packages/engine` 与 `packages/engine-lib`，分别查 EngineConfig、Config 和 SpawnImmunity。多语行长不同，预览用 `slice` 或按实际长度截取，避免固定长度 `Substring` 越界。
 
 - 2026-12-22：遍历 runs 时旧快照可为 JSON `null`，先验证对象与 intent，再读 status；不能将空快照视为待恢复任务。PowerShell 检索脚本改用目录和 `-g`，补丁以实际 UTF-8 标题定位。v38.3 的 Config.ts 从 `packages/engine-lib/src` 定位，从 `packages/engine/src` 只回退一级会 404。SEO 退出 1 以同一基线构建的完整诊断集比较。

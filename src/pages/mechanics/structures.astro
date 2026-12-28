@@ -13,23 +13,22 @@ import structures from '../../data/structures.json';
   <article class="container-prose py-10 prose prose-invert max-w-none">
     <BuildCostComparison />
     <h2>All 6 Structures</h2>
+    <p><a href="/about/">v35</a> · <a href="https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.38.5">v0.38.5</a> — Unit and structure prices are a snapshot.</p>
     <UnitTable units={structures} showCategory={false} />
 
     <h2>City — Population Factory</h2>
     <ul>
-      <li>Each level +250,000 troop cap, max 4 levels = +1,000,000.</li>
-      <li>v24: <strong>no longer requires port first</strong>, can place anywhere (including inland).</li>
-      <li>Also serves as train station, defining railway network topology.</li>
+      <li>Each completed City level adds 250,000 to normal troop capacity. Level 5 adds 1,250,000 in total.</li>
+      <li>Build inland near a protected rail line. A City gives a train somewhere to earn Gold.</li>
     </ul>
     <Callout type="tip" title="City Build Order">
-      <p>Priority: <strong>1st City &gt; Port &gt; 2nd City &gt; DefensePost &gt; 3rd City &gt; Missile Silo</strong>. 4th city onward has diminishing returns—upgrade existing cities instead.</p>
+      <p>At your troop cap? Add a City level. If you still have room but lack Gold, check whether a ship or train can finish a trip first. <a href="/guides/port-vs-factory/">Compare building costs: Port / Factory</a></p>
     </Callout>
 
     <h2>Port — Naval Hub</h2>
     <ul>
-      <li>Enables trade ships, transport ships, warship spawning.</li>
-      <li>Higher level = better trade ship spawn rate and per-ship revenue.</li>
-      <li>Shares <code>2^n × 125k</code> cost counter with Factory; build order determines which hits 6-figure costs first.</li>
+      <li>A Port needs another player’s trading Port on connected water. More levels add launch chances, not Gold per identical voyage.</li>
+      <li>Port and Factory share the same price steps. Buy one of each and the second costs 250,000.</li>
     </ul>
 
     <h2>Factory — Train Production</h2>
@@ -37,24 +36,20 @@ import structures from '../../data/structures.json';
 
     <h2>DefensePost — Chokepoint Guardian</h2>
     <ul>
-      <li>30 tiles range: mag ×5 / speed ×3.</li>
+      <li>Protect a narrow approach within 30 tiles. Allow 50 ticks for construction.</li>
       <li>Cost: <code>min(250k, (n+1)×50k)</code>: posts 1-4 cost 50k → 100k → 150k → 200k, 5th+ capped at 250k.</li>
-      <li>Build time 50 ticks (5 seconds), can emergency-fill defensive gaps.</li>
     </ul>
 
     <h2>SAM Launcher — Nuclear Shield</h2>
     <ul>
       <li>Intercepts AtomBomb, HydrogenBomb, and <strong>in-flight MIRV warheads</strong> through the same trajectory and timing checks. The pre-split carrier is not a target.</li>
-      <li>Range: <code>150 − 480/(level+5)</code>: default 70 → level 5 ≈ 140, approaching cap of 150.</li>
+      <li>Range: <code>150 − 480/(L + 5)</code> · L1 → 70 · L5 → 102.</li>
       <li>Build time 300 ticks (30 seconds), cooldown 90 ticks.</li>
-      <li>v24: AI nukes actively avoid SAM coverage, so first SAM provides deterrence value.</li>
     </ul>
 
     <h2>Missile Silo — Offensive Arsenal</h2>
     <ul>
-      <li>Nuclear launch platform, build time 100 ticks.</li>
-      <li>Upgrades improve reload speed (shorter salvo intervals).</li>
-      <li>Multiple Silos required for simultaneous volleys.</li>
+      <li>One Silo takes 100 ticks to build. Upgrading it reserves a launch slot. Shots from the same Silo leave at least one tick apart.</li>
     </ul>
 
     <Callout type="warn" title="Capture Rules Differ by Building">

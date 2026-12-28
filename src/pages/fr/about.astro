@@ -13,26 +13,21 @@ const base = import.meta.env.BASE_URL;
     <p>Ce site rassemble des ressources autour du jeu RTS open source <a href="https://openfront.io/" target="_blank" rel="noopener">OpenFront.io</a>, couvrant :</p>
     <ul>
       <li>Explication systématique des mécaniques de base (spawn, économie, militaire, armes nucléaires, alliances, trains, etc.).</li>
-      <li>Base de données numérique des unités / structures (synchronisée automatiquement depuis le code source).</li>
-      <li>Liste et catégories des {maps.meta.total} cartes.</li>
+      <li>Les prix des unités et bâtiments sont un instantané.</li>
+      <li>Liste et catégories des {maps.meta.total} ({meta.upstreamVersion}) cartes.</li>
       <li>Stratégies tactiques et tutoriels pour débutants.</li>
       <li>Lecture des journaux de mise à jour.</li>
     </ul>
     <p>Destiné à tous les joueurs qui veulent prendre OpenFront.io au sérieux — surtout ceux qui veulent <strong>quantifier leur ressenti en chiffres</strong>.</p>
 
     <h2>Sources des données</h2>
-    <p>Toutes les valeurs numériques (coûts, dégâts, rayons, cooldowns, liste de cartes) sont extraites par <code>scripts/extract-game-data.mjs</code> depuis le dépôt officiel <a href="https://github.com/openfrontio/OpenFrontIO" target="_blank" rel="noopener">openfrontio/OpenFrontIO</a>, en lisant les fichiers suivants :</p>
-    <ul>
-      <li><code>src/core/configuration/Config.ts</code> — coûts des unités et formules.</li>
-      <li><code>src/core/game/Game.ts</code> — énumération UnitType et groupements.</li>
-      <li><code>resources/maps/</code> — listing des cartes.</li>
-      <li><code>resources/changelog.md</code> — changements de version.</li>
-    </ul>
+    <p>La version de la base ci-dessous peut différer de votre partie. Un port affiché à 125 000 coûte par exemple 250 000 après la construction d’une usine. Vérifiez le prix en jeu.</p>
+    <p><a href="https://github.com/openfrontio/OpenFrontIO/releases">Versions officielles</a> · <a href="/fr/mechanics/structures/#build-cost-compare">Comparer les coûts</a></p>
     <p>Snapshot actuel des données :</p>
     <ul>
       <li><strong>Version OpenFrontIO</strong> : {meta.upstreamVersion}</li>
       <li><strong>Dernière collecte</strong> : <code>{meta.generatedAt}</code></li>
-      <li><strong>Mode de collecte</strong> : <code>{meta.source.includes('snapshot') ? 'embedded snapshot' : 'live source'}</code></li>
+      <li><a href="/fr/changelog/v38/">OpenFront v38</a></li>
     </ul>
 
     <h2>Stack technique</h2>

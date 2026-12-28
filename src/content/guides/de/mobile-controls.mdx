@@ -2,17 +2,19 @@
 title: "OpenFront Mobile-Steuerung: Tippen, angreifen, bauen und Flotten führen"
 description: "Spiele OpenFront auf dem Handy ohne Fehlangriffe: Touch-Gesten, Radialmenü, Angriffsverhältnis, Bauen, Nuklearwaffen und Warship-Auswahl."
 pubDate: 2026-09-07
-updatedDate: 2026-11-13
+updatedDate: 2026-12-29
 tags: [mobile, controls, touch, radial-menu, warships]
 category: Guide
 difficulty: Beginner
-version: v36
-freshnessSummary: "Die mobile Bauleiste von v36 wurde am 2026-11-13 anhand des offiziellen v0.36.2-Release geprüft. Gestenschwellen und Flottendetails behalten den Prüfstand v0.33.14; dies ist keine vollständige Neuprüfung aller Befehle."
+version: v0.38.5
+freshnessSummary: "v0.38.5 · Im Hochformat liegt die Einheitenleiste rechts. Verdeckt sie das Ziel, verschiebe die Karte. Prüfe vor dem nächsten Tippen, ob noch eine Raketenvorschau aktiv ist."
 ---
 
 ## Direkte Antwort: Mache aus jedem mobilen Befehl drei bewusste Schritte
 
-Für Gebäude, Warships und Raketen bietet v36 auf Handys und Tablets eine dauerhafte Bauleiste. Wähle dort einen Eintrag, tippe für die Vorschau auf die Karte, tippe zum Verschieben an eine andere Stelle und tippe zur Bestätigung erneut auf die Vorschau. Diese Käufe benötigen kein Radialmenü mehr. Prüfe vor dem letzten Tipp das Ziel, besonders bei einer nicht rückrufbaren Rakete.
+Im Hochformat liegt die Einheitenleiste rechts. Verdeckt sie das Ziel, verschiebe die Karte. Prüfe vor dem nächsten Tippen, ob noch eine Raketenvorschau aktiv ist.
+
+Für Gebäude, Warships und Raketen bietet v0.38.5 auf Handys und Tablets eine dauerhafte Bauleiste. Wähle dort einen Eintrag, tippe für die Vorschau auf die Karte, tippe zum Verschieben an eine andere Stelle und tippe zur Bestätigung erneut auf die Vorschau. Diese Käufe benötigen kein Radialmenü mehr. Prüfe vor dem letzten Tipp das Ziel, besonders bei einer nicht rückrufbaren Rakete.
 
 Tippe nach dem Spawn auf Land oder unselektiertes Wasser fürs Radialmenü, ziehe zum Verschieben, pinche zum Zoomen und halte 800 ms vor einer Warship-Box. Beim manuellen Spawn tippst du sauber auf gültiges, unbesetztes Land. Nutze vor Angriffen **TAP**: prüfe **Target**, dann **Amount**, und mache eine **Pause** bei der Vorschau.
 
@@ -20,7 +22,7 @@ OpenFront läuft ohne separaten Download in einem modernen mobilen Browser; die 
 
 Behandle ein normales Tippen als Anfrage nach kontextabhängigen Aktionen, nicht als universellen Angriffsknopf. Beim manuellen Spawn kann nur ein gültiger Tipp auf unbesetztes Land den Start senden; Random Spawn nutzt diese Auswahl nicht. Danach öffnet ein Land-Touch das Radialmenü der Tile. Auf Wasser öffnet es sich ohne Warship-Auswahl; bei ausgewähltem Schiff wird Wasser zum Bewegungsziel. Die Bedeutung hängt von Phase, Gelände, Besitzer und aktiver Auswahl ab.
 
-Ein Kamerazug sollte klar sein. Der v0.33.14-Handler nutzt in den Browser-Clientkoordinaten eine Manhattan-Distanz von 10 Pixeln: Horizontale plus vertikale Bewegung unter 10 Client-Pixeln gilt weiter als Tipp. Das sind keine gemessenen physischen Displaypixel und kein Match-Ziel. Praktisch heißt es, zum Beobachten deutlich zu ziehen und zum Auswählen sauber zu tippen.
+Ein Kamerazug sollte klar sein. Der v0.38.5-Handler nutzt in den Browser-Clientkoordinaten eine Manhattan-Distanz von 10 Pixeln: Horizontale plus vertikale Bewegung unter 10 Client-Pixeln gilt weiter als Tipp. Das sind keine gemessenen physischen Displaypixel und kein Match-Ziel. Praktisch heißt es, zum Beobachten deutlich zu ziehen und zum Auswählen sauber zu tippen.
 
 Zwei Finger steuern den Zoom. Sobald der zweite Kontakt erscheint, verwirft der Client einen ausstehenden Long-Press, sodass der Zoom keine Flottenbox beginnen sollte. Vergrößere vor der Auswahl einer kleinen Struktur, einer schmalen Küste, einer dichten Flotte oder einer Ein-Tile-Grenze. Verkleinere erst nach dem abgeschlossenen Befehl. Ein Ziel, das Daumen oder Panel verdecken, ist nicht bereit für eine irreversible Aktion.
 
@@ -38,7 +40,7 @@ Ein sauberer Tipp macht das Gegenteil. Stoppe die Kamera, setze den Finger auf e
 
 Pinch ist ein Zwei-Zeiger-Zustand. Der Code verfolgt Abstand und Mittelpunkt, wandelt eine sinnvolle Distanzänderung in Zoom um und bricht beim zweiten Finger den Long-Press ab. Setze beide Finger um den Bereich, der im Blick bleiben soll, zoome bis Küste, Grenze oder Flotte getrennt sind, und hebe beide. Lasse nicht einen Finger liegen und tippe mit dem anderen eine Aktion. Beende erst die Kamera und starte dann einen neuen Befehl.
 
-Long-Press ist für die Warship-Box. Der v0.33.14-Code beginnt nach 800 ms und zeigt den Fadenkreuzzustand; danach zeichnet Ziehen die Auswahl. Eine Bewegung von mindestens 10 Pixeln vor Ablauf verwirft das Halten und verschiebt die Karte. Halten ohne Box unterdrückt außerdem den nächsten Tipp, damit kein Radialmenü versehentlich öffnet. Diese Sicherungen wählen jedoch keine passenden Schiffe. Die Box muss die Flotte der anderen Küste ausschließen.
+Long-Press ist für die Warship-Box. Der v0.38.5-Code beginnt nach 800 ms und zeigt den Fadenkreuzzustand; danach zeichnet Ziehen die Auswahl. Eine Bewegung von mindestens 10 Pixeln vor Ablauf verwirft das Halten und verschiebt die Karte. Halten ohne Box unterdrückt außerdem den nächsten Tipp, damit kein Radialmenü versehentlich öffnet. Diese Sicherungen wählen jedoch keine passenden Schiffe. Die Box muss die Flotte der anderen Küste ausschließen.
 
 <div class="my-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="OpenFront Mobile-Touchzustände">
   <div class="border border-iron-700 bg-iron-900 p-4"><strong class="text-cannon-400">Tippen</strong><p class="mt-2 text-sm text-iron-300">Wählt gültiges freies Land im manuellen Spawn; danach Tile-Aktionen.</p></div>
@@ -136,7 +138,7 @@ Im Team nennst du das Zielwasser, nicht nur „Flotte ausgewählt“. Auf Four I
 
 ## Szenario eins: 20-Prozent-Grenzangriff auf einem 390-px-Handy
 
-Nehmen wir eine öffentliche v0.33.14-FFA auf einem Handy mit 390 CSS-Pixeln Viewportbreite an. Du hast 600.000 Troops, der Regler zeigt 20 %, ein westlicher Bot grenzt durch eine schmale Ebene an und ein Human berührt den Südosten. Du willst 120.000 Troops westwärts senden und den Rest für Erholung und Abschreckung behalten. Viewport, Spieler, Gelände und Kräfte sind Lehrannahmen, keine feste Kartenangabe.
+Nehmen wir eine öffentliche v0.38.5-FFA auf einem Handy mit 390 CSS-Pixeln Viewportbreite an. Du hast 600.000 Troops, der Regler zeigt 20 %, ein westlicher Bot grenzt durch eine schmale Ebene an und ein Human berührt den Südosten. Du willst 120.000 Troops westwärts senden und den Rest für Erholung und Abschreckung behalten. Viewport, Spieler, Gelände und Kräfte sind Lehrannahmen, keine feste Kartenangabe.
 
 Beginne mit Target. In der Übersicht erkennst du Bot, Human und Grenzform, greifst aber nicht an. Ziehe eindeutig aus dem sicheren Kern und weit über den 10-Pixel-Tippschwellenwert. Pinche um den Westkontakt, bis Bot-Tile und jede Human-Tile optisch getrennt sind, dann hebe beide Finger. Ein vom Daumen bedecktes Ziel ist noch nicht sauber getrennt.
 
@@ -186,6 +188,8 @@ Der Modus ändert die Kosten. Öffentliche FFA verlangt Drittbeobachtung und bie
 
 Das Gerät ändert den Ablauf, nicht die Regeln. Unter iOS empfehlen offizielle Strings das Hinzufügen zum Home Screen für Vollbild. Mehr Höhe reduziert Überlappung, macht ein verdecktes Ziel aber nicht gültig. Tablets zeigen mehr Karte bei gleicher Touchsemantik. Verstecke Panels nur, wenn du ihre Information wiederherstellen kannst; ein sauberes Bild ohne Ereignisse ist keine bessere Lagekenntnis.
 
-Die v0.33.14-Grenze ist präzise. Das [v0.33.14-Release](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.33.14) ändert Modal-Scrolling, keine Spielregel. Gesten sind in [InputHandler.ts](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.14/src/client/InputHandler.ts), Wasser/Land/Schiff in [WarshipSelectionController.ts](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.14/src/client/controllers/WarshipSelectionController.ts), Menü und iOS in [englischen UI-Strings](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.14/resources/lang/en.json) und Schwellen in [Eingabetests](https://github.com/openfrontio/OpenFrontIO/blob/v0.33.14/tests/InputHandler.test.ts) belegt. Unveröffentlichtes `main` wird nicht als live beschrieben.
+Wenn du das Handy drehst, prüfe zuerst die rechte Bildschirmkante. Liegt dein Hafen unter der Leiste, schließe die Vorschau und verschiebe die Karte, bis du die Küste auf beiden Seiten des Hafens siehst.
+
+[v38.4](/de/changelog/v38/) · [OpenFront v0.38.5](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.5/src/client/InputHandler.ts) · 800 ms / 10 px
 
 Lies danach nach Absicht: [Hotkeys](/de/guides/hotkeys/) am Desktop, [Landkampf](/de/guides/land-combat/) vor der Kraftwahl, [Defense Posts](/de/guides/defense-posts/) vor statischer Linie, [Warship-Erfahrung](/de/guides/warship-veterancy/) vor beschädigter Flotte und [Nuklearabschreckung](/de/strategies/nuclear-deterrence/) vor dem Aktivieren. Fertig ist der Guide, wenn Beobachten, Wählen, Bestätigen, Prüfen und Zurücksetzen nicht mehr ineinanderlaufen.

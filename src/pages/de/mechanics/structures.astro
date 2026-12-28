@@ -13,23 +13,22 @@ import structures from '../../../data/structures.json';
   <article class="container-prose py-10 prose prose-invert max-w-none">
     <BuildCostComparison />
     <h2>Alle 6 Gebäude</h2>
+    <p><a href="/de/about/">v35</a> · <a href="https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.38.5">v0.38.5</a> — Die Preise für Einheiten und Gebäude sind eine Momentaufnahme.</p>
     <UnitTable units={structures} showCategory={false} />
 
     <h2>City — die Bevölkerungsfabrik</h2>
     <ul>
-      <li>Pro Stufe +250.000 Truppenlimit, mit 4 Stufen bis zu +1.000.000.</li>
-      <li>Seit v24 <strong>kein Port mehr nötig vorab</strong>; kann auf beliebigem Territorium (auch im Binnenland) gebaut werden.</li>
-      <li>Zugleich Bahnhof, der die Topologie des Schienennetzes bestimmt.</li>
+      <li>Jede fertige Stadtstufe erhöht die normale Truppengrenze um 250.000, auf Stufe 5 insgesamt um 1.250.000.</li>
+      <li>Auch eine Stadt im Inland kann an einer geschützten Bahnstrecke als bezahlter Halt dienen.</li>
     </ul>
     <Callout type="tip" title="Reihenfolge beim Stadtkauf">
-      <p>Priorität: <strong>1. City &gt; Port &gt; 2. City &gt; DefensePost &gt; 3. City &gt; Silo</strong>. Ab der 4. City sinkt der ROI, ab da lieber bestehende Citys upgraden.</p>
+      <p>Am Truppenlimit lohnt sich eine Stadtstufe. Fehlt dagegen Gold, prüfe zuerst, ob ein Schiff oder Zug sein Ziel erreichen kann. <a href="/de/guides/port-vs-factory/">Baukosten vergleichen: Port / Factory</a></p>
     </Callout>
 
     <h2>Port — der maritime Knotenpunkt</h2>
     <ul>
-      <li>Spawnt Handelsschiffe, Transportschiffe und Kriegsschiffe.</li>
-      <li>Je höher die Stufe, desto höher die Handelsschiff-Spawnrate und der Ertrag pro Schiff.</li>
-      <li>Teilt sich <code>2^n × 125k</code>-Counter mit der Factory; die Reihenfolge bestimmt, welches der vierte sechsstellige Bauwerk wird.</li>
+      <li>Du brauchst einen Handelspartner im selben Gewässer. Weitere Hafenstufen erhöhen die Startchancen, nicht den Ertrag derselben Fahrt.</li>
+      <li>Hafen und Fabrik teilen sich die Preisstufen. Baust du beide, kostet das zweite Gebäude 250.000.</li>
     </ul>
 
     <h2>Factory — die Zugfabrik</h2>
@@ -37,24 +36,20 @@ import structures from '../../../data/structures.json';
 
     <h2>DefensePost — der Engpasswächter</h2>
     <ul>
-      <li>Im Radius von 30 tiles: mag ×5 / speed ×3.</li>
+      <li>Sichere einen Engpass im Umkreis von 30 Feldern. Plane 50 Ticks Bauzeit ein.</li>
       <li>Kosten <code>min(250k, (n+1)×50k)</code>: 1.–4. Posten 50k → 100k → 150k → 200k, ab dem 5. gedeckelt bei 250k.</li>
-      <li>Bauzeit 50 ticks (5 Sekunden) — gut, um Lücken in der Linie schnell zu schließen.</li>
     </ul>
 
     <h2>SAM Launcher — der Nuklearschild</h2>
     <ul>
       <li>Fängt AtomBomb, HydrogenBomb und <strong>fliegende MIRV-Sprengköpfe</strong> mit derselben Flugbahn- und Zeitlogik ab; der Träger vor der Trennung ist kein Ziel.</li>
-      <li>Reichweite <code>150 − 480/(level+5)</code>: standardmäßig 70 → Stufe 5 ca. 140, nahe am Maximum 150.</li>
+      <li>Reichweite: <code>150 − 480/(L + 5)</code> · L1 → 70 · L5 → 102.</li>
       <li>Bauzeit 300 ticks (30 Sekunden), Cooldown 90 ticks.</li>
-      <li>v24: KI-Atomwaffen meiden aktiv das SAM-Gebiet; bereits die erste SAM wirkt als Abschreckung.</li>
     </ul>
 
     <h2>Missile Silo — das Offensivarsenal</h2>
     <ul>
-      <li>Atomwaffen-Startrampe, Bauzeit 100 ticks.</li>
-      <li>Upgrades verkürzen die Ladezeit (kürzeres Salveninterval).</li>
-      <li>Mehrere Silos sind die zwingende Voraussetzung für synchrone Salven.</li>
+      <li>Der Bau dauert 100 Ticks. Ein Ausbau belegt einen Startplatz. Zwischen zwei Starts aus demselben Silo liegt mindestens ein Tick.</li>
     </ul>
 
     <Callout type="warn" title="Eroberungsregeln unterscheiden sich">

@@ -13,26 +13,21 @@ const base = import.meta.env.BASE_URL;
     <p>本站围绕开源 RTS 游戏 <a href="https://openfront.io/" target="_blank" rel="noopener">OpenFront.io</a> 整理中文资料，覆盖：</p>
     <ul>
       <li>核心机制系统化讲解（出生、经济、军事、核武、同盟、火车……）。</li>
-      <li>单位 / 建筑数值数据库（从源码自动同步）。</li>
-      <li>{maps.meta.total} 张地图列表与分类。</li>
+      <li>单位与建筑标价来自数据快照。</li>
+      <li>{maps.meta.total} ({meta.upstreamVersion}) 张地图列表与分类。</li>
       <li>战术攻略与新手教程。</li>
       <li>版本更新日志解读。</li>
     </ul>
     <p>面向所有想认真打 OpenFront.io 的中文玩家——尤其是想<strong>把感觉量化成数字</strong>的玩家。</p>
 
     <h2>数据来源</h2>
-    <p>所有数值（成本、伤害、半径、冷却、地图列表）由 <code>scripts/extract-game-data.mjs</code> 从官方仓库 <a href="https://github.com/openfrontio/OpenFrontIO" target="_blank" rel="noopener">openfrontio/OpenFrontIO</a> 读取以下文件提取：</p>
-    <ul>
-      <li><code>src/core/configuration/Config.ts</code> — 单位成本与公式。</li>
-      <li><code>src/core/game/Game.ts</code> — UnitType 枚举与分组。</li>
-      <li><code>resources/maps/</code> — 地图目录列表。</li>
-      <li><code>resources/changelog.md</code> — 版本变更。</li>
-    </ul>
+    <p>下方版本只代表数据库快照，可能与当前对局不同。例如港口标价 125,000，但如果已经建了一座工厂，下一座港口就要 250,000。下单前请看局内报价。</p>
+    <p><a href="https://github.com/openfrontio/OpenFrontIO/releases">官方版本记录</a> · <a href="/zh/mechanics/structures/#build-cost-compare">比较建筑成本</a></p>
     <p>当前数据快照：</p>
     <ul>
       <li><strong>OpenFrontIO 版本</strong>：{meta.upstreamVersion}</li>
       <li><strong>最后采集时间</strong>：<code>{meta.generatedAt}</code></li>
-      <li><strong>采集模式</strong>：<code>{meta.source.includes('snapshot') ? 'embedded snapshot' : 'live source'}</code></li>
+      <li><a href="/zh/changelog/v38/">OpenFront v38</a></li>
     </ul>
 
     <h2>技术栈</h2>
