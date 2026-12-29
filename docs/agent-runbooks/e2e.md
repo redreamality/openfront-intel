@@ -1,5 +1,7 @@
 # E2E 与交互 runbook
 
+- 2026-12-30：v38.6 首页卡片已经说明 iOS 邀请，旧断言仍要求 `2v2`。更新补丁文案时同步核对 `homepage-priority.spec.ts` 的主题断言，保留版本、顺序和实际点击落地检查。
+
 - **2026-12-22 工厂内链回归**：新增发车曲线链接后，五语 `[data-article-answer-route="factory"] a` 各匹配两个目标，严格模式拒绝点击。分别校验本地化基础页和曲线页 href，曲线页自身不显示自链。
 
 - **2026-12-22 工厂分类导航**：静态 DOM 已可用但 `page.goto` 等待 `load` 满 30 秒，复现时未完成的请求来自 `pagead2.googlesyndication.com` 和 `www.pvuv.ai`。站内目录跳转用 `domcontentloaded` 后断言可见目标。若全量回归被外部脚本拖慢，可在临时 Chromium 配置隔离这两个域名，保留站内脚本、CMP、埋点断言并注明测试边界。中止的运行不能算通过。
