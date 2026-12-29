@@ -8,7 +8,7 @@ import HomeRecentUpdates from '../components/HomeRecentUpdates.astro';
 import ProvenancePanel from '../components/ProvenancePanel.astro';
 import { latestOpenFrontRelease } from '../config/openfront-release';
 import { useTranslations } from '../i18n';
-import meta from '../data/_meta.json';
+
 import maps from '../data/maps.json';
 
 const lang = 'en';
@@ -55,11 +55,11 @@ const highlights = [
   { label: t('stats.atomBomb'), value: '750,000 G' },
   { label: t('stats.hydrogenBomb'), value: '5,000,000 G' },
   { label: t('stats.mirv'), value: '25M + 15M / launch' },
-  { label: t('stats.samRange'), value: '70 → 150 tiles' },
-  { label: t('stats.allianceDuration'), value: '3000 ticks ≈ 5 min' },
+  { label: t('stats.samRange'), value: 'L1: 70 · L5: 102 tiles' },
+  { label: t('stats.allianceDuration'), value: 'Default: 5 min' },
   { label: t('stats.betrayalPenalty'), value: '×0.5 for 300 ticks' },
   { label: t('stats.cityBonus'), value: '+250,000 / level' },
-  { label: t('stats.tradeShipCap'), value: `400 (${meta.upstreamVersion})` },
+  { label: t('stats.tradeShipCap'), value: '330 ships' },
 ];
 ---
 
@@ -101,7 +101,7 @@ const highlights = [
 
   <section class="container-wide pb-20" data-home-reference>
     <h2 class="text-xl font-semibold text-iron-50">{t('home.highlights')}</h2>
-    <p class="mt-1 text-sm text-iron-400">{t('home.highlights.source')} <code class="font-mono text-cannon-400">scripts/extract-game-data.mjs</code></p>
+    <p class="mt-1 text-sm text-iron-400">Default game settings · v0.38.6</p>
     <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {highlights.map((h) => (
         <li class="flex items-center justify-between rounded border border-iron-800 bg-iron-900/40 px-4 py-3">
@@ -114,8 +114,9 @@ const highlights = [
       compact
       kind="data"
       sources={[
-        { label: 'Config.ts', path: 'packages/engine-lib/src/configuration/Config.ts' },
-        { label: 'Game.ts', path: 'packages/engine/src/game/Game.ts' },
+        { label: 'Config.ts', href: 'https://github.com/openfrontio/OpenFrontIO/blob/v0.38.6/packages/engine-lib/src/configuration/Config.ts' },
+        { label: 'EngineConfig.ts', href: 'https://github.com/openfrontio/OpenFrontIO/blob/v0.38.6/packages/engine/src/configuration/EngineConfig.ts' },
+        { label: 'Game.ts', href: 'https://github.com/openfrontio/OpenFrontIO/blob/v0.38.6/packages/engine/src/game/Game.ts' },
       ]}
     />
   </section>

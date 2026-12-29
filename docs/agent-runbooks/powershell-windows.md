@@ -1,5 +1,7 @@
 # PowerShell 与 Windows runbook
 
+- 2026-12-30：`rg -Encoding utf8` 会把 `ncoding` 解析成 `-E` 的编码名。UTF-8 文件直接用 `rg` 默认编码；指定编码用 `--encoding utf-8`。`-Encoding` 留给 `Get-Content`。
+
 - 2026-12-26 复发：PowerShell 不展开花括号路径，`cut` 也不可用。用 `rg` 搜真实目录并以 `-g` 限文件，截短用 `Substring`。`whatsNew` 是扁平 JSON 目录。GSC 默认只有 7 天，28 天报告显式传 `--days 28` 并核对起止日。
 
 - 2026-12-25 复发：`gh pr create` 的单引号正文含弯撇号时命令未执行。先查精确 head 无 PR，再把正文写入 UTF-8 文件，用 `--body-file` 创建。

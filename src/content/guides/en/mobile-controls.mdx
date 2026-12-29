@@ -2,19 +2,21 @@
 title: "OpenFront Mobile Controls: Tap, Attack, Build, and Command Fleets"
 description: "Use OpenFront on a phone without accidental attacks: learn tap, drag, pinch, radial-menu actions, attack-ratio checks, builds, nukes, and Warship selection."
 pubDate: 2026-09-07
-updatedDate: 2026-12-29
+updatedDate: 2026-12-30
 tags: [mobile, controls, touch, radial-menu, warships]
 category: Guide
 difficulty: Beginner
-version: v0.38.5
-freshnessSummary: "v0.38.5 · In portrait mode the unit bar is on the right. If a target sits under it, pan the map first. Check that no missile preview is active before tapping again."
+version: v0.38.6
+freshnessSummary: "v0.38.6 · In portrait mode the unit bar is on the right. If a target sits under it, pan the map first. Check that no missile preview is active before tapping again."
 ---
 
 ## Direct answer: make every mobile command a deliberate three-step action
 
 In portrait mode the unit bar is on the right. If a target sits under it, pan the map first. Check that no missile preview is active before tapping again.
 
-For buildings, Warships, and missiles, v0.38.5 provides a permanent quick-build bar on phones and tablets. Select an item there, tap the map to preview, tap elsewhere to move the preview, then tap the preview again to build or launch. You no longer need the radial menu for these purchases. Check the preview before that final tap, especially for a missile that cannot be recalled.
+In Graphics, expand Advanced and let the options scroll into view. In portrait mode, check the notifications panel again: it now fits on screen, mobile stats columns no longer overlap and small text fields no longer trigger zoom on iOS.
+
+For buildings, Warships, and missiles, v0.38.6 provides a permanent quick-build bar on phones and tablets. Select an item there, tap the map to preview, tap elsewhere to move the preview, then tap the preview again to build or launch. You no longer need the radial menu for these purchases. Check the preview before that final tap, especially for a missile that cannot be recalled.
 
 After spawning, tap land or unselected water to open the radial menu, drag one finger to pan, pinch with two fingers to zoom, and hold for 800 ms before dragging to box-select Warships. During manual spawn, tap valid unowned land cleanly. Before attacking, use **TAP**: confirm the **Target**, set the **Amount**, then **Pause** for the preview.
 
@@ -22,7 +24,7 @@ OpenFront is playable in a modern phone browser without a separate download; the
 
 Treat a normal tap as a request for actions, not as a universal attack button. Outside the spawn phase, the tagged client sends a touch on land to the context action system, which opens the radial menu for that tile. A touch on water opens the same menu when no Warship is selected; with a selected Warship, water becomes a movement destination. During manual spawn, only a valid tap on unowned land can submit a start; Random Spawn does not use that manual choice. The meaning therefore depends on the phase, the tile, and any selected unit.
 
-Use one finger to move the camera only after the finger travels far enough to count as a drag. The v0.38.5 handler uses a 10-pixel Manhattan-distance threshold in browser client coordinates: horizontal movement plus vertical movement below 10 client pixels is still treated as a tap. These are not measured physical screen pixels or a target to judge during a live match. The practical lesson is to drag clearly when scouting and tap cleanly when choosing.
+Use one finger to move the camera only after the finger travels far enough to count as a drag. The v0.38.6 handler uses a 10-pixel Manhattan-distance threshold in browser client coordinates: horizontal movement plus vertical movement below 10 client pixels is still treated as a tap. These are not measured physical screen pixels or a target to judge during a live match. The practical lesson is to drag clearly when scouting and tap cleanly when choosing.
 
 Use two fingers to pinch. When the second touch arrives, the client cancels a pending long press so a zoom should not unexpectedly start fleet selection. Pinch out before selecting a tiny structure, narrow coast, crowded fleet, or one-tile border; pinch in only after the command is resolved. Zoom is part of targeting accuracy, not decoration. A target that cannot be distinguished from its neighbor is not ready to receive an irreversible command.
 
@@ -40,7 +42,7 @@ A clean tap should do the opposite. Stop camera movement, put one fingertip on a
 
 Pinch zoom is a two-pointer state. The tagged handler tracks the distance and center between two touches, converts a meaningful distance change into zoom, and prevents the second finger from completing the pending long press. Use that behavior intentionally. Place two fingers around the area you want to preserve in view, pinch until the coast, border, or unit group separates, then lift both fingers. Avoid leaving one finger down and immediately tapping an action with the other; finish the camera gesture, let the map settle, and begin a new command.
 
-Long press is reserved for Warship box selection. The official v0.38.5 input code starts the mode after 800 ms. A crosshair appears, and a subsequent drag draws the selection region. Moving at least 10 pixels before the timer fires cancels the pending hold and pans instead. Holding without drawing suppresses the next tap, preventing a stray radial menu from opening. These safeguards are useful, but they do not choose the right ships for you. Draw a box that excludes the fleet guarding the other coast.
+Long press is reserved for Warship box selection. The official v0.38.6 input code starts the mode after 800 ms. A crosshair appears, and a subsequent drag draws the selection region. Moving at least 10 pixels before the timer fires cancels the pending hold and pans instead. Holding without drawing suppresses the next tap, preventing a stray radial menu from opening. These safeguards are useful, but they do not choose the right ships for you. Draw a box that excludes the fleet guarding the other coast.
 
 <div class="my-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="OpenFront mobile touch states">
   <div class="border border-iron-700 bg-iron-900 p-4"><strong class="text-cannon-400">Tap</strong><p class="mt-2 text-sm text-iron-300">Choose valid unowned land in manual spawn; otherwise request actions for the tile.</p></div>
@@ -136,7 +138,7 @@ In Team, tell teammates which water you are moving to, not only that the fleet i
 
 ## Scenario one: a 20% border attack on a 390 px phone
 
-Assume a public FFA under v0.38.5 on a phone with a 390-pixel CSS viewport. Your nation has 600,000 current Troops, the attack-ratio control displays 20%, and a western Bot borders you through a narrow plain. A second human touches your south-east edge. You intend to send 120,000 Troops west while preserving the rest as recovery and deterrence. The viewport, player counts, terrain, and force numbers are teaching assumptions, not a promise about a named map.
+Assume a public FFA under v0.38.6 on a phone with a 390-pixel CSS viewport. Your nation has 600,000 current Troops, the attack-ratio control displays 20%, and a western Bot borders you through a narrow plain. A second human touches your south-east edge. You intend to send 120,000 Troops west while preserving the rest as recovery and deterrence. The viewport, player counts, terrain, and force numbers are teaching assumptions, not a promise about a named map.
 
 Start with Target. At overview zoom, identify the western Bot, the south-east human, and the border shape. Do not attack yet. Pan using a deliberate drag that begins inside your safe core and travels clearly farther than the client's 10-pixel tap threshold. Pinch around the western contact until the Bot tile and any neighboring human tile are visually separate. Lift both fingers. A target hidden behind your thumb is not sufficiently separated.
 
@@ -186,6 +188,6 @@ Mode changes the cost of each error. Public FFA rewards attention to third parti
 
 Device layout also changes the workflow without changing the game rules. On iOS, the official tagged strings instruct players to add OpenFront to the Home Screen for fullscreen when the browser itself lacks fullscreen support. More vertical space can reduce panel overlap, but it does not make a covered target valid. On a tablet, the viewport may show more map while touch semantics remain. On a phone, hide nonessential panels only when you know how to restore their information; a clean screen that conceals events is not better situational awareness.
 
-[v38.4](/changelog/v38/) · [OpenFront v0.38.5](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.5/src/client/InputHandler.ts) · 800 ms / 10 px
+[v38.6](/changelog/v38/) · [OpenFront v0.38.6](https://github.com/openfrontio/OpenFrontIO/blob/v0.38.6/src/client/InputHandler.ts) · 800 ms / 10 px
 
 Continue by intent. Use [Hotkeys](/guides/hotkeys/) when moving to desktop, [Land Combat](/guides/land-combat/) before choosing a force, [Defense Posts](/guides/defense-posts/) before placing a static line, [Warship Veterancy](/guides/warship-veterancy/) before risking a damaged fleet, and [Nuclear Deterrence](/strategies/nuclear-deterrence/) before arming a weapon. The mobile guide is complete when a player can look, select, commit, verify, and reset without one gesture leaking into the next.
