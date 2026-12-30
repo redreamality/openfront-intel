@@ -1,5 +1,9 @@
 # PowerShell 与 Windows runbook
 
+- 渲染探针核对法语千位数时，Python 生成的 JS 正则曾双重转义空白，导致 `9 500` 与 `48 800` 误报；比对前规范化数字。NL 运输船页的正文 H1 与模板标题重复，单篇审计不会发现，须另查渲染后的 H1 数量。
+
+- 2026-12-31：WSL 没有 Windows 的 `rg`，切回 PowerShell 并用 `rg -g` 过滤脚本目录；在 `uv run` 后显式写 `python -X utf8`。独立 gsc-cli 没有 pyproject，按桥接脚本使用其 `.venv/Scripts/python.exe`，避免缺 `platformdirs`。正式测试文件名含 `.test.ts`；替换多语段落后同时比较标题和逐节字数，避免德语段落偏移吞掉小标题，或法荷、英法算例低于 401。
+
 - 2026-12-30：`rg -Encoding utf8` 会把 `ncoding` 解析成 `-E` 的编码名。UTF-8 文件直接用 `rg` 默认编码；指定编码用 `--encoding utf-8`。`-Encoding` 留给 `Get-Content`。
 
 - 2026-12-26 复发：PowerShell 不展开花括号路径，`cut` 也不可用。用 `rg` 搜真实目录并以 `-g` 限文件，截短用 `Substring`。`whatsNew` 是扁平 JSON 目录。GSC 默认只有 7 天，28 天报告显式传 `--days 28` 并核对起止日。
