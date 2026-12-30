@@ -33,6 +33,8 @@
 
 ## 最新来源锚点
 
+- 第一局、AI 和运输船五语攻略：按 [v0.38.6](https://github.com/openfrontio/OpenFrontIO/tree/v0.38.6) 的 MapPlaylistOvertime 测试、WinCheckExecution、EngineConfig、AttackExecution、TransportShipUtils 及 TransportShipExecution 校正公开 FFA 25:00、默认出兵与实际守军、海岸发船和连续载兵。旧版表格与历史示例保留原范围。本 PR 合并并验证生产即转 Monitoring；正式变化、确认错误或部署后 T+1 至 T+28 完整 final 窗口触发复盘，按国家和设备分列新手、AI 与运输船词簇。
+
 - 2026-12-18 正式 [v38.0](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.38.0) 与 [v38.1](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.38.1)（`ed1a133d000ac5db464be84ec09ebfd753add81b`）：五语首页指向 `/changelog/v38/`，区分 1v1/2v2 与 FFA 赛季、休闲队列和氏族战历史记录。相关开局、核弹、地图、账号与移动入口按事实局部维护，旧统计仍为 v35。上游 main `0eede726730a641922cbcd27362d5d079339fe98` 单列。合并核对生产后执行 GSC 索引并转 Monitoring；下一触发为正式补丁、事实错误或部署日 T 后 T+1 至 T+28 完整 final 窗口。固定 v38、排位赛季、氏族战、FFA 出生、发射井词簇与各语等价词，国家、设备分列。
 
 - 五语「最新动态」与首页版本卡片：明确区分文章发布/更新日期与正式补丁日期，栏目标题与摘要直接承接补丁说明，把旧版本浏览继续交给版本历史。以 v0.37.6 正式笔记及现有文章日期为依据，保留路由、排序、发布状态和源日期；五语首页同时修复迁移至 `packages/` 的两个快照源码链接。本 PR 合并并核对生产即完成，转入 Monitoring；下一触发为日期或链接出现漂移、正式版本变化，或部署后 T+1 至 T+28 的完整 final 窗口。复盘固定五语版本更新/补丁说明词簇，按国家及设备分别观察，不作单次改动归因。

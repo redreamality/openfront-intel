@@ -2,15 +2,17 @@
 title: "How to Beat the OpenFront AI: Bots vs Nations and What Actually Changes the Outcome"
 description: "Understand exactly what the AI opponents in OpenFront singleplayer are — the difference between Bots and Nations, the verified v0.35.9 numbers that make them different, and the decision framework for winning against both."
 pubDate: 2026-11-03
-updatedDate: 2026-12-18
+updatedDate: 2026-12-31
 tags: [singleplayer, ai, bots, nations, difficulty, strategy, growth]
 category: Strategy
 difficulty: Intermediate
 version: v0.35.9
-freshnessSummary: "Verified 2026-11-03 against the v0.35.9 tag source: startManpower Bot 10,000, Nation 12,500/18,750/25,000/31,250 by difficulty, Human 25,000; cap formula 2*(tiles^0.6*1000+50000)+cityLevels*250000 with Bot cap /3 and Nation cap x0.5/x0.75/x1.0/x1.25; growth toAdd=(10+troops^0.73/4)*(1-troops/max) with Bot x0.5 and Nation x0.9/0.95/1.0/1.05; attack commit troops()/20 for Bots vs troops()/5 for Nations and Humans; gold base rate 50 (Bot) vs 100; cityTroopIncrease 250,000. v0.35.0 shipped Smarter nations as the behavior boundary."
+freshnessSummary: "v0.38.6: An attack order can specify its own size. With 10,000 troops and no amount specified, a Bot sends 500 and a Nation or human sends 2,000. Historical table: v0.35.9."
 ---
 
 **[v38.0](/changelog/v38/)** Nations now account for SAM sites under construction and upgrades during a hydrogen bomb’s flight. Don’t count on baiting a shot with an unfinished site.
+
+**v0.38.6** An attack order can specify its own size. With 10,000 troops and no amount specified, a Bot sends 500 and a Nation or human sends 2,000. Your chosen ratio changes that calculation. Watch the incoming force and the troops still at home before you decide whether to counter.
 
 **The short answer:** OpenFront's singleplayer AI is not one opponent but two. **Bots** are the smaller,
 slower-growing, cheap-to-absorb opponents that fill a map's population; **Nations** are the larger,
@@ -67,12 +69,12 @@ singleplayer game actually fields for the two AI types at each difficulty.
 | Starting troops | 10,000 | 12,500 | 18,750 | 25,000 | 31,250 | 25,000 |
 | Troop ceiling multiplier | x1/3 of base | x0.5 | x0.75 | x1.0 | x1.25 | x1.0 |
 | Growth multiplier | x0.5 | x0.9 | x0.95 | x1.0 | x1.05 | x1.0 |
-| Army committed per attack | troops / 20 | troops / 5 | troops / 5 | troops / 5 | troops / 5 | troops / 5 |
+| Default attack without an explicit order | troops / 20 | troops / 5 | troops / 5 | troops / 5 | troops / 5 | troops / 5 |
 | Base gold income | 50 | 100 | 100 | 100 | 100 | 100 |
 
 Read this table in two passes. The first pass is identity: a Bot is a small, low-ceiling, slow-growing,
-low-income opponent that attacks with only a twentieth of its force — which is why a Bot's attack is
-usually a rounding error you can shrug off and why absorbing a Bot costs you almost nothing. The second
+low-income opponent. A small raid can still expose a second front. Check what the Bot kept in reserve
+and whether its neighbors can attack you while you are busy. The second
 pass is the Nation row, which is where your real decisions live. Notice that on **Hard**, a Nation
 fights on exactly human terms: the same 25,000 start, the same x1.0 ceiling, the same x1.0 growth.
 That is the level at which a Nation is a true rival and you must treat it like the strongest human
@@ -109,13 +111,9 @@ difficulty, so a Hard Nation refills at the same rate as you and an Impossible N
 little faster, which is why a Hard or Impossible Nation that you trade with can come back to its
 previous size while a weakened Bot cannot.
 
-Attack commitment is the second system, and it is the one players least expect. When a player attacks,
-the engine does not send their whole army; it commits a fixed fraction of their current troops. For a
-Bot that fraction is one twentieth; for a Nation and for you it is one fifth. So a Bot with 10,000
-troops sends 500 into a given attack, while a Nation or a human with the same 10,000 sends 2,000.
-That fourfold difference in committed force is the mechanical reason a Bot attack feels like a
-nuisance and a Nation attack feels like a threat: the Bot is sending a token force, the Nation is
-sending a real strike. The third system is gold income. Every player earns gold at a base rate that
+Compare two orders from the same starting position. With 10,000 troops, a player choosing 10% sends 1,000 and keeps 9,000. At 40%, the same player sends 4,000 and keeps only 6,000. The second attack puts more pressure on the target but gives a neighbor a better opening. Look at the troops left behind before deciding whether the attacker can afford a second push.
+
+The third system is gold income. Every player earns gold at a base rate that
 then feeds structure and unit costs, and a Bot earns at half the base rate of a Nation or a human.
 That means a Bot's economy trails yours and a Nation's in the long run, so even before you ever
 touch a Bot, it is falling behind your structure output — and a Nation, earning at your rate, is the
@@ -165,25 +163,29 @@ Picture the concrete situation. You have chosen a map with a large Bot count and
 entire opposition is the small end. Assume you spawn on a defensible position with a first border
 that is mostly Bots, and the goal is simply to convert as much of that population's land as possible
 before any neighbor can organize. The numbers set the opening: every Bot starts with 10,000 troops,
-and because they commit only a twentieth of their force, a Bot's first strike on you is a few hundred
-troops — an attack you can absorb without even pausing your build. Meanwhile your own army starts at
+so check how much of that opening force has already gone into expansion before you attack.
+A Bot that has barely moved will have more to defend with. Meanwhile your own army starts at
 25,000 and grows at the full human rate, while each adjacent Bot grows at only half the rate and is
 capped at a third of your ceiling. That means if you simply hold your border and keep expanding, the
 gap between your army and any individual Bot widens every tick.
 
 The winning move is a focused early push, not a slow build. Pick your weakest adjacent Bot — the one
 with the smallest army and the thinnest border — and send a decisive attack against it while your own
-army is at or near its post-growth peak. Because you commit a fifth of your force and the Bot commits
-a twentieth, even a modest fraction of your army is multiple times the strike it can answer, and a
+army is at or near its post-growth peak. Check whether the Bot is already attacking elsewhere.
+A large reserve can turn a short push into a long fight. A
 clean win annexes its land and raises your own ceiling. Do this on a tight rhythm: strike, annex, let
 your army refill to near its cap, strike the next weakest neighbor. The key discipline is to never
 let two Bots gang up on the same border at once — a single Bot is trivial, but two Bots attacking the
 same exposed edge can stall you while you recover. Hold a reserve, keep one edge behind your strongest
 border, and always strike from the side where your committed force is clearly larger than the sum the
-Bot can answer. Worked example: you hold 25,000 and commit 5,000 to a Bot that holds 10,000 and
-commits 500; you win the exchange, annex its roughly ten tiles, and your ceiling rises by the city
-and land you gained, while the Bots you have not yet touched are still refilling at half speed. That
-is the entire early game on a Bot-heavy map: stay one step ahead, absorb the weak strikes, and convert
+Bot can answer.
+
+At 25,000 troops, a 20% attack sends 5,000 and leaves 20,000. A Bot that just sent 500 from 10,000 still has 9,500 before growth and losses. Those 500 are not its entire defense. Check the next border before sending another wave.
+
+
+If a second Bot starts moving toward your exposed side, let the first attack finish and rebuild your reserve before opening another front.
+
+That is the entire early game on a Bot-heavy map: stay one step ahead, absorb the weak strikes, and convert
 the population's land into your own ceiling.
 
 ## Scenario B: a late-game Nation that outgrows your border
@@ -194,7 +196,7 @@ of Cities, and now holds a troop count and ceiling that at Hard matches yours an
 it. Assume the specific situation: you hold roughly 600,000 troops at a ceiling near your current
 land, this Nation holds a comparable or larger army, and its growth multiplier is at or above yours.
 This is not an opponent you can simply outrun the way you outran a Bot, because it refills at your
-rate and commits a full fifth of its force to every strike. A straightforward head-on trade will end
+rate on Hard and can vary the size of its attacks. A straightforward head-on trade will end
 even at best, and on Impossible it will slowly bleed you, because the Nation's 1.05 growth and higher
 ceiling let it recover every exchange a little faster than you can.
 
@@ -209,17 +211,19 @@ describe. The third tool is to let other strong neighbors spend on it: if anothe
 the same Nation, you can pressure the edge that is already weakened while the Nation is committed
 elsewhere. The discipline that decides this is to never trade your full army against its full army at
 a border where it is at rest and fully refilled — you want to hit while it is split, while it is
-attacking elsewhere, or at a City it cannot quickly back. Worked example: you commit 12,000 (a fifth
-of your 60,000) at a Nation's exposed City that, because it is splitting to hold two borders, can only
-commit 6,000 in defense there; you capture the City, annex the land behind it, and its ceiling drops
-while yours rises, inverting the gap that was slowly favoring it.
+attacking elsewhere, or at a City it cannot quickly back.
+
+With 60,000 troops, sending 12,000 leaves 48,000. If a Nation sends 6,000 elsewhere, that tells you what left, not what guards the City. Check its remaining troops and your exposed flank. If the reserve is still strong, wait for another commitment instead of assuming the City will fall.
+
+
+
 
 ## Failure modes and the counter that works for each
 
 The way players lose to the AI is not a single failure but a small set of recurring ones, each tied to
 confusing the two opponent types. The first failure is treating a Nation like a Bot: you expand straight
 into it the way you would push a weak neighbor, assume the trade will be as easy as the Bots were, and
-get answered by a strike that commits a full fifth of a comparable army. The counter is the identity
+get answered by a strike from an army comparable to yours. The counter is the identity
 check before every expansion — is this neighbor a Bot (small, low ceiling, slow growth) or a Nation
 (large, at-or-above-you ceiling, human-rate growth)? If it is a Nation, do not expand into it until
 you have split it, weakened it, or confirmed your committed force beats what it can answer on that
