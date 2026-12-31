@@ -1,5 +1,7 @@
 # 构建、Astro 与 Playwright runbook
 
+- 2027-01-01：Pages 53054434678 两次在 Astro Build 报 `Reached heap limit`，V8 约 2 GiB 后退出 134，deploy 被跳过；49672754380 也曾复现。仅在 Build 步骤给 Node 设置 `--max-old-space-size=4096`。区分堆耗尽与内容错误，核对修复提交的 Pages 任务及线上页面，不能用本地成功替代。
+
 - 2026-12-26：离线快照构建后 `upstreamCommit` 为 `null`，紧接着运行 `pnpm check` 会在 ProvenancePanel 的 `commit.slice` 报 TS2339（never）。基线构建完成后先比对生成文件哈希、恢复登记的版本，再做类型检查和最终构建。
 
 - 2026-12-25：五语探针整页计数 `hreflang` 得到 11，包含语言选择器的 5 个锚点。只数 `<link rel="alternate" hreflang=…>`，核对五语与 x-default 共 6 个。SEO `--verbose` 与同基线对照均为 145 个截断标题、2 个多 H1、88 个重定向引用，无新增。
