@@ -8,21 +8,21 @@ import structures from '../../../data/structures.json';
 ---
 
 <BaseLayout title="Gebäude-Datenbank" description="Detaillierte Parameter zu City, Port, Factory, DefensePost, SAM und MissileSilo.">
-  <PageHeader eyebrow="DATABASE / STRUCTURES" title="Gebäude-Datenbank" lead="Kosten, Bauzeit und Upgrade-Eigenschaften der 6 Strukturen. Die meisten Kosten steigen mit der Anzahl." />
+  <PageHeader eyebrow="DATABASE / STRUCTURES" title="Gebäude-Datenbank" lead="v0.38.6 · Ein Hafen, keine Fabrik und keine Stadt? Die erste Fabrik kostet 250.000 Gold, die erste Stadt nur 125.000." />
   <section class="container-wide py-10 space-y-8">
     <Callout type="tip" title="Kosten-Drossel">
-      <p>Die Kostenformel <code class="font-mono">min(1M, 2^n × 125k)</code> bedeutet, dass die ersten 4 City/Port/Factory 125k → 250k → 500k → 1M kosten und danach gedeckelt sind.</p>
-      <p>Port und Factory <strong>teilen sich denselben Counter</strong> (PortBuildableGroup); die Reihenfolge beeinflusst gegenseitig den Preis.</p>
+      <p>Städte zählen separat. Häfen und Fabriken teilen sich eine Preisstaffel. Ausbauten zählen mit. <strong>125k → 250k → 500k → 1M</strong></p>
+      <p>Je Typ zählt die kleinere Summe aus eigenen und selbst gebauten Stufen. Für Häfen und Fabriken beide Werte addieren. <a class="underline" href="/de/mechanics/structures/#build-cost-compare">Baukosten vergleichen</a></p>
     </Callout>
     <UnitTable units={structures} showCategory={false} />
 
     <section class="rounded border border-iron-800 bg-iron-900/40 p-5 text-sm leading-relaxed">
       <h2 class="text-base font-semibold text-cannon-400">Wirkung der Ausbauten</h2>
       <ul class="mt-3 space-y-2 text-iron-300">
-        <li><strong>City</strong> — Pro Stufe <code class="font-mono">+250,000</code> Truppenlimit; hochstufige Städte zusammen mit Factory steigern den Zug-Ertrag deutlich.</li>
-        <li><strong>Port</strong> — Höhere Stufen verbessern <strong>Handelsschiff-Spawnrate und Routenwert</strong>; der v32-Mittelpunkt bei 400 Schiffen lässt große Netze länger skalieren.</li>
-        <li><strong>SAM Launcher</strong> — Reichweite steigt vom Standardwert 70 nahe an 150 tiles, Formel <code class="font-mono">150 − 480/(level+5)</code>.</li>
-        <li><strong>Missile Silo</strong> — Upgrade verkürzt die Atomwaffen-Ladezeit; die KI meidet aktiv SAM-geschützte Ziele.</li>
+        <li><strong>City</strong> — +250.000 Truppenkapazität je fertiger Stufe, auf Stufe 5 insgesamt 1.250.000.</li>
+        <li><strong>Port</strong> — Mehr Chancen auf Abfahrten. 330 aktive Handelsschiffe sind der Mittelpunkt der Dämpfung, keine Obergrenze.</li>
+        <li><strong>SAM Launcher</strong> — 150 − 480/(L + 5) · L1 → 70 · L5 → 102</li>
+        <li><strong>Missile Silo</strong> — Mehr Rohre, weiterhin 90 Ticks pro Nachladung. Zwischen zwei Starts desselben Silos liegt mindestens ein Tick.</li>
         <li><strong>Factory</strong> — <RailReference mode="database" /></li>
       </ul>
     </section>

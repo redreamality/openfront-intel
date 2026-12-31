@@ -26,8 +26,8 @@ const CORE_PAGES = [
 
 const strict = process.argv.includes('--strict');
 // The trade guide uses its exact release tag. Keep legacy series for older guides.
-const ACCEPTED_VERSIONS = new Set(['v33', 'v34', 'v35', 'v0.38.5']);
-const CURRENT_VERSION_PATTERN = /\bv(?:(?:0\.)?(?:33|34|35)(?:\.\d+)?|0\.38\.5)\b/;
+const ACCEPTED_VERSIONS = new Set(['v33', 'v34', 'v35', 'v0.38.5', 'v0.38.6']);
+const CURRENT_VERSION_PATTERN = /\bv(?:(?:0\.)?(?:33|34|35)(?:\.\d+)?|0\.38\.[56])\b/;
 const FRESHNESS_BASELINE = '2026-08-02';
 
 function splitDocument(source) {

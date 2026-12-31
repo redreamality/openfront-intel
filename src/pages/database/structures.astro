@@ -8,21 +8,21 @@ import structures from '../../data/structures.json';
 ---
 
 <BaseLayout title="Structures Database" description="City, Port, Factory, DefensePost, SAM, MissileSilo detailed parameters.">
-  <PageHeader eyebrow="DATABASE / STRUCTURES" title="Structures Database" lead="6 structures with costs, build times, and upgrade characteristics. Most building costs scale with quantity." />
+  <PageHeader eyebrow="DATABASE / STRUCTURES" title="Structures Database" lead="v0.38.6 · One port, no factories or cities? The first factory costs 250,000 gold; the first city still costs 125,000." />
   <section class="container-wide py-10 space-y-8">
     <Callout type="tip" title="Cost Scaling">
-      <p>Cost formula <code class="font-mono">min(1M, 2^n × 125k)</code> means first 4 City/Port/Factory cost 125k → 250k → 500k → 1M, then capped.</p>
-      <p>Ports and Factories <strong>share the same counter</strong> (PortBuildableGroup), so build order affects both prices.</p>
+      <p>Cities count separately. Ports and factories share one price ladder. Upgrades also count. <strong>125k → 250k → 500k → 1M</strong></p>
+      <p>For each type, count the smaller of levels owned and levels built. For ports and factories, add the two counts. <a class="underline" href="/mechanics/structures/#build-cost-compare">Compare building costs</a></p>
     </Callout>
     <UnitTable units={structures} showCategory={false} />
 
     <section class="rounded border border-iron-800 bg-iron-900/40 p-5 text-sm leading-relaxed">
       <h2 class="text-base font-semibold text-cannon-400">What upgrades change</h2>
       <ul class="mt-3 space-y-2 text-iron-300">
-        <li><strong>City</strong> — Each level <code class="font-mono">+250,000</code> troop cap; high-level cities with Factory significantly boost train revenue.</li>
-        <li><strong>Port</strong> — Higher level improves <strong>trade-ship spawn rate and route value</strong>; v32's 400-ship sigmoid midpoint lets large networks scale further.</li>
-        <li><strong>SAM Launcher</strong> — Range from default 70 up to ~150 tiles, formula <code class="font-mono">150 − 480/(level+5)</code>.</li>
-        <li><strong>Missile Silo</strong> — Upgrades reduce nuke reload time; AI avoids SAM-covered targets.</li>
+        <li><strong>City</strong> — +250,000 troop capacity per completed level. Five levels add 1,250,000.</li>
+        <li><strong>Port</strong> — More departure chances. 330 active trade ships mark the midpoint of spawn damping, not a limit.</li>
+        <li><strong>SAM Launcher</strong> — 150 − 480/(L + 5) · L1 → 70 · L5 → 102</li>
+        <li><strong>Missile Silo</strong> — More tubes, same 90 ticks per reload. Shots from one silo leave at least one tick apart.</li>
         <li><strong>Factory</strong> — <RailReference mode="database" /></li>
       </ul>
     </section>

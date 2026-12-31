@@ -1,5 +1,8 @@
 # PowerShell 与 Windows runbook
 
+- 2027-01-01：运行清单在 `openfront/cache/runs`，漏掉 `cache` 会误报目录不存在。读多个 runbook 用明确路径数组，花括号会被解析成脚本块。`rg` 零匹配退出 1，脚本参数直接查 `scripts/fetch-search-console.mjs`。
+- 五语价格阶梯若共用一串数字，按语言索引会越界。恢复时对本轮已登记的内容从 HEAD 重建并复核五语。`rg` 不接 PowerShell 的 `-ErrorAction`，文件筛选用 `-g`。SEO 非零时本轮基线和交付均为 145 个截断标题、1 个多 H1 和 88 个跳转引用，逐条比对一致。
+
 - 渲染探针核对法语千位数时，Python 生成的 JS 正则曾双重转义空白，导致 `9 500` 与 `48 800` 误报；比对前规范化数字。NL 运输船页的正文 H1 与模板标题重复，单篇审计不会发现，须另查渲染后的 H1 数量。
 
 - 2026-12-31：WSL 没有 Windows 的 `rg`，切回 PowerShell 并用 `rg -g` 过滤脚本目录；在 `uv run` 后显式写 `python -X utf8`。独立 gsc-cli 没有 pyproject，按桥接脚本使用其 `.venv/Scripts/python.exe`，避免缺 `platformdirs`。正式测试文件名含 `.test.ts`；替换多语段落后同时比较标题和逐节字数，避免德语段落偏移吞掉小标题，或法荷、英法算例低于 401。
