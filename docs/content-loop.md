@@ -33,6 +33,8 @@
 
 ## 最新来源锚点
 
+- 五语单位、建筑速查和快捷键练习：按 [v0.38.6](https://github.com/openfrontio/OpenFrontIO/tree/v0.38.6) 的 Config、EngineConfig、WarshipExecution、ShellExecution、UserSettings 与 InputHandler，区分基础价格、实际伤害、维修撤退、升级效果及连续按键设置。保留 v35 数据快照，表格解释按正式机制更新。合并并验证生产后转 Monitoring；正式变化或确认错误立即重开，部署后 T+1 至 T+28 完整 final 窗口分国家、设备复盘。
+
 - 第一局、AI 和运输船五语攻略：按 [v0.38.6](https://github.com/openfrontio/OpenFrontIO/tree/v0.38.6) 的 MapPlaylistOvertime 测试、WinCheckExecution、EngineConfig、AttackExecution、TransportShipUtils 及 TransportShipExecution 校正公开 FFA 25:00、默认出兵与实际守军、海岸发船和连续载兵。旧版表格与历史示例保留原范围。本 PR 合并并验证生产即转 Monitoring；正式变化、确认错误或部署后 T+1 至 T+28 完整 final 窗口触发复盘，按国家和设备分列新手、AI 与运输船词簇。
 
 - 2026-12-18 正式 [v38.0](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.38.0) 与 [v38.1](https://github.com/openfrontio/OpenFrontIO/releases/tag/v0.38.1)（`ed1a133d000ac5db464be84ec09ebfd753add81b`）：五语首页指向 `/changelog/v38/`，区分 1v1/2v2 与 FFA 赛季、休闲队列和氏族战历史记录。相关开局、核弹、地图、账号与移动入口按事实局部维护，旧统计仍为 v35。上游 main `0eede726730a641922cbcd27362d5d079339fe98` 单列。合并核对生产后执行 GSC 索引并转 Monitoring；下一触发为正式补丁、事实错误或部署日 T 后 T+1 至 T+28 完整 final 窗口。固定 v38、排位赛季、氏族战、FFA 出生、发射井词簇与各语等价词，国家、设备分列。

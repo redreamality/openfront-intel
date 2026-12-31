@@ -16,39 +16,39 @@ const mobile = units.filter((u) => u.category !== 'structure' && u.category !== 
     <h2>TransportShip — das Landungsboot</h2>
     <ul>
       <li>Kostenloses Spawn, aber <strong>transportiert eigene Truppen</strong>; im Kern werden Bevölkerung übers Meer geschickt.</li>
-      <li>Kann durch Kriegsschiffe abgefangen werden; seit v24 kühlt ein Kriegsschiff nach einem Treffer auf das Transportschiff sofort ab — eine Patrouille kann eine ganze Flotte abschlachten.</li>
+      <li>Prüfe die Route: Kriegsschiffe greifen zuerst Transporter an.</li>
       <li>Bei aktivem Wassernuke (isWaterNukes) drohen zusätzlich Nuke-Treffer über Wasser.</li>
     </ul>
 
     <h2>Warship — die Seefeuerkraft</h2>
     <ul>
-      <li>HP 1000, Shell-Schaden 250. Ein Kriegsschiff kann ca. 4–5 Gefechtskontakte überstehen, ohne unter die 750-HP-Sicherheitslinie zu fallen.</li>
-      <li>Unter 750 HP zieht es sich automatisch zur Reparatur zurück — nicht hinterherjagen, der Gegner ist im Port schnell wieder voll.</li>
-      <li>Preis steigt mit Stückzahl: <code>min(1M, (n+1)×250k)</code>; ab 3 Schiffen nahe der Obergrenze.</li>
+      <li>Von 1.000 TP bleiben nach 250 Schaden genau 750. Das löst noch keinen Rückzug aus.</li>
+      <li>Bei 749 und mit Hafen zieht es sich zurück. Für Veteranen gelten 75 % ihrer eigenen maximalen TP.</li>
+      <li>250k → 500k → 750k → 1M (4+)</li>
     </ul>
 
     <h2>TradeShip — der Wirtschaftsfluss</h2>
     <ul>
       <li>Pendelt automatisch zwischen Port-Paaren; bei Eroberung wechselt der Besitzer, bei Zerstörung verschwindet das Schiff.</li>
-      <li>In v32 liegt der Mittelpunkt der Spawn-Dämpfung bei 400 aktiven Schiffen; je größer die globale Flotte, desto langsamer erscheinen neue Schiffe.</li>
-      <li>Manuelles Ablehnen (Embargo) anderer Spieler verlangsamt auch das eigene Spawnen.</li>
+      <li>Bei 330 aktiven Handelsschiffen werden Abfahrten gebremst, nicht gestoppt.</li>
+      <li>Eine Hafenstufe bringt den Faktor 1,5 für Abfahrten. Ab insgesamt sechs Stufen entfällt der Bonus.</li>
     </ul>
 
     <h2>Train — das Gold-Vehikel mit neuer Mechanik (v24)</h2>
     <ul>
-      <li>Wird von der Factory automatisch erzeugt und pendelt entlang der Schienen zwischen City- und Factory-Stationen.</li>
-      <li>Geschwindigkeit 2 tiles/tick; Zuglänge konfigurierbar (mehr Waggons = mehr potenzielle Abrechnungen).</li>
+      <li>Verbinde eine Fabrik mit einer Stadt oder einem Hafen.</li>
+      <li>Ein Fabrikhalt zahlt nichts.</li>
       <li>Entscheidend: <strong>Der Gold-Ertrag richtet sich nach der Beziehung zum Stationsbesitzer</strong> — Verbündete 35k / Team 25k / Eigene 10k.</li>
     </ul>
 
     <h2>Shell / SAMMissile — Munition</h2>
     <ul>
-      <li>Shell: 250 Schaden, kann durch Hindernisse blockiert werden. Kriegsschiffe und Küstenverteidigung nutzen sie.</li>
-      <li>SAMMissile: Standardgeschwindigkeit 12 tiles/tick; das Vorabschuss-Fenster erfordert <code>nukeReachTick − samReachTick ≥ 0</code>; Atomwaffen mit sehr langer Flugstrecke sind schwerer abzufangen.</li>
+      <li>Granate: 250 Basisschaden. Treffer variieren. Veteranenstufe 1 macht aus gewürfelten 250 genau 300.</li>
+      <li>Nach der Trennung kann SAM einzelne MIRV-Sprengköpfe erfassen. Prüfe Flugbahn und Abklingzeit.</li>
     </ul>
 
     <Callout type="tip" title="Einheiten-Beziehungen in einem Satz">
-      <p>Kriegsschiff &gt; Transportschiff; Transportschiff &gt; Küstenverteidigung; SAM kann AtomBomb, HydrogenBomb und fliegende MIRV-Sprengköpfe bei passender Flugbahn und Zeit stoppen; MIRV-Sättigung kann geladene Schüsse leeren; Zug ≥ Handelsschiff.</p>
+      <p><a class="underline" href="/de/database/units/#u-Warship">Kriegsschiffe und Granaten vergleichen</a></p>
     </Callout>
   </article>
 </BaseLayout>

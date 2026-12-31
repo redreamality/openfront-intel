@@ -16,39 +16,39 @@ const mobile = units.filter((u) => u.category !== 'structure' && u.category !== 
     <h2>TransportShip — landingsvoertuig</h2>
     <ul>
       <li>Gratis te spawnen, maar <strong>neemt de troepen van de afzender mee</strong>; in essentie verplaats je je bevolking over zee.</li>
-      <li>Onderschept door warships: sinds v24 gaat een warship onmiddellijk in cooldown na een treffer op een transportschip, dus één patrouillerend warship kan een hele vloot afslachten.</li>
+      <li>Verken eerst de route: oorlogsschepen geven transportschepen voorrang als doelwit.</li>
       <li>Met watercore (isWaterNukes) actief is er ook risico op een kernexplosie op zee.</li>
     </ul>
 
     <h2>Warship — vuurkracht op zee</h2>
     <ul>
-      <li>HP 1000, Shell-schade 250. Eén warship blijft veilig boven 750 HP gedurende ongeveer 4 à 5 vuurwisselingen.</li>
-      <li>Onder 750 HP keert het automatisch terug om te repareren — jaag geen warship op laag leven, het kan in de haven snel weer voltallig zijn.</li>
-      <li>Kosten stijgen met aantal: <code>min(1M, (n+1)×250k)</code>; vanaf 3 schepen wordt het plafond bereikt.</li>
+      <li>Na 250 schade houdt een nieuw schip van 1.000 HP precies 750 over. Dat activeert nog geen terugtocht.</li>
+      <li>Bij 749 en met een haven trekt het zich terug. Voor veteranen geldt 75% van hun eigen maximale HP.</li>
+      <li>250k → 500k → 750k → 1M (4+)</li>
     </ul>
 
     <h2>TradeShip — economische stroom</h2>
     <ul>
       <li>Pendelt automatisch tussen havenparen; bij verovering gaat het naar de nieuwe eigenaar, bij vernietiging verdwijnt het.</li>
-      <li>In v32 ligt het middelpunt van de spawnonderdrukking bij 400 actieve schepen; hoe groter de wereldwijde vloot, hoe trager nieuwe schepen verschijnen.</li>
-      <li>Handelsschepen van anderen weigeren (handmatig embargo) vertraagt ook je eigen spawn.</li>
+      <li>Bij 330 actieve handelsschepen vertragen nieuwe vertrekken, maar ze stoppen niet.</li>
+      <li>Bij één havenniveau is de vertrekfactor 1,5. Vanaf zes niveaus vervalt deze bonus.</li>
     </ul>
 
     <h2>Train — het goudvoertuig van v24</h2>
     <ul>
-      <li>Automatisch gespawnd door een Factory; rijdt over het spoor tussen stations (City/Factory).</li>
-      <li>Snelheid 2 tiles/tick; treinlengte is configureerbaar (meer wagons = meer potentiële opbrengstrekeningen).</li>
+      <li>Verbind een fabriek met een stad of haven.</li>
+      <li>Een stop bij een fabriek levert niets op.</li>
       <li>Belangrijk: <strong>de goudopbrengst van de trein hangt af van de relatie met de bezochte stad</strong> — bondgenoot 35k / team 25k / eigen 10k.</li>
     </ul>
 
     <h2>Shell / SAMMissile — munitie</h2>
     <ul>
-      <li>Shell: 250 schade, kan onderschept worden door obstakels. Wordt gebruikt door warships en DefensePosts aan de kust.</li>
-      <li>SAMMissile: standaardsnelheid 12 tiles/tick; het schietvenster vooraan vereist <code>nukeReachTick − samReachTick ≥ 0</code>, dus zeer langeafstandsraketten zijn moeilijker te onderscheppen.</li>
+      <li>Granaat: 250 basisschade. De schade varieert. De eerste veteranenrang maakt van een worp van 250 een treffer van 300.</li>
+      <li>Na splitsing kan SAM afzonderlijke MIRV-koppen onderscheppen. Controleer baan en wachttijd.</li>
     </ul>
 
     <Callout type="tip" title="Eenheidsinteracties in één zin">
-      <p>Warship &gt; transportschip; transportschip &gt; kustverdediging; SAM kan AtomBomb, HydrogenBomb en vliegende MIRV-kernkoppen stoppen als baan en tijd kloppen; MIRV-verzadiging kan gereedstaande schoten uitputten; trein ≥ handelsschip.</p>
+      <p><a class="underline" href="/nl/database/units/#u-Warship">Vergelijk oorlogsschepen en granaten</a></p>
     </Callout>
   </article>
 </BaseLayout>

@@ -42,6 +42,20 @@ const categoryLabel: Record<string, string> = {
   structure: t('db.category.structure'),
 };
 const fmtNum = (n: number | null) => (n == null ? '—' : n.toLocaleString('en-US'));
+// The generated v35 snapshot is immutable. Keep the v0.38.6 reading of its rows
+// together so the two reference pages cannot disagree about the same unit.
+const copy = (en: string, zh: string, fr: string, de: string, nl: string) => ({en, zh, fr, de, nl})[lang];
+const roles: Record<string, string> = {
+  TransportShip: copy('Launch from your coast without a port. The load comes out of your army.', '从己方海岸出航，无需港口。所载兵力从现有部队扣除。', 'Embarquez depuis votre côte sans port. Les troupes quittent votre armée.', 'Start an der eigenen Küste ohne Hafen. Die Truppen fehlen dann an Land.', 'Vertrek vanaf je kust zonder haven. De troepen gaan van je leger af.'),
+  Warship: copy('Hunts transports first. With a port, retreats for repairs below 75% of maximum HP.', '优先攻击运输船。有港口时，生命值低于上限的 75% 才会撤退维修。', 'Cible les transports en priorité. Avec un port, se replie sous 75 % des PV maximum.', 'Greift zuerst Transporter an. Mit Hafen Rückzug zur Reparatur unter 75 % der maximalen TP.', 'Valt eerst transportschepen aan. Met een haven trekt het schip zich onder 75% van de maximale HP terug voor reparatie.'),
+  Shell: copy('250 is the base, not a guaranteed hit. Each veteran rank adds 20% to the roll, up to three ranks.', '250 是基础值，实际伤害浮动。战舰每级经验让本次伤害增加 20%，最多三级。', '250 est la base. Chaque rang de vétéran ajoute 20 % au tirage, jusqu’à trois rangs.', '250 ist der Basiswert. Bis zu drei Veteranenstufen erhöhen den gewürfelten Schaden um je 20 %.', '250 is de basiswaarde. Elke veteranenrang geeft 20% extra op de worp, tot drie rangen.'),
+  Port: copy('Launches trade ships and supports warships. A landing needs only a coast.', '派出商船并支援战舰。运输船只需海岸即可出航。', 'Envoie des navires marchands et soutient la flotte. Une côte suffit aux transports.', 'Entsendet Handelsschiffe und versorgt Kriegsschiffe. Transportern reicht die Küste.', 'Stuurt handelsschepen uit en ondersteunt de vloot. Transport heeft alleen een kust nodig.'),
+  TradeShip: copy('Earns gold between ports. Spawn damping has its midpoint at 330 active trade ships, not a hard cap.', '往来港口赚取金币。330 艘活跃商船是生成衰减中点，并非上限。', 'Rapporte de l’or entre ports. À 330 navires marchands actifs, le freinage des départs atteint son point médian, pas un plafond.', 'Verdient Gold zwischen Häfen. 330 aktive Handelsschiffe sind der Mittelpunkt der Dämpfung, keine Obergrenze.', 'Verdient goud tussen havens. Bij 330 actieve handelsschepen ligt het midden van de afremming, geen harde limiet.'),
+  MissileSilo: copy('Upgrades add tubes. Each tube still reloads in 90 ticks.', '升级增加发射管，每管装填仍需 90 tick。', 'Chaque niveau ajoute un tube. Recharge par tube : 90 ticks.', 'Mehr Stufen bringen mehr Rohre. Nachladen je Rohr: 90 Ticks.', 'Elk niveau voegt een buis toe. Herladen per buis: 90 ticks.'),
+  DefensePost: copy('Within 30 tiles, multiplies defense by 5 and the attacker’s tile cost by 3. Destroyed on capture.', '30 格内防御倍率 ×5，进攻方推进地块的代价 ×3。被占领时摧毁。', 'Dans un rayon de 30 cases : défense ×5, coût de progression adverse ×3. Détruit à la capture.', 'Im Radius von 30 Feldern: Verteidigung ×5, Feldkosten des Angreifers ×3. Bei Eroberung zerstört.', 'Binnen 30 vakken: verdediging ×5, kosten per vak voor de aanvaller ×3. Vernietigd bij inname.'),
+  SAMLauncher: copy('Targets atom bombs, hydrogen bombs and split MIRV warheads. Range: 70 at L1, 102 at L5. Cooldown: 90 ticks.', '拦截原子弹、氢弹和分裂后的 MIRV 弹头。一级射程 70 格，五级 102 格。冷却 90 tick。', 'Intercepte les bombes A et H et les ogives MIRV séparées. Portée : 70 au niveau 1, 102 au niveau 5. Délai : 90 ticks.', 'Fängt Atom- und Wasserstoffbomben sowie einzelne MIRV-Sprengköpfe ab. Reichweite: 70 auf Stufe 1, 102 auf Stufe 5. Abklingzeit: 90 Ticks.', 'Onderschept atoom- en waterstofbommen en gesplitste MIRV-koppen. Bereik: 70 op niveau 1, 102 op niveau 5. Wachttijd: 90 ticks.'),
+  Train: copy('Departs from a factory. City and port stops pay gold; factory stops pay zero.', '由工厂发车。停靠城市或港口有金币，停靠工厂为零。', 'Part d’une usine. Les arrêts en ville ou au port rapportent de l’or, ceux en usine ne rapportent rien.', 'Fährt ab Werk. Gold gibt es an Städten und Häfen, nicht an Fabriken.', 'Vertrekt uit een fabriek. Steden en havens leveren goud op, fabrieken niet.'),
+};
 ---
 
 <div class="overflow-x-auto rounded border border-iron-800">
@@ -60,7 +74,8 @@ const fmtNum = (n: number | null) => (n == null ? '—' : n.toLocaleString('en-U
     </thead>
     <tbody>
       {units.map((u) => {
-        const tx = pickI18n(u, lang);
+        const snapshot = pickI18n(u, lang);
+        const tx = roles[u.id] ? {...snapshot, role: roles[u.id], notes: []} : snapshot;
         return (
           <tr id={`u-${u.id}`}>
             <td>
@@ -80,8 +95,8 @@ const fmtNum = (n: number | null) => (n == null ? '—' : n.toLocaleString('en-U
               )}
             </td>
             <td class="font-mono text-iron-200">{fmtNum(u.maxHealth)}</td>
-            <td class="font-mono text-iron-200">{fmtNum(u.damage)}</td>
-            <td class="font-mono text-iron-200">{u.constructionDuration == null ? '—' : `${u.constructionDuration}t`}</td>
+            <td class="font-mono text-iron-200">{u.id === 'Warship' ? <a class="underline" href={`${base}${prefix}database/units/#u-Shell`}>{copy('Shell', '炮弹', 'Obus', 'Granate', 'Granaat')}</a> : fmtNum(u.damage)}</td>
+            <td class="font-mono text-iron-200">{u.id === 'Warship' || u.constructionDuration == null ? '—' : `${u.constructionDuration}t`}</td>
             <td>
               {u.upgradable ? (
                 <span class="text-military-300">{t('unit.upgradable')}</span>

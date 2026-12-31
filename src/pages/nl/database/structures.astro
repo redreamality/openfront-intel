@@ -8,21 +8,21 @@ import structures from '../../../data/structures.json';
 ---
 
 <BaseLayout title="Gebouwendatabase" description="Gedetailleerde parameters van City, Port, Factory, DefensePost, SAM en MissileSilo.">
-  <PageHeader eyebrow="DATABASE / STRUCTURES" title="Gebouwendatabase" lead="De 6 structuren met hun kosten, bouwtijden en upgrade-eigenschappen. De meeste gebouwen worden duurder naarmate hun aantal stijgt." />
+  <PageHeader eyebrow="DATABASE / STRUCTURES" title="Gebouwendatabase" lead="v0.38.6 · Eén haven, geen fabriek of stad? De eerste fabriek kost 250.000 goud, de eerste stad nog steeds 125.000." />
   <section class="container-wide py-10 space-y-8">
     <Callout type="tip" title="Kosten temperen">
-      <p>De kostenformule <code class="font-mono">min(1M, 2^n × 125k)</code> betekent dat de eerste 4 City/Port/Factory respectievelijk 125k → 250k → 500k → 1M kosten en daarna afgetopt zijn.</p>
-      <p>Port en Factory <strong>delen dezelfde teller</strong> (PortBuildableGroup); de volgorde waarin je ze bouwt beïnvloedt hun prijs.</p>
+      <p>Steden tellen apart. Havens en fabrieken delen één prijsladder. Upgrades tellen mee. <strong>125k → 250k → 500k → 1M</strong></p>
+      <p>Neem per type het laagste aantal van de niveaus in bezit en de zelf gebouwde niveaus. Tel voor havens en fabrieken beide uitkomsten op. <a class="underline" href="/nl/mechanics/structures/#build-cost-compare">Bouwkosten vergelijken</a></p>
     </Callout>
     <UnitTable units={structures} showCategory={false} />
 
     <section class="rounded border border-iron-800 bg-iron-900/40 p-5 text-sm leading-relaxed">
       <h2 class="text-base font-semibold text-cannon-400">Effecten van upgrades</h2>
       <ul class="mt-3 space-y-2 text-iron-300">
-        <li><strong>City</strong> — <code class="font-mono">+250,000</code> troops-limiet per niveau; een hooggewaardeerde stad met een Factory geeft een merkbare boost aan de treinopbrengsten.</li>
-        <li><strong>Port</strong> — hogere levels verbeteren <strong>spawnkans en routewaarde</strong>; het v32-middelpunt bij 400 schepen laat grote netwerken langer doorgroeien.</li>
-        <li><strong>SAM Launcher</strong> — bereik stijgt van standaard 70 naar bijna 150 tiles, volgens de formule <code class="font-mono">150 − 480/(level+5)</code>.</li>
-        <li><strong>Missile Silo</strong> — upgrades verkorten de laadtijd; AI vermijdt doelen onder SAM-dekking.</li>
+        <li><strong>City</strong> — Elk voltooid niveau geeft 250.000 extra capaciteit, samen 1.250.000 op niveau 5.</li>
+        <li><strong>Port</strong> — Meer kans op vertrek. Bij 330 actieve handelsschepen ligt het midden van de afremming, geen limiet.</li>
+        <li><strong>SAM Launcher</strong> — 150 − 480/(L + 5) · L1 → 70 · L5 → 102</li>
+        <li><strong>Missile Silo</strong> — Meer buizen, nog steeds 90 ticks per herlaadbeurt. Tussen twee lanceringen uit dezelfde silo zit minstens één tick.</li>
         <li><strong>Factory</strong> — <RailReference mode="database" /></li>
       </ul>
     </section>

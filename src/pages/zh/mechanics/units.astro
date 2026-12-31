@@ -16,39 +16,39 @@ const mobile = units.filter((u) => u.category !== 'structure' && u.category !== 
     <h2>TransportShip — 登陆载具</h2>
     <ul>
       <li>免费生成，但<strong>带走的是发起者的部队</strong>，本质是把人口运到海对面。</li>
-      <li>会受战舰拦截，v24 起战舰命中运输船立即冷却，相当于一艘巡逻战舰能屠一支船队。</li>
+      <li>先侦察航线，战舰优先攻击运输船。</li>
       <li>水核（isWaterNukes）开启时还要担心海面核爆。</li>
     </ul>
 
     <h2>Warship — 海上火力</h2>
     <ul>
-      <li>HP 1000、Shell 伤害 250。一艘战舰大约能在 4~5 次接火中保留 750 HP 的安全线。</li>
-      <li>低于 750 HP 自动撤退维修——不要追残血战舰，对方很可能在港口再次满血。</li>
-      <li>价格随数量递增：<code>min(1M, (n+1)×250k)</code>，超过 3 艘后接近上限。</li>
+      <li>新战舰有 1,000 HP。若受到 250 点伤害，恰好剩 750，还不会触发维修撤退。</li>
+      <li>降至 749 且有港口时才撤退。老兵按自身上限的 75% 判断，不固定为 750。</li>
+      <li>250k → 500k → 750k → 1M (4+)</li>
     </ul>
 
     <h2>TradeShip — 经济流量</h2>
     <ul>
       <li>港口对之间自动往返，被夺取则归新主，被毁则消失。</li>
-      <li>v32 的生成抑制曲线中点为 400 艘活跃船只；全局船队越大，新船出现得越慢。</li>
-      <li>拒绝其他玩家贸易（手动 embargo）会让自己刷船变慢。</li>
+      <li>活跃商船达 330 艘时，出船受到抑制，但不会停止。</li>
+      <li>港口总等级为一时生成倍率为 1.5 倍，达到六级时这项加成消失。</li>
     </ul>
 
     <h2>Train — v24 新机制的金币载具</h2>
     <ul>
-      <li>由 Factory 自动生成，沿铁路在城市/工厂站点之间穿梭。</li>
-      <li>速度 2 tiles/tick，列车长度可配置（多节车厢 = 多次结算的潜在收益）。</li>
+      <li>用铁路连接工厂与城市或港口。</li>
+      <li>停靠工厂收益为零。</li>
       <li>关键：<strong>火车的金币收益按访问站点的玩家关系决定</strong>，盟友 35k / 团队 25k / 自己 10k。</li>
     </ul>
 
     <h2>Shell / SAMMissile — 弹药</h2>
     <ul>
-      <li>Shell：250 伤害，可被障碍拦截。战舰 + 海岸防御工事都用它。</li>
-      <li>SAMMissile：默认速度 12 tiles/tick，提前射击窗口需要 <code>nukeReachTick − samReachTick ≥ 0</code>，超远距离弹道核弹更难拦。</li>
+      <li>炮弹基础伤害 250，命中伤害浮动。一级老兵将一次 250 的伤害提高到 300。</li>
+      <li>MIRV 分裂后，SAM 可瞄准单枚弹头。检查航迹和冷却时间。</li>
     </ul>
 
     <Callout type="tip" title="单位互动一句话">
-      <p>战舰 &gt; 运输船；运输船 &gt; 海岸守军；弹道与时间允许时，SAM 可拦原子弹/氢弹/飞行中的 MIRV 弹头；MIRV 饱和可耗尽 SAM 已装填弹量；火车 ≥ 贸易船（成熟期）。</p>
+      <p><a class="underline" href="/zh/database/units/#u-Warship">对比战舰和炮弹</a></p>
     </Callout>
   </article>
 </BaseLayout>
